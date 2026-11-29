@@ -36,7 +36,7 @@ The main premise of the game is to be a mixture of several existing rhythm games
 - **MMD2Unity** – MMD2Unity is a planned feature/tool that can convert MMD (MikuMikuDance) avatar motion into Unity's Humanoid animation format for avatar models, and can convert MMD-curated camera motion into a regular animation that Unity can understand. This feature will be useful for animation memes that were originally animated in MMD to be easily importable into a venue animation.
 - **Rapid/Tremolo Sustains** – When sustains show up as squiggly lines, the player can rapidly strum until the note ends.
 - **Sliding Sustains** – When sliding sustains show up, keep holding the first fret of the sustain, then press the fret at the end of the sustain. (similar to a HOPO, but a sustain is connected linearly to the end of the ending note.)
-- **Motion Controls** – Use a smartphone, Wii Remote, or any accel+gyro-integrated device (i.e. OpenMote) to control a new motion-controlled rhythm engine coming soon!
+- **Motion Controls** – Use a smartphone, Wii Remote, or any accel+gyro-integrated device (i.e., OpenMote) to control a new motion-controlled rhythm engine coming soon!
 - **and more coming soon!**
 
 ## 📦 Installation
@@ -54,20 +54,16 @@ In the future, when network songs are available to download, they will be saved 
 ## 📚 Documentation
 Please see the Wiki (WIP) for detailed documentation on curating for the game, making custom 3D models, and animating venues.
 
+## 🙌 Contributing
+Contributions are now welcome! Please fork the repo, make changes on your `main` branch, and submit a pull request.
+
+You may also add a message in my official [Discord](https://discord.gg/2TUQXYpvD8) server under the `Project CloBeats Megapost` in the `#blog` channel to submit your pull request, as I am most active there.
+
 ## 📃 License
 Licensed under GNU GPL-3.0. See [LICENSE](https://github.com/pixlplaya5/clobeats-game/blob/main/LICENSE) for more details.
 
 ## 🧠 Credits
 Developed and maintained by **PixlPlaya5**. (one person!)
-
-## 📷 Gallery
-Want to contribute a logo? Post it as an Issue with the `logo_idea` label.
-#
-<img width="640" height="360" alt="Roblox 'roBeats!' Logo Edit" src="https://github.com/user-attachments/assets/29af5a10-915a-4c5d-955c-0ee5b8194170" /><br>
-Roblox "roBeats!" Logo Edit - PixlPlaya5
-
-<img width="640" height="360" alt="'CloBeats' AI-Generated Glass Design Logo" src="https://github.com/user-attachments/assets/1c001241-efa2-4b83-b979-be6fa9210e9c" /><br>
-AI-Generated Futuristic Glass Design Logo (generated with [SocialSight](https://socialsight.ai/apps/image-generator)) - PixlPlaya5
 
 #
 Project started on 10/12/2025.
