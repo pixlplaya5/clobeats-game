@@ -57,6 +57,7 @@ public class GameManager : MonoBehaviour
     public bool initialized = false;
     public bool allowFail = true;
     public bool autoSave = true;
+    public bool isFullscreen = false;
     [Tooltip("Change this to the actual server you want to connect to.")]
     public string serverIPAddr = "pixlplaya5.xyz";
     public class SongFolderEntry
@@ -240,6 +241,20 @@ public class GameManager : MonoBehaviour
     {
         audioOffsetSeconds = seconds;
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Audio Offset set to " + seconds, 5f));
+    }
+
+    public void ToggleFullscreen()
+    {
+        if (isFullscreen)
+        {
+            Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+            isFullscreen = false;
+        }
+        else
+        {
+            Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
+            isFullscreen = true;
+        }
     }
 
     public IEnumerator PlaySongGlobal(string path)

@@ -50,7 +50,8 @@ public class MenuManager : MonoBehaviour
         ExitDesktop,
         PlayAllSongs,
         ToggleOSMod,
-        ToggleHWMod
+        ToggleHWMod,
+        ToggleFullscreen
     }
 
     [Serializable]
@@ -492,6 +493,9 @@ public class MenuManager : MonoBehaviour
                     break;
                 case MenuAction.ToggleHWMod:
                     LaneInputManager.Instance.ToggleHitWindow(LaneInputManager.Instance.showHitWindow ? false : true);
+                    break;
+                case MenuAction.ToggleFullscreen:
+                    GameManager.Instance.ToggleFullscreen();
                     break;
             }
         }
