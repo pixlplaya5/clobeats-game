@@ -981,8 +981,6 @@ public class NoteSpawner : MonoBehaviour
             }
         }
 
-        
-
         if (inst == null) return;
         ResetSustainState(inst);
         if (fret == 7 || fret == 8)
@@ -993,7 +991,9 @@ public class NoteSpawner : MonoBehaviour
         {
             inst.transform.position = pos;
         }
+        #if UNITY_EDITOR
         inst.hideFlags = HideFlags.HideAndDontSave;
+        #endif
         
         // attach scheduled time so GlobalMoveY can compute exact positions relative to song time
         var sched = inst.GetComponent<ScheduledTime>();
@@ -1008,8 +1008,6 @@ public class NoteSpawner : MonoBehaviour
             if (visual != null)
             visual.gemColor = gemColor;
 
-        
-
         // hopo handling
         //lastNoteSpawnTime = lastN?.spawnTime ?? n.spawnTime;
         int calcThreshold = (resolution / 3) + 1; // 192 = 64 ticks, 480 = 160 ticks
@@ -1021,13 +1019,13 @@ public class NoteSpawner : MonoBehaviour
                 if (visual != null)
                     visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
             }
-            else if (GameManager.Instance.gamepadMode)
+            if (GameManager.Instance.gamepadMode)
             {
                 // force all notes for keyboard / gamepad mode
                 if (visual != null)
                     visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
             }
-            else if (Mathf.Abs(lastN.spawnTime - n.spawnTime) < calcThreshold && lastN.fret != n.fret)
+            if (Mathf.Abs(lastN.spawnTime - n.spawnTime) < calcThreshold && lastN.fret != n.fret)
             {
                 inst.AddComponent<HopoIndicator>();
                 if (visual != null)
@@ -1145,7 +1143,9 @@ public class NoteSpawner : MonoBehaviour
         {
             inst.transform.position = pos;
         }
+        #if UNITY_EDITOR
         inst.hideFlags = HideFlags.HideAndDontSave;
+        #endif
         
         // attach scheduled time so GlobalMoveY can compute exact positions relative to song time
         var sched = inst.GetComponent<ScheduledTime>();
@@ -1281,9 +1281,6 @@ public class NoteSpawner : MonoBehaviour
         float finalTickF = prevTick + ticksAfter;
         return roundToNearest ? Mathf.RoundToInt(finalTickF) : Mathf.FloorToInt(finalTickF);
     }
-
-    // Returns seconds per tick at a specific tick (based on the most recent sync entry at or before that tick)
-    
 
     // Coroutine: manages spawning bars and beats ahead of current playback time using pooling
     private IEnumerator ManageBarBeatSpawning()
