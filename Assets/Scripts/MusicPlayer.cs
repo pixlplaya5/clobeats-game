@@ -538,7 +538,7 @@ public class MusicPlayer : MonoBehaviour
     public double GetElapsedTimeDsp()
     {
         if (isPaused) return pausedElapsedDsp;
-        return AudioSettings.dspTime - dspSongStart;
+        return (AudioSettings.dspTime - dspSongStart) + GameManager.Instance.GetAudioOffset();
     }
 
     // Convenience: returns 0..end for code expecting non-negative elapsed seconds

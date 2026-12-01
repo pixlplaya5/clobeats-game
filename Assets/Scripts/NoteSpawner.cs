@@ -334,7 +334,7 @@ public class NoteSpawner : MonoBehaviour
     public void Play()
     {
         // Schedule audio to start after a visual lead so notes/bars can move before audio starts
-        double dspStart = AudioSettings.dspTime + visualLeadSeconds;
+        double dspStart = AudioSettings.dspTime + visualLeadSeconds + GameManager.Instance.GetAudioOffset();
         // schedule countdown clips for the configured bar number
         if (enableCountdown && !countdownScheduled)
         {
@@ -845,7 +845,7 @@ public class NoteSpawner : MonoBehaviour
         src.volume = Mathf.Clamp01(volume);
         try
         {
-            src.PlayScheduled(dspTime + GameManager.Instance.audioOffsetSeconds);
+            src.PlayScheduled(dspTime);
         }
         catch (Exception ex)
         {

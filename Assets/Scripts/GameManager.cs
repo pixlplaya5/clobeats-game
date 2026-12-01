@@ -231,6 +231,17 @@ public class GameManager : MonoBehaviour
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Lite Mode toggled to " + yes.ToString(), 5f));
     }
 
+    public float GetAudioOffset()
+    {
+        return audioOffsetSeconds;
+    }
+
+    public void SetAudioOffset(float seconds)
+    {
+        audioOffsetSeconds = seconds;
+        StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Audio Offset set to " + seconds, 5f));
+    }
+
     public IEnumerator PlaySongGlobal(string path)
     {
         if (GetIsLoading()) yield return null;
