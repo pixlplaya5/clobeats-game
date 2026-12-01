@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 6058206940105017313}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -88.97113, y: 3.38256, z: 108.60125}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,86 +44,375 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a37642385414d94d9e20d10ef1cd1e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  menuCanvas: {fileID: 0}
-  startPanel: {fileID: 0}
-  mainMenuPanel: {fileID: 0}
-  quickplayPanel: {fileID: 0}
-  exitgamePanel: {fileID: 0}
   logoObject: {fileID: 0}
-  optionsPanel: {fileID: 0}
-  onlineIndicatorPanel: {fileID: 0}
-  songInfoPanel: {fileID: 0}
-  cbFeedPanel: {fileID: 0}
-  loadingPanel: {fileID: 0}
-  loadingPreviewImage: {fileID: 0}
+  toolTipObject: {fileID: 0}
+  currentToolTip: 
   firstMenuId: start
   menuScreens:
   - id: start
     panel: {fileID: 0}
     showLogo: 1
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: main
     panel: {fileID: 0}
     showLogo: 1
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: quickplay
     panel: {fileID: 0}
     showLogo: 0
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: options
     panel: {fileID: 0}
     showLogo: 0
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: exit
     panel: {fileID: 0}
     showLogo: 1
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: onl_multi
     panel: {fileID: 0}
     showLogo: 0
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: sw_char
     panel: {fileID: 0}
     showLogo: 0
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: debug
     panel: {fileID: 0}
     showLogo: 0
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: message
     panel: {fileID: 0}
     showLogo: 0
+    enableBG: 1
     firstSelected: {fileID: 0}
   - id: pause
     panel: {fileID: 0}
     showLogo: 0
+    enableBG: 0
+    firstSelected: {fileID: 0}
+  - id: null
+    panel: {fileID: 0}
+    showLogo: 0
+    enableBG: 1
+    firstSelected: {fileID: 0}
+  - id: songentry
+    panel: {fileID: 0}
+    showLogo: 0
+    enableBG: 1
+    firstSelected: {fileID: 0}
+  - id: dummy
+    panel: {fileID: 0}
+    showLogo: 0
+    enableBG: 1
+    firstSelected: {fileID: 0}
+  - id: video_rece
+    panel: {fileID: 0}
+    showLogo: 0
+    enableBG: 1
+    firstSelected: {fileID: 0}
+  - id: video_trans
+    panel: {fileID: 0}
+    showLogo: 0
+    enableBG: 1
+    firstSelected: {fileID: 0}
+  - id: cal
+    panel: {fileID: 0}
+    showLogo: 0
+    enableBG: 1
+    firstSelected: {fileID: 0}
+  - id: eos
+    panel: {fileID: 0}
+    showLogo: 0
+    enableBG: 1
     firstSelected: {fileID: 0}
   menuButtons:
   - button: {fileID: 0}
     action: 1
+    actionArgs: []
     targetMenuId: quickplay
     legacySubmitIndex: 1
+    toolTip: 
   - button: {fileID: 0}
     action: 1
+    actionArgs: []
     targetMenuId: options
     legacySubmitIndex: 4
+    toolTip: 
   - button: {fileID: 0}
-    action: 6
+    action: 8
+    actionArgs: []
     targetMenuId: 
     legacySubmitIndex: -1
+    toolTip: 
   - button: {fileID: 0}
     action: 1
+    actionArgs: []
     targetMenuId: onl_multi
     legacySubmitIndex: -1
+    toolTip: 
   - button: {fileID: 0}
     action: 1
+    actionArgs: []
     targetMenuId: sw_char
     legacySubmitIndex: -1
+    toolTip: 
   - button: {fileID: 0}
     action: 1
+    actionArgs: []
     targetMenuId: debug
     legacySubmitIndex: -1
-  useDefaultSceneLayout: 1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 25
+    actionArgs: []
+    targetMenuId: 
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 26
+    actionArgs: []
+    targetMenuId: 
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 27
+    actionArgs: []
+    targetMenuId: 
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 7
+    actionArgs: []
+    targetMenuId: 
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 4
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 9
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Change quality to Potato.
+  - button: {fileID: 0}
+    action: 10
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Change quality to Low.
+  - button: {fileID: 0}
+    action: 11
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Change quality to Normal.
+  - button: {fileID: 0}
+    action: 12
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Change quality to High.
+  - button: {fileID: 0}
+    action: 13
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Change quality to Ultra.
+  - button: {fileID: 0}
+    action: 14
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Remap controls using Rewired Control Mapper.
+  - button: {fileID: 0}
+    action: 5
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 15
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 16
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 17
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 18
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 1
+    actionArgs: []
+    targetMenuId: video_rece
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 1
+    actionArgs: []
+    targetMenuId: video_trans
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 19
+    actionArgs: []
+    targetMenuId: 
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 20
+    actionArgs:
+    - Guitar
+    targetMenuId: 
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 20
+    actionArgs:
+    - Bass
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 20
+    actionArgs:
+    - Drums
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 20
+    actionArgs:
+    - Keys
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 20
+    actionArgs:
+    - Motion
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 21
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 22
+    actionArgs:
+    - EasyRhythm
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 22
+    actionArgs:
+    - Easy
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 22
+    actionArgs:
+    - Medium
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 22
+    actionArgs:
+    - Hard
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 22
+    actionArgs:
+    - Expert
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 23
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Toggles VSync.
+  - button: {fileID: 0}
+    action: 24
+    actionArgs:
+    - 2
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Increase note speed by 2.
+  - button: {fileID: 0}
+    action: 24
+    actionArgs:
+    - -2
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Decrease note speed by 2.
+  - button: {fileID: 0}
+    action: 29
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: 
+  - button: {fileID: 0}
+    action: 30
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Toggles overstrumming without losing combo. Gamepad mode must be disabled
+      to work.
+  - button: {fileID: 0}
+    action: 31
+    actionArgs: []
+    targetMenuId: debug
+    legacySubmitIndex: -1
+    toolTip: Toggles hit window.
+  - button: {fileID: 0}
+    action: 1
+    actionArgs: []
+    targetMenuId: cal
+    legacySubmitIndex: -1
+    toolTip: Launches the calibration tool.
+  - button: {fileID: 0}
+    action: 32
+    actionArgs: []
+    targetMenuId: 
+    legacySubmitIndex: -1
+    toolTip: Toggles fullscreen.
+  useDefaultSceneLayout: 0
   selectFirstControlOnOpen: 1
   songList: {fileID: 0}
   accentColor: {r: 0.007843137, g: 0.007843138, b: 1, a: 0}

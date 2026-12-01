@@ -22491,46 +22491,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: useDefaultSceneLayout
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.size
-      value: 43
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.size
-      value: 17
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[10].id
-      value: null
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[11].id
-      value: songentry
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[12].id
-      value: dummy
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[13].id
-      value: video_rece
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[14].id
-      value: video_trans
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[15].id
-      value: cal
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[16].id
-      value: eos
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuScreens.Array.data[0].panel
       value: 
       objectReference: {fileID: 614185786}
@@ -22579,10 +22539,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1556859143}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[2].action
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[2].button
       value: 
       objectReference: {fileID: 1696085962}
@@ -22599,33 +22555,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1470341308}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[6].action
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[6].button
       value: 
       objectReference: {fileID: 1860687014}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[7].action
-      value: 26
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[7].button
       value: 
       objectReference: {fileID: 1860687013}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[8].action
-      value: 27
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[8].button
       value: 
       objectReference: {fileID: 1860687012}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[9].action
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[9].button
       value: 
@@ -22659,693 +22599,160 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1792804471}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[10].action
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[10].button
       value: 
       objectReference: {fileID: 258791834}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[11].action
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[11].button
       value: 
       objectReference: {fileID: 595993120}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[12].action
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[12].button
       value: 
       objectReference: {fileID: 613481551}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[13].action
-      value: 11
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[13].button
       value: 
       objectReference: {fileID: 39649550}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[14].action
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[14].button
       value: 
       objectReference: {fileID: 622296625}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[15].action
-      value: 13
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[15].button
       value: 
       objectReference: {fileID: 563364319}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[16].action
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[16].button
       value: 
       objectReference: {fileID: 529321327}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[17].action
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[17].button
       value: 
       objectReference: {fileID: 371494213}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[18].action
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[18].button
       value: 
       objectReference: {fileID: 249631138}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[19].action
-      value: 16
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[19].button
       value: 
       objectReference: {fileID: 1100631419}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[20].action
-      value: 17
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[20].button
       value: 
       objectReference: {fileID: 1823682300}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[21].action
-      value: 18
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[21].button
       value: 
       objectReference: {fileID: 806210516}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[22].action
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[22].button
       value: 
       objectReference: {fileID: 1346317553}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[23].action
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[23].button
       value: 
       objectReference: {fileID: 2141079274}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[24].action
-      value: 19
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[24].button
       value: 
       objectReference: {fileID: 1762289132}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[25].action
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[25].button
       value: 
       objectReference: {fileID: 953408316}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[26].action
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[26].button
       value: 
       objectReference: {fileID: 1646090534}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[27].action
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[27].button
       value: 
       objectReference: {fileID: 188127154}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[28].action
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[28].button
       value: 
       objectReference: {fileID: 1842295022}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[29].action
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[29].button
       value: 
       objectReference: {fileID: 538847684}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[30].action
-      value: 21
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[30].button
       value: 
       objectReference: {fileID: 365893344}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[31].action
-      value: 22
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[31].button
       value: 
       objectReference: {fileID: 200452197}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[32].action
-      value: 22
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[32].button
       value: 
       objectReference: {fileID: 1540032557}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[33].action
-      value: 22
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[33].button
       value: 
       objectReference: {fileID: 1468806670}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[34].action
-      value: 22
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[34].button
       value: 
       objectReference: {fileID: 775220907}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[35].action
-      value: 22
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[35].button
       value: 
       objectReference: {fileID: 1753516413}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[36].action
-      value: 23
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[36].button
       value: 
       objectReference: {fileID: 1683414669}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[37].action
-      value: 24
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[37].button
       value: 
       objectReference: {fileID: 1939990520}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[38].action
-      value: 24
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[38].button
       value: 
       objectReference: {fileID: 656246823}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[39].action
-      value: 29
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[39].button
       value: 
       objectReference: {fileID: 742348545}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[40].action
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[40].button
       value: 
       objectReference: {fileID: 501704629}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[41].action
-      value: 31
-      objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[41].button
       value: 
       objectReference: {fileID: 771607009}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[42].action
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[42].button
       value: 
       objectReference: {fileID: 914836064}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[11].toolTip
-      value: Change quality to Potato.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[12].toolTip
-      value: Change quality to Low.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[13].toolTip
-      value: Change quality to Normal.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[14].toolTip
-      value: Change quality to High.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[15].toolTip
-      value: Change quality to Ultra.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[16].toolTip
-      value: Remap controls using Rewired Control Mapper.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[36].toolTip
-      value: Toggles VSync.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[37].toolTip
-      value: Increase note speed by 2.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[38].toolTip
-      value: Decrease note speed by 2.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[39].toolTip
+      propertyPath: menuButtons.Array.data[43].button
       value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[40].toolTip
-      value: Toggles overstrumming without losing combo. Gamepad mode must be disabled
-        to work.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[41].toolTip
-      value: Toggles hit window.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[42].toolTip
-      value: Launches the calibration tool.
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[9].enableBG
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[11].enableBG
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[13].enableBG
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[14].enableBG
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[15].enableBG
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[16].enableBG
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[6].targetMenuId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[7].targetMenuId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[8].targetMenuId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[9].targetMenuId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[22].targetMenuId
-      value: video_rece
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[23].targetMenuId
-      value: video_trans
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[24].targetMenuId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[25].targetMenuId
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[42].targetMenuId
-      value: cal
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 269417585}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuScreens.Array.data[1].firstSelected
       value: 
       objectReference: {fileID: 520573782}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[8].firstSelected
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuScreens.Array.data[13].firstSelected
       value: 
       objectReference: {fileID: 8094129}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuScreens.Array.data[14].firstSelected
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[6].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[7].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[8].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[9].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[10].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[11].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[12].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[13].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[14].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[15].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[16].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[17].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[18].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[19].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[20].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[21].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[22].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[23].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[24].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[25].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[26].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[27].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[28].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[29].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[30].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[31].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[32].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[33].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[34].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[35].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[36].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[37].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[38].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[39].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[40].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[41].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[42].legacySubmitIndex
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[25].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[26].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[27].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[28].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[29].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[30].actionArgs.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[31].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[32].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[33].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[34].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[35].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[36].actionArgs.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[37].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[38].actionArgs.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[39].actionArgs.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[25].actionArgs.Array.data[0]
-      value: Guitar
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[26].actionArgs.Array.data[0]
-      value: Bass
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[27].actionArgs.Array.data[0]
-      value: Drums
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[28].actionArgs.Array.data[0]
-      value: Keys
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[29].actionArgs.Array.data[0]
-      value: Motion
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[30].actionArgs.Array.data[0]
       value: Motion
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[31].actionArgs.Array.data[0]
-      value: EasyRhythm
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[32].actionArgs.Array.data[0]
-      value: Easy
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[33].actionArgs.Array.data[0]
-      value: Medium
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[34].actionArgs.Array.data[0]
-      value: Hard
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[35].actionArgs.Array.data[0]
-      value: Expert
       objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[36].actionArgs.Array.data[0]
       value: Expert
       objectReference: {fileID: 0}
     - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[37].actionArgs.Array.data[0]
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: menuButtons.Array.data[38].actionArgs.Array.data[0]
-      value: -2
-      objectReference: {fileID: 0}
-    - target: {fileID: 263298099105794211, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: menuButtons.Array.data[39].actionArgs.Array.data[0]
       value: -2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -88.97113
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.38256
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 108.60125
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5975742816656037155, guid: ed5e73386c59f7d4c970e9e958ac4d75, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
