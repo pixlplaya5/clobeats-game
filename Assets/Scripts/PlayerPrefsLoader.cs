@@ -20,7 +20,7 @@ public class PlayerPrefsLoader : MonoBehaviour
 
     IEnumerator LoadLifecycle()
     {
-        yield return LoadAllSFX();
+        _ = LoadAllSFX();
         if (autoLoad)
         {
             if (indefiniteLoadingScreen != null)
@@ -34,7 +34,8 @@ public class PlayerPrefsLoader : MonoBehaviour
             RewiredStandaloneInputModule inputModule = FindFirstObjectByType<RewiredStandaloneInputModule>();
             inputModule.allowMouseInput = false;
 
-            yield return LoadGame();
+            _ = LoadGame();
+            yield return null;
         }
         else
         {
