@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System;
 using System.IO;
 using Rewired.Integration.UnityUI;
+using System.Linq;
 
 public class PlayerPrefsLoader : MonoBehaviour
 {
@@ -82,12 +83,19 @@ public class PlayerPrefsLoader : MonoBehaviour
             if (SFXPlayer.Instance.loadedAudioClips.Count == 0)
             {
                 string[] audioclips = Directory.GetFiles(Path.Combine(Application.streamingAssetsPath, "SFXPacks", GameManager.Instance.GetSFXPackName()));
-                foreach (string clip in audioclips)
+                if (audioclips.Length > 0)
                 {
-                    if (clip.EndsWith("meta")) continue;
-                    AudioClip clip1 = await MusicPlayer.Instance.LoadUnityAudioFile(clip);
-                    SFXPlayer.Instance.LoadActualClip(clip1);
-                    await Task.Yield();
+                    foreach (string clip in audioclips)
+                    {
+                        if (clip.EndsWith("meta")) continue;
+                        AudioClip clip1 = await MusicPlayer.Instance.LoadUnityAudioFile(clip);
+                        SFXPlayer.Instance.LoadActualClip(clip1);
+                        await Task.Yield();
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("No sound effects found in current pack.");
                 }
             }
             else
@@ -167,18 +175,22 @@ public class PlayerPrefsLoader : MonoBehaviour
                 if (directories != null)
                 {
                     int ind = 0;
-                    foreach (string dir in directories)
+                    if (directories.Length > 0)
                     {
-                        int hash = Mathf.Abs(dir.GetHashCode());
-                        string previewPath = GameManager.Instance.FindQueryAudioInPath(dir, "preview");
-                        bool isPlayable = string.IsNullOrEmpty(previewPath);
-                        GameManager.Instance.songFolders.Add(new GameManager.SongFolderEntry{ isPlayable = isPlayable, path = dir });
-                        GameManager.Instance.CacheSingleSong(dir, hash, ind);
-                        StartCoroutine(GameManager.Instance.CacheAudioFile(previewPath, hash)); // use preview version if available
-                        Debug.Log($"Cached {ind} song dir \"" + dir + "\" with absolute hash code " + hash);
-                        ind++;
-                        await Task.Yield();
+                        foreach (string dir in directories)
+                        {
+                            int hash = Mathf.Abs(dir.GetHashCode());
+                            string previewPath = GameManager.Instance.FindQueryAudioInPath(dir, "preview");
+                            bool isPlayable = string.IsNullOrEmpty(previewPath);
+                            GameManager.Instance.songFolders.Add(new GameManager.SongFolderEntry{ isPlayable = isPlayable, path = dir });
+                            GameManager.Instance.CacheSingleSong(dir, hash, ind);
+                            StartCoroutine(GameManager.Instance.CacheAudioFile(previewPath, hash)); // use preview version if available
+                            Debug.Log($"Cached {ind} song dir \"" + dir + "\" with absolute hash code " + hash);
+                            ind++;
+                            await Task.Yield();
+                        }
                     }
+                    
                     NotificationHandler.Instance.ShowDefaultNotifWithTimeout($"Loaded {ind} custom songs.", 5f);
                     return true;
                 }

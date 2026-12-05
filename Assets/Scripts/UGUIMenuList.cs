@@ -106,16 +106,38 @@ public class UGUIMenuList : MonoBehaviour
             return;
         }
 
-        foreach (GameManager.SongEntryInfo entry in GameManager.Instance.cachedEntries.OrderBy(k => k.songTitle))
+        if (GameManager.Instance.cachedEntries.Count > 0)
         {
-            if (version != rebuildVersion)
+            foreach (GameManager.SongEntryInfo entry in GameManager.Instance.cachedEntries.OrderBy(k => k.songTitle))
             {
-                Debug.LogWarning("Rebuild version is invalid.");
-                return;
-            }
+                if (version != rebuildVersion)
+                {
+                    Debug.LogWarning("Rebuild version is invalid.");
+                    return;
+                }
 
-            await AddEntryAsync(entry, rebuildSearch);
+                await AddEntryAsync(entry, rebuildSearch);
+            }
         }
+        else
+        {
+            NotificationHandler.Instance.ShowDefaultNotifWithTimeout("No custom songs available. Attempting online songs.", 5f);
+            StartCoroutine(OnlineManager.Instance.GetSongs("", 1, itemsPerPage, onSuccess =>
+            {
+                foreach (var entry in onSuccess.songs)
+                {
+                    if (version != rebuildVersion)
+                    {
+                        Debug.LogWarning("Rebuild version is invalid.");
+                        return;
+                    }
+
+                    _ = AddOnlineEntryAsync(entry);
+                }
+            }, onError => NotificationHandler.Instance.ShowDefaultNotifWithTimeout($"No online songs available.\nReason: {onError}", 5f)));
+        }
+
+        
 
 
         if (SongFolderLoader.Instance != null)
@@ -360,6 +382,73 @@ public class UGUIMenuList : MonoBehaviour
             songID = entry.cachedSongID
         };
         Debug.Log("Added entry: " + entry.songTitle);
+        await Task.Yield();
+    }
+
+    private async Task AddOnlineEntryAsync(OnlineManager.Song entry)
+    {
+        if (listItemPrefab == null || contentContainer == null)
+        {
+            Debug.LogWarning("Song list is missing a list item prefab or content container.");
+            return;
+        }
+
+        GameObject view = Instantiate(listItemPrefab, contentContainer);
+        view.name = entry.id;
+        view.SetActive(items.Count / Mathf.Max(1, itemsPerPage) == currentPage);
+        instantiatedListItems.Add(view);
+
+        SongMenuItem item = new SongMenuItem
+        {
+            entry = null,
+            view = view,
+            button = view.GetComponent<Button>(),
+            background = view.GetComponent<Graphic>(),
+            titleText = FindTitleText(view.transform)
+        };
+
+        if (item.button == null)
+        {
+            item.button = view.AddComponent<Button>();
+        }
+
+        if (item.background == null)
+        {
+            item.background = item.button.targetGraphic;
+        }
+
+        if (item.titleText != null)
+        {
+            item.titleText.text = string.IsNullOrWhiteSpace(entry.title) ? entry.id : entry.title;
+            item.normalTextColor = item.titleText.color;
+        }
+
+        if (item.background != null)
+        {
+            item.normalBackgroundColor = item.background.color;
+        }
+
+        item.button.onClick.AddListener(() =>
+        {
+            SelectItem(item, true, true);
+            if (clickPlaysSelection)
+            {
+                ConfirmSelection();
+            }
+        });
+
+        AddSelectionTriggers(view, item);
+
+        items.Add(item);
+        itemNames.Add(item.titleText != null ? item.titleText.text : view.name);
+        //itemsBySongNumber[entry.songNumber] = item;
+        //itemsByCachedId[Mathf.Abs(entry.id.GetHashCode())] = item;
+        //itemPaths[Mathf.Abs(entry.id.GetHashCode())] = new ListObject
+        //{
+        //    songPath = entry.downloadUrl,
+        //    songID = Mathf.Abs(entry.id.GetHashCode())
+        //};
+        Debug.Log("Added online entry: " + entry.id);
         await Task.Yield();
     }
 

@@ -438,14 +438,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c12440141d922e49b0d08a5e21a0da7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTag: 
-  currentSongID: 0
-  currentSongPath: 0
-  lastNoteSecondsUntil: 0
-  lastFret: 0
-  currentScore: 0
-  currentNotesHit: 0
-  currentNotesMissed: 0
 --- !u!4 &273011072
 Transform:
   m_ObjectHideFlags: 0
@@ -513,7 +505,6 @@ MonoBehaviour:
   countdownBarNumber: 2
   barPrefab: {fileID: 2174839338255832015, guid: 2b76cd1aeb6850348ac1b4bba199c009, type: 3}
   beatPrefab: {fileID: 7394045019533855855, guid: fe930747aee88814baaa833c563d069b, type: 3}
-  gameManager: {fileID: 0}
   songLengthInTicks: 0
   currentTick: 0
   startingYPosition: 0
@@ -530,8 +521,6 @@ MonoBehaviour:
   useProgressiveSpawning: 1
   initialPreSpawnSeconds: 2
   runtimeSpawnLeadSeconds: 2
-  songLoader: {fileID: 0}
-  songFolderLoader: {fileID: 0}
   noteSpawningXOffset: 0
   noteSpawningZOffset: 0
   highwayTransform: {fileID: 0}
@@ -605,6 +594,7 @@ MonoBehaviour:
   whammyAmount: -1
   tiltAmount: -1
   scrollAxis: 0
+  isTextBoxFocused: 0
 --- !u!4 &304963985
 Transform:
   m_ObjectHideFlags: 0
@@ -1282,7 +1272,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1134674989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2000,7 +1990,9 @@ MonoBehaviour:
   autoPlayEnabled: 0
   showHitWindow: 0
   anyFretMode: 0
+  allowOverstrumming: 0
   secondsUntil: 0
+  lastHitLane: 0
 --- !u!4 &1547730522
 Transform:
   m_ObjectHideFlags: 0
@@ -2606,7 +2598,6 @@ MonoBehaviour:
   autoLoad: 1
   blankImage: {fileID: 0}
   indefiniteLoadingScreen: {fileID: 1134674988}
-  songItemNames: []
 --- !u!1 &1993260950
 GameObject:
   m_ObjectHideFlags: 0
@@ -2796,6 +2787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3e009c83de304c4e85ec9fe842ac325, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  inSetlist: 0
   hyperspeed: 12
   tempoMapEnabled: 1
   postProcEnabled: 1
@@ -2803,8 +2795,9 @@ MonoBehaviour:
   enableSustains: 1
   initialized: 0
   allowFail: 1
+  autoSave: 1
+  isFullscreen: 0
   serverIPAddr: pixlplaya5.xyz
-  songFolders: []
   cachedEntries: []
   ddst: 
   currentPart: Guitar
@@ -2820,6 +2813,8 @@ MonoBehaviour:
   currentSongAccentColor: 
   currentSongPreviewStartTime: 0
   currentSongID: 0
+  currentSongPath: 
+  currentSignedInUser: 
   inSong: 0
   savePath: 
   unDestructibleLoadingPhraseScreen: {fileID: 4562336475162592509, guid: e864f3a7686f97b49b162747898d1c1f, type: 3}
@@ -2827,6 +2822,8 @@ MonoBehaviour:
   liteMode: 0
   gamepadMode: 0
   isLoading: 0
+  currentSetlistIndex: 0
+  currentSetlistPaths: []
   sfxPackName: default
 --- !u!114 &2084514636
 MonoBehaviour:
