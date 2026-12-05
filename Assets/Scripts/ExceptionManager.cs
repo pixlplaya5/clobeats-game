@@ -36,6 +36,8 @@ public class ExceptionManager : MonoBehaviour
         {
             // This block will be executed whenever an unhandled exception occurs
             Debug.LogError($"Caught unhandled exception: {logString}\nStackTrace: {stackTrace}");
+            GameManager.Instance.ForceExitGame();
+            SafeMessageBox.Show($"Caught unhandled exception: {logString}", "Error", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
 
             // Add your custom logic here:
             // - Log to a file or remote service

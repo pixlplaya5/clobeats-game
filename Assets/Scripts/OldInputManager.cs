@@ -27,6 +27,19 @@ public class OldInputManager : MonoBehaviour
     public float tiltAmount = -1;
     public float scrollAxis = 0f;
 
+    public bool isTextBoxFocused = false;
+
+    public bool GetIsTextBoxFocused()
+    {
+        return isTextBoxFocused;
+    }
+    public void SetIsTextBoxFocused(bool isIt)
+    {
+        isTextBoxFocused = isIt;
+        denyInput = isIt; // dont conflict with existing keybinds
+        if (isIt) NotificationHandler.Instance.ShowDefaultNotifWithTimeout("Press TAB to focus out of text control. Controller input is disabled.", 5f);
+    }
+
 
     // Start is called before the first frame update
     void Start()

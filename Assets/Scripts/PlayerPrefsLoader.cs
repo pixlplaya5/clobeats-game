@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Threading.Tasks;
@@ -12,23 +13,28 @@ public class PlayerPrefsLoader : MonoBehaviour
     public GameObject blankImage;
     public GameObject indefiniteLoadingScreen;
 
-    async void Awake()
+    void Awake()
     {
-        await LoadAllSFX();
+        StartCoroutine(LoadLifecycle());
+    }
+
+    IEnumerator LoadLifecycle()
+    {
+        yield return LoadAllSFX();
         if (autoLoad)
         {
-            Debug.Log("Auto Load enabled.");
-            SceneManager.LoadScene("MainMenu", LoadSceneMode.Additive);
-            await Task.Delay(100);
             if (indefiniteLoadingScreen != null)
             {
-                indefiniteLoadingScreen.SetActive(false);
+                indefiniteLoadingScreen.SetActive(true);
             }
+
+            Debug.Log("Auto Load enabled.");
+            yield return SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
+
             RewiredStandaloneInputModule inputModule = FindFirstObjectByType<RewiredStandaloneInputModule>();
             inputModule.allowMouseInput = false;
-            if (SceneManager.GetSceneByName("MainMenu").isLoaded) MessageBox.Instance.Show($"Welcome to {Application.productName} !<br>Loading custom songs takes a <b>VERY</b> long time, "
-            + "so if you don't want to wait, please exit the game and move your custom songs somewhere else to access the online song catalog, "
-            + "or simply wait.<br>Press OK to continue.", "Message", new List<MessageBox.MethodEntry> { new MessageBox.MethodEntry { methodName = "OK", method = async () => {await LoadGame();} } });
+
+            yield return LoadGame();
         }
         else
         {
@@ -70,17 +76,17 @@ public class PlayerPrefsLoader : MonoBehaviour
 
     public async Task LoadAllSFX()
     {
-        SFXPlayer sFXPlayer = FindAnyObjectByType<SFXPlayer>();
-        if (sFXPlayer != null)
+        if (SFXPlayer.Instance != null)
         {
-            if (sFXPlayer.loadedAudioClips.Count == 0)
+            if (SFXPlayer.Instance.loadedAudioClips.Count == 0)
             {
                 string[] audioclips = Directory.GetFiles(Path.Combine(Application.streamingAssetsPath, "SFXPacks", GameManager.Instance.GetSFXPackName()));
                 foreach (string clip in audioclips)
                 {
                     if (clip.EndsWith("meta")) continue;
                     AudioClip clip1 = await MusicPlayer.Instance.LoadUnityAudioFile(clip);
-                    sFXPlayer.LoadActualClip(clip1);
+                    SFXPlayer.Instance.LoadActualClip(clip1);
+                    await Task.Yield();
                 }
             }
             else
@@ -172,6 +178,7 @@ public class PlayerPrefsLoader : MonoBehaviour
                         ind++;
                         await Task.Yield();
                     }
+                    NotificationHandler.Instance.ShowDefaultNotifWithTimeout($"Loaded {ind} custom songs.", 5f);
                     return true;
                 }
                 else

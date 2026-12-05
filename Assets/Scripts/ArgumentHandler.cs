@@ -14,7 +14,7 @@ public class ArgumentHandler : MonoBehaviour
         {
             if (arg == "--help")
             {
-                SafeMessageBox.Instance.Show("TODO: show about screen", "Help", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.None);
+                SafeMessageBox.Show("TODO: show about screen", "Help", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.None);
             }
         }
     }

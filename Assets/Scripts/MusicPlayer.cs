@@ -191,32 +191,31 @@ public class MusicPlayer : MonoBehaviour
         src.Play();
         return testClip.length;
     }
+
     public async Task<AudioClip> LoadUnityAudioFile(string filePath)
     {
         if (string.IsNullOrEmpty(filePath)) return null;
+
         string uriPath = filePath.Contains("://") ? filePath : new Uri(Path.GetFullPath(filePath)).AbsoluteUri;
         using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(uriPath, GetUnityAudioType(filePath)))
         {
-            UnityWebRequestAsyncOperation operation = uwr.SendWebRequest();
-            while (!operation.isDone) await Task.Yield();
+            var oper = uwr.SendWebRequest();
+            while (!oper.isDone) await Task.Yield();
+
             if (uwr.result != UnityWebRequest.Result.Success)
             {
                 Debug.LogError("Error loading audio clip: " + uwr.error);
                 return null;
             }
-            else
+
+            AudioClip clip = DownloadHandlerAudioClip.GetContent(uwr);
+            if (clip != null)
             {
-                AudioClip clip = DownloadHandlerAudioClip.GetContent(uwr);
-                if (clip != null)
-                {
-                    clip.name = Path.GetFileNameWithoutExtension(filePath);
-                    return clip;
-                }
-                else
-                {
-                    return null;
-                }
+                clip.name = Path.GetFileNameWithoutExtension(filePath);
+                return clip;
             }
+
+            return null;
         }
     }
 

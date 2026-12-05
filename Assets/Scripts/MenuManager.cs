@@ -51,7 +51,8 @@ public class MenuManager : MonoBehaviour
         PlayAllSongs,
         ToggleOSMod,
         ToggleHWMod,
-        ToggleFullscreen
+        ToggleFullscreen,
+        NotImplemented
     }
 
     [Serializable]
@@ -97,6 +98,7 @@ public class MenuManager : MonoBehaviour
     private readonly Dictionary<int, MenuButtonBinding> legacySubmitBindings = new Dictionary<int, MenuButtonBinding>();
     private string currentMenuId = string.Empty;
     private bool isLaunchingSong;
+    private bool lastTextBoxFocusState;
     private GameObject lastTooltipSelection;
 
     private void Update()
@@ -104,6 +106,22 @@ public class MenuManager : MonoBehaviour
         GameObject selected = EventSystem.current != null
             ? EventSystem.current.currentSelectedGameObject
             : null;
+
+        TMP_InputField inputField = selected != null
+            ? selected.GetComponentInParent<TMP_InputField>()
+            : null;
+        bool isTextBoxFocused = inputField != null && inputField.isFocused;
+        OldInputManager inputManager = OldInputManager.Instance;
+        if (inputManager != null && isTextBoxFocused != lastTextBoxFocusState)
+        {
+            inputManager.SetIsTextBoxFocused(isTextBoxFocused);
+            lastTextBoxFocusState = isTextBoxFocused;
+        }
+
+        if (isTextBoxFocused && Input.GetKeyDown(KeyCode.Tab))
+        {
+            SelectNextControl();
+        }
 
         if (selected != lastTooltipSelection)
         {
@@ -496,6 +514,9 @@ public class MenuManager : MonoBehaviour
                     break;
                 case MenuAction.ToggleFullscreen:
                     GameManager.Instance.ToggleFullscreen();
+                    break;
+                case MenuAction.NotImplemented:
+                    StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout($"Not Implemented", 5f));
                     break;
             }
         }

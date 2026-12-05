@@ -60,22 +60,26 @@ public class NotificationHandler : MonoBehaviour
         SetNotifText(text);
         ShowNotif();
     }
-    public void ShowNotif()
+    public void ShowNotif(RiseDirection direction = RiseDirection.Up)
     {
         SFXPlayer sFX = FindAnyObjectByType<SFXPlayer>();
         sFX.PlayClip("notify");
-        StartCoroutine(RiseNotif(RiseDirection.Up));
+        StartCoroutine(RiseNotif(direction));
         notifShowing = true;
     }
-    public void HideNotif()
+    public void HideNotif(RiseDirection direction = RiseDirection.Down)
     {
-        StartCoroutine(RiseNotif(RiseDirection.Down));
+        StartCoroutine(RiseNotif(direction));
         notifShowing = false;
     }
-    public IEnumerator ShowNotifImmediatelyWithTimeout(string text, float timeout)
+    public void ShowDefaultNotifWithTimeout(string text, float timeout, RiseDirection direction = RiseDirection.Up)
+    {
+        StartCoroutine(ShowNotifImmediatelyWithTimeout(text, timeout, direction));
+    }
+    public IEnumerator ShowNotifImmediatelyWithTimeout(string text, float timeout, RiseDirection direction = RiseDirection.Up)
     {
         SetNotifText(text);
-        ShowNotif();
+        ShowNotif(direction);
         float elapsed = 0f;
         while (elapsed < timeout)
         {
