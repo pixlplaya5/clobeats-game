@@ -117,14 +117,33 @@ public class OnlineManager : MonoBehaviour
         public long dataLimit;
     }
 
-    public static OnlineManager Instance;
+    static OnlineManager _instance;
+    public static OnlineManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindAnyObjectByType<OnlineManager>();
+                if (_instance == null)
+                {
+                    var go = new GameObject("_OnlineManager");
+                    #if UNITY_EDITOR
+                    go.hideFlags = HideFlags.HideAndDontSave;
+                    #endif
+                    _instance = go.AddComponent<OnlineManager>();
+                }
+            }
+            return _instance;
+        }
+    }
 
     [Header("Server")]
     public string baseUrl = "http://localhost:8000";
 
     void Start()
     {
-        Instance = this;
+        
     }
 
     public string GetServerBaseUrl()
