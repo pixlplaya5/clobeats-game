@@ -177,7 +177,7 @@ public class OnlineManager : MonoBehaviour
 
     private string GetError(UnityWebRequest request)
     {
-        return $"{request.responseCode}: {request.downloadHandler.text}";
+        return $"HTTP {request.responseCode}: {request.downloadHandler.text}";
     }
 
     public IEnumerator Register(string username,

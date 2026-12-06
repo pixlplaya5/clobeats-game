@@ -607,7 +607,7 @@ PlayerSettings:
   microphoneUsageDescription: Your microphone will be used for playing as a vocalist.
     For more information please visit the [Wiki.](https://github.com/pixlplaya5/clobeats-game/wiki)
   bluetoothUsageDescription: 
-  macOSTargetOSVersion: 10.11
+  macOSTargetOSVersion: 10.13.0
   switchNMETAOverride: 
   switchNetLibKey: 
   switchSocketMemoryPoolSize: 6144
@@ -1007,4 +1007,4 @@ PlayerSettings:
   hmiLoadingImage: {fileID: 0}
   platformRequiresReadableAssets: 0
   virtualTexturingSupportEnabled: 0
-  insecureHttpOption: 0
+  insecureHttpOption: 2
