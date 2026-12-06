@@ -14,14 +14,21 @@ public class PlayerPrefsLoader : MonoBehaviour
     public GameObject blankImage;
     public GameObject indefiniteLoadingScreen;
 
-    void Awake()
+    async void Awake()
+    {
+        if (await LoadAllSFX())
+        {
+            NormalLoadLifecycle();
+        }
+    }
+
+    public void NormalLoadLifecycle()
     {
         StartCoroutine(LoadLifecycle());
     }
 
     IEnumerator LoadLifecycle()
     {
-        _ = LoadAllSFX();
         if (autoLoad)
         {
             if (indefiniteLoadingScreen != null)
@@ -76,7 +83,7 @@ public class PlayerPrefsLoader : MonoBehaviour
         }
     }
 
-    public async Task LoadAllSFX()
+    public async Task<bool> LoadAllSFX()
     {
         if (SFXPlayer.Instance != null)
         {
@@ -92,17 +99,21 @@ public class PlayerPrefsLoader : MonoBehaviour
                         SFXPlayer.Instance.LoadActualClip(clip1);
                         await Task.Yield();
                     }
+                    return true;
                 }
                 else
                 {
                     Debug.LogWarning("No sound effects found in current pack.");
+                    return false;
                 }
             }
             else
             {
                 Debug.LogWarning("All sound effects are already loaded.");
+                return false;
             }
         }
+        return false;
     }
 
     public async Task<bool> LoadGame(bool loadMainMenu = true)
