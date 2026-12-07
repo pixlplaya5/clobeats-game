@@ -1008,36 +1008,20 @@ public class NoteSpawner : MonoBehaviour
             if (visual != null)
             visual.gemColor = gemColor;
 
-        // hopo handling
-        //lastNoteSpawnTime = lastN?.spawnTime ?? n.spawnTime;
         int calcThreshold = (resolution / 3) + 1; // 192 = 64 ticks, 480 = 160 ticks
-        if (lastN != null)
-        {
-            if (lastN.belongingPart == "drums" || n.belongingPart == "drums")
-            {
-                // force all notes for drums gamepad mode
-                if (visual != null)
-                    visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
-            }
-            if (GameManager.Instance.gamepadMode)
-            {
-                // force all notes for keyboard / gamepad mode
-                if (visual != null)
-                    visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
-            }
-            if (Mathf.Abs(lastN.spawnTime - n.spawnTime) < calcThreshold && lastN.fret != n.fret)
-            {
-                inst.AddComponent<HopoIndicator>();
-                if (visual != null)
-                    visual.currentNoteType = NoteVisualChanger.NoteType.HOPO;
-            }
-            if (Mathf.Abs(lastN.spawnTime - n.spawnTime) == 0 || Mathf.Abs(lastN.spawnTimeMs - n.spawnTimeMs) == 0)
-            {
-                if (visual != null)
-                    visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
-            }
-        }
         
+        // hopo handling
+        if (!GameManager.Instance.gamepadMode)
+        {
+            //lastNoteSpawnTime = lastN?.spawnTime ?? n.spawnTime;
+            if (visual != null)
+                visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
+        }
+        else
+        {
+            if (visual != null)
+                visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
+        }
 
         // fret-release handling
         if (n.isfretRelease && allowReleaseNotes)

@@ -22,6 +22,7 @@ public class ExceptionManager : MonoBehaviour
     void HandleLog(string logString, string stackTrace, LogType type)
     {
         System.Console.WriteLine($"[{Time.time}]: [{type}]: \"{logString}\"");
+        //NotificationHandler.Instance?.ShowDefaultNotifWithTimeout($"[{Time.time}]: [{type}]: \"{logString}\"", 5f);
 
         //using (StreamWriter sw = new StreamWriter(Path.Combine(Application.persistentDataPath, $"cb_log_{Time.time}.log")))
         //{

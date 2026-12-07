@@ -967,8 +967,8 @@ public class MusicPlayer : MonoBehaviour
         };
         List<SaveData.DataEntry> dataEntries = new List<SaveData.DataEntry>
         {
-            { new SaveData.DataEntry { key = "teir", value = SaveData.CalculateTeir((GameManager.Instance.currentSongNotes.Count / UIUpdater.Instance.savedGeneralNotesHit) * 100) } },
-            { new SaveData.DataEntry { key = "acc", value = ((GameManager.Instance.currentSongNotes.Count / UIUpdater.Instance.savedGeneralNotesHit) * 100).ToString() } },
+            { new SaveData.DataEntry { key = "teir", value = SaveData.CalculateTeir((GameManager.Instance.currentSongNotes.Count / UIUpdater.Instance.savedPerfectNotesHit) * 100) } },
+            { new SaveData.DataEntry { key = "acc", value = ((GameManager.Instance.currentSongNotes.Count / UIUpdater.Instance.savedPerfectNotesHit) * 100).ToString() } },
             { new SaveData.DataEntry { key = "name", value = GameManager.Instance.currentSongTitle } },
             { new SaveData.DataEntry { key = "score", value = UIUpdater.Instance.savedScore.ToString() } },
             { new SaveData.DataEntry { key = "perfect", value = UIUpdater.Instance.savedPerfectNotesHit.ToString() } },

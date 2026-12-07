@@ -16,6 +16,11 @@ public class PlayerPrefsLoader : MonoBehaviour
 
     async void Awake()
     {
+        await Task.Delay(1000); // wait for 1 second to ensure all other initializations are done
+        if (indefiniteLoadingScreen != null)
+        {
+            indefiniteLoadingScreen.SetActive(true);
+        }
         if (await LoadAllSFX())
         {
             NormalLoadLifecycle();
@@ -29,36 +34,13 @@ public class PlayerPrefsLoader : MonoBehaviour
 
     IEnumerator LoadLifecycle()
     {
-        if (autoLoad)
-        {
-            if (indefiniteLoadingScreen != null)
-            {
-                indefiniteLoadingScreen.SetActive(true);
-            }
+        yield return SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
 
-            Debug.Log("Auto Load enabled.");
-            yield return SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
+        RewiredStandaloneInputModule inputModule = FindFirstObjectByType<RewiredStandaloneInputModule>();
+        inputModule.allowMouseInput = false;
 
-            RewiredStandaloneInputModule inputModule = FindFirstObjectByType<RewiredStandaloneInputModule>();
-            inputModule.allowMouseInput = false;
-
-            _ = LoadGame();
-            yield return null;
-        }
-        else
-        {
-            Debug.Log("Auto Load disabled.");
-            if (blankImage != null)
-            {
-                blankImage.SetActive(false);
-            }
-            if (indefiniteLoadingScreen != null)
-            {
-                indefiniteLoadingScreen.SetActive(false);
-            }
-            RewiredStandaloneInputModule inputModule = FindFirstObjectByType<RewiredStandaloneInputModule>();
-            inputModule.allowMouseInput = true;
-        }
+        yield return LoadGame();
+        yield return null;
     }
 
     void OnEnable()
@@ -104,6 +86,7 @@ public class PlayerPrefsLoader : MonoBehaviour
                 else
                 {
                     Debug.LogWarning("No sound effects found in current pack.");
+                    NotificationHandler.Instance?.ShowDefaultNotifWithTimeout($"[SFXPlayer.LoadAllSFX] No sound effects found in {GameManager.Instance.sfxPackName}.", 5f);
                     return false;
                 }
             }
@@ -113,7 +96,12 @@ public class PlayerPrefsLoader : MonoBehaviour
                 return false;
             }
         }
-        return false;
+        else
+        {
+            Debug.LogError("SFXPlayer instance is null.");
+            NotificationHandler.Instance?.ShowDefaultNotifWithTimeout($"[SFXPlayer.LoadAllSFX] SFXPlayer instance is null.", 5f);
+            return false;
+        }
     }
 
     public async Task<bool> LoadGame(bool loadMainMenu = true)
