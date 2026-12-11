@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -10,6 +11,18 @@ using UnityEngine.SceneManagement;
 public class LaneInputManager : MonoBehaviour
 {
     public static LaneInputManager Instance;
+
+    [Serializable]
+    public class InputSynchros
+    {
+        public string syncInPlain;
+        public float syncInSeconds; // convert to ms for player view
+    }
+
+    public List<InputSynchros> synchros = new List<InputSynchros>();
+
+    public GameObject synchroVisual;
+
     public float hitWindowSeconds = 0.15f; // +/- timing window in seconds
 
     // Optional: assign a simple transparent prefab (SpriteRenderer or UI Image) that will be
@@ -369,181 +382,206 @@ public class LaneInputManager : MonoBehaviour
 
     bool TryHitLane(int laneIndex, bool autoHit = false, NoteVisualChanger.NoteType noteType = NoteVisualChanger.NoteType.Forced, bool isChord = false)
     {
-        if (NoteSpawner.Instance == null) return false;
-        float spacingFactor = GameManager.Instance.GetNoteSpeed();
-        float strikeY = NoteSpawner.Instance.GetStrikeLineY();
-        // Use the same base Y as NoteSpawner so world Y <-> seconds mapping matches:
-        float baseY = strikeY + NoteSpawner.Instance.startingYPosition + NoteSpawner.Instance.startingYOffset;
-        note = LaneManager.Instance.GetNextNoteInLane(laneIndex);
-        if (note == null) return false;
-        float noteY = note.transform.position.y;
-        // Prefer scheduled song time if available (more accurate and synced to audio DSP clock)
-        var sched = note.GetComponent<ScheduledTime>();
-        //mp = FindAnyObjectByType<MusicPlayer>();
-        float currentSongSeconds = MusicPlayer.Instance != null ? (float)MusicPlayer.Instance.GetElapsedTimeDsp() : Time.time;
-        var visual = note.GetComponent<NoteVisualChanger>();
+        try
+        {
+            if (NoteSpawner.Instance == null) return false;
+            float spacingFactor = GameManager.Instance.GetNoteSpeed();
+            float strikeY = NoteSpawner.Instance.GetStrikeLineY();
+            // Use the same base Y as NoteSpawner so world Y <-> seconds mapping matches:
+            float baseY = strikeY + NoteSpawner.Instance.startingYPosition + NoteSpawner.Instance.startingYOffset;
+            note = LaneManager.Instance.GetNextNoteInLane(laneIndex);
+            if (note == null) return false;
+            float noteY = note.transform.position.y;
+            // Prefer scheduled song time if available (more accurate and synced to audio DSP clock)
+            var sched = note.GetComponent<ScheduledTime>();
+            //mp = FindAnyObjectByType<MusicPlayer>();
+            float currentSongSeconds = MusicPlayer.Instance != null ? (float)MusicPlayer.Instance.GetElapsedTimeDsp() : Time.time;
+            var visual = note.GetComponent<NoteVisualChanger>();
             
-        if (sched != null)
-        {
-            // scheduledSeconds is the song time when the note should be at the strike line
-            secondsUntil = sched.scheduledSeconds - currentSongSeconds;
-        }
-        else
-        {
-            // Fallback to world-Y -> time mapping used by NoteSpawner
-            // NoteSpawner: y = strikeY + startingYPosition + startingYOffset + (timeSeconds + spawnLeadSeconds) * spacingFactor
-            // therefore timeSeconds = (y - baseY) / spacingFactor - spawnLeadSeconds
-            secondsUntil = (noteY - baseY) / Mathf.Max(0.0001f, spacingFactor) - NoteSpawner.Instance.spawnLeadSeconds;
-        }
-        float autoHitWindowSeconds = Mathf.Min(0, hitWindowSeconds);
-        if (Mathf.Abs(secondsUntil) <= hitWindowSeconds && !autoHit)
-        {
-            Debug.Log("PlayerHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + hitWindowSeconds + ")");
-            lastHitLane = laneIndex;
-            var sustainComp = note.GetComponent<SustainedNote>();
-            if (visual != null)
+            if (sched != null)
             {
-                if (visual.currentNoteType == noteType)
+                // scheduledSeconds is the song time when the note should be at the strike line
+                secondsUntil = sched.scheduledSeconds - currentSongSeconds;
+            }
+            else
+            {
+                // Fallback to world-Y -> time mapping used by NoteSpawner
+                // NoteSpawner: y = strikeY + startingYPosition + startingYOffset + (timeSeconds + spawnLeadSeconds) * spacingFactor
+                // therefore timeSeconds = (y - baseY) / spacingFactor - spawnLeadSeconds
+                secondsUntil = (noteY - baseY) / Mathf.Max(0.0001f, spacingFactor) - NoteSpawner.Instance.spawnLeadSeconds;
+            }
+            float autoHitWindowSeconds = Mathf.Min(0, hitWindowSeconds);
+            if (Mathf.Abs(secondsUntil) <= hitWindowSeconds && !autoHit)
+            {
+                Debug.Log("PlayerHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + hitWindowSeconds + ")");
+                GameObject syncro = Instantiate(synchroVisual);
+                syncro.transform.position = new Vector3(laneIndex - 2, 0, 0);
+                SyncIndObject syncInd = syncro.GetComponent<SyncIndObject>();
+                if (syncInd)
                 {
-                    LaneManager.Instance.UnregisterNote(note);
+                    var sync = synchros.Find(s => s.syncInSeconds <= Mathf.Abs(secondsUntil));
+                    syncInd.msText = secondsUntil * 1000;
+                    syncInd.plainText = sync != null ? sync.syncInPlain : "null";
                 }
-                else if (noteType == NoteVisualChanger.NoteType.Any)
+                lastHitLane = laneIndex;
+                var sustainComp = note.GetComponent<SustainedNote>();
+                if (visual != null)
                 {
-                    LaneManager.Instance.UnregisterNote(note);
+                    if (visual.currentNoteType == noteType)
+                    {
+                        LaneManager.Instance.UnregisterNote(note);
+                    }
+                    else if (noteType == NoteVisualChanger.NoteType.Any)
+                    {
+                        LaneManager.Instance.UnregisterNote(note);
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+            
+
+                Color sustainColor = Color.white;
+
+                if (sustainComp != null && sustainComp.durationSeconds > 0f)
+                {
+                    NoteSpawner.Instance.ReturnObjectToPool(note);
+                    // Start sustain tracking instead of immediately returning to pool.
+                    activeSustains.Add(new ActiveSustain
+                    {
+                        note = note,
+                        endTime = (float)MusicPlayer.Instance.currentTimeDSP + sustainComp.durationSeconds,
+                        lane = laneIndex
+                    });
+                    // Optionally: play sustain start FX / scoring events here
+                    if (ImprovedStrikeline.Instance != null)
+                    {
+                        ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                        ImprovedStrikeline.Instance.HitSustain(laneIndex - 2); // zero-based xOffset
+                        ImprovedStrikeline.Instance.SLTopHold(laneIndex);
+                    }
+                    int visualLaneInd = 0;
+                    switch (laneIndex)
+                    {
+                        case 0: sustainColor = Color.green; visualLaneInd = 0; break;
+                        case 1: sustainColor = Color.red; visualLaneInd = 1; break;
+                        case 2: sustainColor = Color.yellow; visualLaneInd = 2; break;
+                        case 3: sustainColor = Color.blue; visualLaneInd = 3; break;
+                        case 4: sustainColor = new Color(1f, 0.5f, 0f); visualLaneInd = 4; break;
+                        case 7: sustainColor = Color.magenta; visualLaneInd = 2; break;
+                        case 8: sustainColor = Color.green; visualLaneInd = 2; break;
+                    }
+                    // Spawn / show separate sustain visual managed by SustainManager
+                    if (SustainManager.Instance != null)
+                    {
+                        SustainManager.Instance.StartSustain(visualLaneInd, sustainComp.durationSeconds, sustainColor, isChord);
+                    }
                 }
                 else
                 {
-                    return false;
+                    NoteSpawner.Instance.ReturnObjectToPool(note);
+                    // Optionally: play tap FX / scoring events here
+                    if (ImprovedStrikeline.Instance != null)
+                    {
+                        if (laneIndex == 7)
+                        {
+                            ImprovedStrikeline.Instance.HitNote(7);
+                            ImprovedStrikeline.Instance.SLTopHit(laneIndex);
+                        }
+                        else
+                        {
+                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                            ImprovedStrikeline.Instance.SLTopHit(laneIndex);
+                        }
+                    }
                 }
+                return true;
             }
-            
-
-            Color sustainColor = Color.white;
-
-            if (sustainComp != null && sustainComp.durationSeconds > 0f)
+            else if (secondsUntil <= autoHitWindowSeconds && autoHit)
             {
-                NoteSpawner.Instance.ReturnObjectToPool(note);
-                // Start sustain tracking instead of immediately returning to pool.
-                activeSustains.Add(new ActiveSustain
+                Debug.Log("AutoHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + autoHitWindowSeconds + ")");
+                GameObject syncro = Instantiate(synchroVisual);
+                syncro.transform.position = new Vector3(laneIndex - 2, 0, 0);
+                SyncIndObject syncInd = syncro.GetComponent<SyncIndObject>();
+                if (syncInd)
                 {
-                    note = note,
-                    endTime = (float)MusicPlayer.Instance.currentTimeDSP + sustainComp.durationSeconds,
-                    lane = laneIndex
-                });
-                // Optionally: play sustain start FX / scoring events here
-                if (ImprovedStrikeline.Instance != null)
-                {
-                    ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
-                    ImprovedStrikeline.Instance.HitSustain(laneIndex - 2); // zero-based xOffset
-                    ImprovedStrikeline.Instance.SLTopHold(laneIndex);
+                    var sync = synchros.Find(s => s.syncInSeconds <= Mathf.Abs(secondsUntil));
+                    syncInd.msText = secondsUntil * 1000;
+                    syncInd.plainText = sync != null ? sync.syncInPlain : "null";
                 }
-                int visualLaneInd = 0;
-                switch (laneIndex)
+                lastHitLane = laneIndex;
+                var sustainComp = note.GetComponent<SustainedNote>();
+                LaneManager.Instance.UnregisterNote(note);
+                Color sustainColor = Color.white;
+
+                if (sustainComp != null && sustainComp.durationSeconds > 0f)
                 {
-                    case 0: sustainColor = Color.green; visualLaneInd = 0; break;
-                    case 1: sustainColor = Color.red; visualLaneInd = 1; break;
-                    case 2: sustainColor = Color.yellow; visualLaneInd = 2; break;
-                    case 3: sustainColor = Color.blue; visualLaneInd = 3; break;
-                    case 4: sustainColor = new Color(1f, 0.5f, 0f); visualLaneInd = 4; break;
-                    case 7: sustainColor = Color.magenta; visualLaneInd = 2; break;
-                    case 8: sustainColor = Color.green; visualLaneInd = 2; break;
+                    NoteSpawner.Instance.ReturnObjectToPool(note);
+                    // Start sustain tracking instead of immediately returning to pool.
+                    activeSustains.Add(new ActiveSustain
+                    {
+                        note = note,
+                        endTime = (float)MusicPlayer.Instance.currentTimeDSP + sustainComp.durationSeconds,
+                        lane = laneIndex
+                    });
+                    // Optionally: play sustain start FX / scoring events here
+                    if (ImprovedStrikeline.Instance != null)
+                    {
+                        if (laneIndex != 7) 
+                        {
+                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                        }
+                        else
+                        {
+                            ImprovedStrikeline.Instance.HitNote(7);
+                        }
+                        ImprovedStrikeline.Instance.HitSustain(laneIndex - 2); // zero-based xOffset
+                        ImprovedStrikeline.Instance.SLTopHold(laneIndex);
+                    }
+                    int visualLaneInd = 0;
+                    switch (laneIndex)
+                    {
+                        case 0: sustainColor = Color.green; visualLaneInd = 0; break;
+                        case 1: sustainColor = Color.red; visualLaneInd = 1; break;
+                        case 2: sustainColor = Color.yellow; visualLaneInd = 2; break;
+                        case 3: sustainColor = Color.blue; visualLaneInd = 3; break;
+                        case 4: sustainColor = new Color(1f, 0.5f, 0f); visualLaneInd = 4; break;
+                        case 7: sustainColor = Color.magenta; visualLaneInd = 2; break;
+                        case 8: sustainColor = Color.green; visualLaneInd = 2; break;
+                    }
+                    // Spawn / show separate sustain visual managed by SustainManager
+                    if (SustainManager.Instance != null)
+                    {
+                        SustainManager.Instance.StartSustain(visualLaneInd, sustainComp.durationSeconds, sustainColor, isChord);
+                    }
                 }
-                // Spawn / show separate sustain visual managed by SustainManager
-                if (SustainManager.Instance != null)
+                else
                 {
-                    SustainManager.Instance.StartSustain(visualLaneInd, sustainComp.durationSeconds, sustainColor, isChord);
+                    NoteSpawner.Instance.ReturnObjectToPool(note);
+                    // Optionally: play tap FX / scoring events here
+                    if (ImprovedStrikeline.Instance != null)
+                    {
+                        if (laneIndex == 7)
+                        {
+                            ImprovedStrikeline.Instance.HitNote(7);
+                            ImprovedStrikeline.Instance.SLTopHit(laneIndex);
+                        }
+                        else
+                        {
+                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                            ImprovedStrikeline.Instance.SLTopHit(laneIndex);
+                        }
+                    }
                 }
+                return true;
             }
             else
             {
-                NoteSpawner.Instance.ReturnObjectToPool(note);
-                // Optionally: play tap FX / scoring events here
-                if (ImprovedStrikeline.Instance != null)
-                {
-                    if (laneIndex == 7)
-                    {
-                        ImprovedStrikeline.Instance.HitNote(7);
-                        ImprovedStrikeline.Instance.SLTopHit(laneIndex);
-                    }
-                    else
-                    {
-                        ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
-                        ImprovedStrikeline.Instance.SLTopHit(laneIndex);
-                    }
-                }
+                return false;
             }
-            return true;
         }
-        else if (secondsUntil <= autoHitWindowSeconds && autoHit)
-        {
-            Debug.Log("AutoHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + autoHitWindowSeconds + ")");
-            lastHitLane = laneIndex;
-            var sustainComp = note.GetComponent<SustainedNote>();
-            LaneManager.Instance.UnregisterNote(note);
-            Color sustainColor = Color.white;
-
-            if (sustainComp != null && sustainComp.durationSeconds > 0f)
-            {
-                NoteSpawner.Instance.ReturnObjectToPool(note);
-                // Start sustain tracking instead of immediately returning to pool.
-                activeSustains.Add(new ActiveSustain
-                {
-                    note = note,
-                    endTime = (float)MusicPlayer.Instance.currentTimeDSP + sustainComp.durationSeconds,
-                    lane = laneIndex
-                });
-                // Optionally: play sustain start FX / scoring events here
-                if (ImprovedStrikeline.Instance != null)
-                {
-                    if (laneIndex != 7) 
-                    {
-                        ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
-                    }
-                    else
-                    {
-                        ImprovedStrikeline.Instance.HitNote(7);
-                    }
-                    ImprovedStrikeline.Instance.HitSustain(laneIndex - 2); // zero-based xOffset
-                    ImprovedStrikeline.Instance.SLTopHold(laneIndex);
-                }
-                int visualLaneInd = 0;
-                switch (laneIndex)
-                {
-                    case 0: sustainColor = Color.green; visualLaneInd = 0; break;
-                    case 1: sustainColor = Color.red; visualLaneInd = 1; break;
-                    case 2: sustainColor = Color.yellow; visualLaneInd = 2; break;
-                    case 3: sustainColor = Color.blue; visualLaneInd = 3; break;
-                    case 4: sustainColor = new Color(1f, 0.5f, 0f); visualLaneInd = 4; break;
-                    case 7: sustainColor = Color.magenta; visualLaneInd = 2; break;
-                    case 8: sustainColor = Color.green; visualLaneInd = 2; break;
-                }
-                // Spawn / show separate sustain visual managed by SustainManager
-                if (SustainManager.Instance != null)
-                {
-                    SustainManager.Instance.StartSustain(visualLaneInd, sustainComp.durationSeconds, sustainColor, isChord);
-                }
-            }
-            else
-            {
-                NoteSpawner.Instance.ReturnObjectToPool(note);
-                // Optionally: play tap FX / scoring events here
-                if (ImprovedStrikeline.Instance != null)
-                {
-                    if (laneIndex == 7)
-                    {
-                        ImprovedStrikeline.Instance.HitNote(7);
-                        ImprovedStrikeline.Instance.SLTopHit(laneIndex);
-                    }
-                    else
-                    {
-                        ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
-                        ImprovedStrikeline.Instance.SLTopHit(laneIndex);
-                    }
-                }
-            }
-            return true;
-        }
-        else
+        catch
         {
             return false;
         }

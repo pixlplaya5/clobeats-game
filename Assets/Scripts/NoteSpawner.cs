@@ -1013,7 +1013,12 @@ public class NoteSpawner : MonoBehaviour
         // hopo handling
         if (!GameManager.Instance.gamepadMode)
         {
-            //lastNoteSpawnTime = lastN?.spawnTime ?? n.spawnTime;
+            float lastNoteSpawnTime = lastN?.spawnTime ?? n.spawnTime;
+            if (n.spawnTime - lastNoteSpawnTime <= calcThreshold && n.fret != lastN?.fret)
+            {
+                if (visual != null)
+                    visual.currentNoteType = NoteVisualChanger.NoteType.HOPO;
+            }
             if (visual != null)
                 visual.currentNoteType = NoteVisualChanger.NoteType.Forced;
         }

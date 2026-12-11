@@ -9,7 +9,7 @@ public class GuitarPlayer : MonoBehaviour
         if (player != null)
         {
             //Shake(gameObject, 0.2f, 100);
-            //player.PlayClip("Tick");
+            player.PlayClip("Tick");
         }
     }
     public void SetOpacity(float amount)

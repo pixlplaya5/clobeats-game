@@ -1002,7 +1002,7 @@ public class MusicPlayer : MonoBehaviour
                 try
                 {
                     GameManager.Instance.currentSetlistIndex++;
-                    StartCoroutine(GameManager.Instance.PlaySongGlobal(GameManager.Instance.currentSetlistPaths[GameManager.Instance.currentSetlistIndex]));
+                    StartCoroutine(GameManager.Instance.PlaySongGlobal(GameManager.Instance.currentSetlistPaths[GameManager.Instance.currentSetlistIndex], false));
                 }
                 catch
                 {

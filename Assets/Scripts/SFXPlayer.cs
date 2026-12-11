@@ -26,7 +26,7 @@ public class SFXPlayer : MonoBehaviour
     
     public void PlayClip(string clipName)
     {
-        if (loadedAudioClips.TryGetValue(clipName, out var clip))
+        if (loadedAudioClips.TryGetValue(clipName.ToLowerInvariant(), out var clip))
         {
             audioSource.clip = null;
             audioSource.PlayOneShot(clip);
@@ -39,7 +39,7 @@ public class SFXPlayer : MonoBehaviour
 
     public void PlayFrozenClip(string clipName)
     {
-        if (loadedAudioClips.TryGetValue(clipName, out var clip))
+        if (loadedAudioClips.TryGetValue(clipName.ToLowerInvariant(), out var clip))
         {
             audioSource.clip = clip;
             audioSource.Play();
@@ -59,7 +59,7 @@ public class SFXPlayer : MonoBehaviour
         AudioClip clip = Resources.Load<AudioClip>(clipName);
         if (clip != null)
         {
-            loadedAudioClips.Add(clipName, clip);
+            loadedAudioClips.Add(clipName.ToLowerInvariant(), clip);
         }
         else
         {
@@ -70,7 +70,7 @@ public class SFXPlayer : MonoBehaviour
     {
         if (clip1 != null)
         {
-            loadedAudioClips.Add(clip1.name, clip1);
+            loadedAudioClips.Add(clip1.name.ToLowerInvariant(), clip1);
         }
         else
         {

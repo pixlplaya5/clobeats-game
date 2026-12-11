@@ -52,7 +52,9 @@ public class MenuManager : MonoBehaviour
         ToggleOSMod,
         ToggleHWMod,
         ToggleFullscreen,
-        NotImplemented
+        NotImplemented,
+        IncrementAudioOffset,
+        LaunchCalibration
     }
 
     [Serializable]
@@ -414,7 +416,7 @@ public class MenuManager : MonoBehaviour
                     PlaySelectedSong();
                     break;
                 case MenuAction.PlayCachedSong:
-                    StartCoroutine(GameManager.Instance.PlaySongGlobal(currentPreviewingSongPath));
+                    StartCoroutine(GameManager.Instance.PlaySongGlobal(currentPreviewingSongPath, false));
                     break;
                 case MenuAction.PlaySongFromPath:
                     MouseInputCheck mouseInputCheck1 = FindAnyObjectByType<MouseInputCheck>();
@@ -517,6 +519,14 @@ public class MenuManager : MonoBehaviour
                     break;
                 case MenuAction.NotImplemented:
                     StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout($"Not Implemented", 5f));
+                    break;
+                case MenuAction.IncrementAudioOffset:
+                    GameManager.Instance.SetAudioOffset(GameManager.Instance.GetAudioOffset() + float.Parse(actionArgs[0]));
+                    break;
+                case MenuAction.LaunchCalibration:
+                    ShowMenu("cal");
+                    GameManager.Instance.InitCalibration();
+                    StartCoroutine(GameManager.Instance.PlayRandomSong(true));
                     break;
             }
         }

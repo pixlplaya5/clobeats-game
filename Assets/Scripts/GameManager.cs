@@ -240,6 +240,11 @@ public class GameManager : MonoBehaviour
     public void SetAudioOffset(float seconds)
     {
         audioOffsetSeconds = seconds;
+        if (MusicPlayer.Instance?.isPaused == false)
+        {
+            MusicPlayer.Instance?.PauseAllStems();
+            MusicPlayer.Instance?.PlayAllStems();
+        }
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Audio Offset set to " + seconds, 5f));
     }
 
@@ -257,14 +262,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public IEnumerator PlaySongGlobal(string path)
+    public IEnumerator PlaySongGlobal(string path, bool isCalibrating)
     {
         if (GetIsLoading()) yield return null;
         if (SceneManager.GetSceneByName("Gameplay").isLoaded) SceneManager.UnloadSceneAsync("Gameplay");
         ResetAllValues();
         yield return EnableLoadUnCachedSongVisual(unDestructibleLoadingPhraseScreen, Path.Combine(path, "song.ini"));
         SetIsLoading(true);
-        MenuManager.Instance.ShowMenu("null");
+        if (!isCalibrating) MenuManager.Instance.ShowMenu("null");
         if (SongFolderLoader.Instance != null)
         {
             yield return SongFolderLoader.Instance.Load(path);
@@ -296,9 +301,30 @@ public class GameManager : MonoBehaviour
             currentSetlistPaths.Add(path.path);
         }
         currentSetlistIndex = 0;
-        yield return StartCoroutine(PlaySongGlobal(currentSetlistPaths[currentSetlistIndex]));
+        yield return StartCoroutine(PlaySongGlobal(currentSetlistPaths[currentSetlistIndex], false));
         inSetlist = true;
         yield return null;
+    }
+
+    public void InitCalibration()
+    {
+        LaneInputManager.Instance.ToggleAutoplay(true);
+        SwapInstrument("Guitar");
+        SwapDifficulty("Expert");
+        MouseInputCheck mouseInputCheck = FindAnyObjectByType<MouseInputCheck>();
+        mouseInputCheck.allowMouseInput = true;
+    }
+
+    public IEnumerator PlayRandomSong(bool cal)
+    {
+        if (songFolders.Count == 0)
+        {
+            Debug.LogWarning("[GameManager.PlayRandomSong] No songs available to play.");
+            yield break;
+        }
+        int randomIndex = UnityEngine.Random.Range(0, songFolders.Count);
+        string randomPath = songFolders[randomIndex].path;
+        yield return StartCoroutine(PlaySongGlobal(randomPath, cal));
     }
 
     public void ExitGame(bool ask)
@@ -438,24 +464,43 @@ public class GameManager : MonoBehaviour
     }
     public IEnumerator CacheAudioFile(string filePath, int songID)
     {
-        if (string.IsNullOrEmpty(filePath)) yield return null;
-        string uriPath = new System.Uri(filePath).AbsoluteUri;
-        using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(uriPath, AudioType.UNKNOWN))
+        if (string.IsNullOrEmpty(filePath)) yield break;
+
+        UnityWebRequest uwr = null;
+        try
+        {
+            string uriPath = new System.Uri(filePath).AbsoluteUri;
+            uwr = UnityWebRequestMultimedia.GetAudioClip(uriPath, AudioType.UNKNOWN);
+        }
+        catch
+        {
+        }
+
+        if (uwr == null) yield break;
+
+        using (uwr)
         {
             yield return uwr.SendWebRequest();
-            if (uwr.result == UnityWebRequest.Result.ConnectionError || uwr.result == UnityWebRequest.Result.ProtocolError)
+            try
             {
-                Debug.LogError("Error loading audio clip: " + uwr.error);
-            }
-            else
-            {
-                AudioClip clip = DownloadHandlerAudioClip.GetContent(uwr);
-                if (clip != null)
+                if (uwr.result == UnityWebRequest.Result.ConnectionError || uwr.result == UnityWebRequest.Result.ProtocolError)
                 {
-                    cachedAudioClips.Add(songID, clip);
+                    Debug.LogError("Error loading audio clip: " + uwr.error);
+                }
+                else
+                {
+                    AudioClip clip = DownloadHandlerAudioClip.GetContent(uwr);
+                    if (clip != null)
+                    {
+                        cachedAudioClips.Add(songID, clip);
+                    }
                 }
             }
+            catch
+            {
+            }
         }
+
         yield return null;
     }
     public string FindSongInPath(string path)

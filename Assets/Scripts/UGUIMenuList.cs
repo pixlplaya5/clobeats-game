@@ -537,9 +537,10 @@ public class UGUIMenuList : MonoBehaviour
         try
         {
             string[] files = await Task.Run(() => Directory.GetFiles(songPath));
-            return files.Any(path =>
+            bool matchingAudioFound = files.Any(path =>
                 string.Equals(Path.GetFileNameWithoutExtension(path), query, StringComparison.OrdinalIgnoreCase)
                 && SupportedAudioFormats.Contains(Path.GetExtension(path).ToLowerInvariant()));
+            return matchingAudioFound || PlayerPrefsLoader.HasAvailablePreviewStems(files);
         }
         catch (Exception ex)
         {

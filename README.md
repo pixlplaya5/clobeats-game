@@ -42,11 +42,10 @@ _Note: These requirements are untested and may not correspond to your actual sys
 
 Every time the game launches, it will scan your song library in a specific folder `C:\Users\$USER\Documents\CloBeats\songs\local`, so it may take a while to start the game.
 
-It takes a while to scan songs in the Editor, so a built version of the game can be used instead of the Unity Editor.
+If your song library has custom songs, it will take a **ETERNITY** based on how large your library is to load for the first time thanks to a new update that will try to remux each song into a 30-second preview. A cache will be generated to ensure future game loading won't take an eternity by referencing generated song preview .WAV files and metadata via JSON.
 
 Your song library must be less than 50 songs, but there is no definite limit on the number of songs, because I didn't test with that many songs.
 
-Also, your songs must have a playable `preview.ogg` file that is at least 15-30 seconds long to be listed.
 
 In the future, when network songs are available to download, they will be saved to `C:\Users\$USER\Documents\CloBeats\songs\network`.
 

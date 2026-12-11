@@ -2060,6 +2060,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32c6c637723c98c4aa20fa7ab16c9e0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaneInputManager
+  synchros:
+  - syncInPlain: Perfect
+    syncInSeconds: 0.02
+  - syncInPlain: Good
+    syncInSeconds: 0.04
+  - syncInPlain: Okay
+    syncInSeconds: 0.08
+  - syncInPlain: Bad
+    syncInSeconds: 0.15
+  synchroVisual: {fileID: 3746999504004163375, guid: 42eb93063be69f340be2d45a92896b69, type: 3}
   hitWindowSeconds: 0.15
   hitWindowPrefab: {fileID: 8467358303085266646, guid: 5628b9d99c65aa8409a52c3ab026232e, type: 3}
   gamepadSustainTimeoutSeconds: 0.15
