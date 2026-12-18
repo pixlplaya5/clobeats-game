@@ -47,6 +47,10 @@ public class GameManager : MonoBehaviour
         PlayNextSong,
         Autosave,
         SongFailed,
+        Autoplay,
+        LaneIsChord,
+        LaneIsFreestyle,
+        LaneIsRegular,
     }
     public bool inSetlist = false;
     public float hyperspeed = 12f;

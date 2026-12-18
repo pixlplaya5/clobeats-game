@@ -90,10 +90,10 @@ public class ImprovedStrikeline : MonoBehaviour
         }
     }
 
-    public void HitNote(float xOffset = 0f)
+    public void HitNote(float xOffset, int midiVelocity)
     {
         Vector3 flamePosition = new Vector3(xOffset, gameObject.transform.position.y, gameObject.transform.position.z);
-        StartCoroutine(NoteFlame(flamePosition, 0.5f));
+        StartCoroutine(NoteFlame(flamePosition, 0.5f, midiVelocity));
         if (UIUpdater.Instance != null)
         {
             UIUpdater.Instance.UpdateForNoteHit();
@@ -118,7 +118,7 @@ public class ImprovedStrikeline : MonoBehaviour
     }
 
     // co-routines
-    public IEnumerator NoteFlame(Vector3 fret, float duration = 0.5f)
+    public IEnumerator NoteFlame(Vector3 fret, float duration, float scale)
     {
         GameObject flamePrefab = null;
         Vector3 purpleCentered = new Vector3(0,0,0);
@@ -179,6 +179,7 @@ public class ImprovedStrikeline : MonoBehaviour
         {
             Quaternion rotation = Quaternion.Euler(-90f, 0f, 0f);
             GameObject flame = Instantiate(flamePrefab, fret, rotation);
+            flame.transform.localScale = new Vector3(scale / 127, scale / 127, scale / 127);
             yield return new WaitForSeconds(duration);
             Destroy(flame);
         }

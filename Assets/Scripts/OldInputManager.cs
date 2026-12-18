@@ -1,7 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System;
+using System.Collections.Concurrent;
 using System.Threading.Tasks;
 using Rewired;
+using Melanchall.DryWetMidi.Core;
+using Melanchall.DryWetMidi.Multimedia;
 
 
 public class OldInputManager : MonoBehaviour
@@ -29,6 +33,29 @@ public class OldInputManager : MonoBehaviour
 
     public bool isTextBoxFocused = false;
 
+    [Header("MIDI Input")]
+    [Tooltip("Exact DryWetMidi input device name. Leave blank to use the first available input.")]
+    public string midiInputDeviceName = "";
+    [Tooltip("MIDI note numbers for Green, Red, Yellow, Blue, and Orange, in that order.")]
+    public int[] midiNoteNumbers = { 60, 61, 62, 63, 64 };
+
+    private InputDevice midiInputDevice;
+    private readonly ConcurrentQueue<MidiNoteMessage> midiMessages = new ConcurrentQueue<MidiNoteMessage>();
+
+    private struct MidiNoteMessage
+    {
+        public int lane;
+        public int pressure;
+        public bool pressed;
+
+        public MidiNoteMessage(int lane, int pressure, bool pressed)
+        {
+            this.lane = lane;
+            this.pressure = pressure;
+            this.pressed = pressed;
+        }
+    }
+
     public bool GetIsTextBoxFocused()
     {
         return isTextBoxFocused;
@@ -45,6 +72,7 @@ public class OldInputManager : MonoBehaviour
     void Start()
     {
         Instance = this;
+        StartMidiInput();
     }
 
     void Awake()
@@ -55,6 +83,113 @@ public class OldInputManager : MonoBehaviour
         laneInputManager = FindFirstObjectByType<LaneInputManager>();
     }
 
+    private void StartMidiInput()
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(midiInputDeviceName))
+            {
+                midiInputDevice = InputDevice.GetByName(midiInputDeviceName);
+            }
+            else if (InputDevice.GetDevicesCount() > 0)
+            {
+                midiInputDevice = InputDevice.GetByIndex(0);
+            }
+            else
+            {
+                Debug.Log("No MIDI input devices are available.");
+                return;
+            }
+
+            midiInputDevice.EventReceived += OnMidiEventReceived;
+            midiInputDevice.StartEventsListening();
+            Debug.Log("Listening for MIDI input from " + midiInputDevice.Name + ".");
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError("Unable to start MIDI input" +
+                (string.IsNullOrWhiteSpace(midiInputDeviceName) ? "." : " from '" + midiInputDeviceName + "'.") +
+                " " + exception.Message);
+            if (midiInputDevice != null)
+            {
+                midiInputDevice.Dispose();
+                midiInputDevice = null;
+            }
+        }
+    }
+
+    private void OnMidiEventReceived(object sender, MidiEventReceivedEventArgs eventArgs)
+    {
+        if (eventArgs.Event is NoteOnEvent noteOn)
+        {
+            int velocity = noteOn.Velocity;
+            QueueMidiNote(noteOn.NoteNumber, velocity, velocity > 0);
+        }
+        else if (eventArgs.Event is NoteOffEvent noteOff)
+        {
+            QueueMidiNote(noteOff.NoteNumber, noteOff.Velocity, false);
+        }
+    }
+
+    private void QueueMidiNote(int noteNumber, int pressure, bool pressed)
+    {
+        if (midiNoteNumbers == null) return;
+
+        int laneCount = Mathf.Min(midiNoteNumbers.Length, 5);
+        for (int lane = 0; lane < laneCount; lane++)
+        {
+            if (midiNoteNumbers[lane] == noteNumber)
+            {
+                midiMessages.Enqueue(new MidiNoteMessage(lane, pressure, pressed));
+                return;
+            }
+        }
+    }
+
+    private void ProcessMidiMessages(bool acceptInput)
+    {
+        while (midiMessages.TryDequeue(out MidiNoteMessage message))
+        {
+            if (!acceptInput || laneInputManager == null) continue;
+
+            if (message.pressed)
+                laneInputManager.OnFretPressed(message.lane, message.pressure);
+            else
+                laneInputManager.OnFretReleased(message.lane, message.pressure);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (midiInputDevice == null) return;
+
+        midiInputDevice.EventReceived -= OnMidiEventReceived;
+        try
+        {
+            if (midiInputDevice.IsListeningForEvents)
+                midiInputDevice.StopEventsListening();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("Unable to stop MIDI input cleanly: " + exception.Message);
+        }
+        finally
+        {
+            midiInputDevice.Dispose();
+            midiInputDevice = null;
+        }
+    }
+
+    private int GetControllerPressure(string actionName, bool isPressed)
+    {
+        if (!isPressed) return 127;
+
+        float axisValue = Mathf.Abs(player.GetAxis(actionName));
+        if (axisValue <= Mathf.Epsilon) return 127;
+
+        return Mathf.Clamp(Mathf.RoundToInt(axisValue * 127f), 1, 127);
+    }
+
     public void ToggleGamepadMode(bool yes)
     {
         gamepadMode = yes;
@@ -62,34 +197,34 @@ public class OldInputManager : MonoBehaviour
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Gamepad Mode toggled to " + yes.ToString(), 5f));
     }
 
-    private async Task InputNoteDown(int value)
+    private async Task InputNoteDown(int value, int pressure)
     {
         if (laneInputManager != null)
         {
-            laneInputManager.OnFretPressed(value);
+            laneInputManager.OnFretPressed(value, pressure);
             await Task.Yield();
         }
     }
-    private async Task InputNoteUp(int value)
+    private async Task InputNoteUp(int value, int pressure)
     {
         if (laneInputManager != null)
         {
-            laneInputManager.OnFretReleased(value);
+            laneInputManager.OnFretReleased(value, pressure);
             await Task.Yield();
         }
     }
 
-    private async Task InputNote(int value, bool held)
+    private async Task InputNote(int value, int pressure, bool held)
     {
         if (laneInputManager != null)
         {
             if (held)
             {
-                laneInputManager.OnFretPressed(value);
+                laneInputManager.OnFretPressed(value, pressure);
             }
             else
             {
-                laneInputManager.OnFretReleased(value);
+                laneInputManager.OnFretReleased(value, pressure);
             }
             await Task.Yield();
         }
@@ -110,6 +245,12 @@ public class OldInputManager : MonoBehaviour
     async void Update()
     {   
         laneInputManager = FindFirstObjectByType<LaneInputManager>();
+        bool acceptMidiInput = laneInputManager != null
+            && SceneManager.GetSceneByName("Gameplay").isLoaded
+            && !isPaused
+            && !denyInput
+            && !GameManager.Instance.isLoading;
+        ProcessMidiMessages(acceptMidiInput);
         if (laneInputManager == null) return;
         if (player == null)
         {
@@ -137,6 +278,7 @@ public class OldInputManager : MonoBehaviour
             await GetInput();
         }
     }
+
     public void TriggerVibration(float leftMotor, float rightMotor, float duration)
     {   
         // Pass motor index, motor level (0.0 to 1.0), and duration in seconds
@@ -146,11 +288,13 @@ public class OldInputManager : MonoBehaviour
         // Motor 1 is typically the Right/High-Frequency motor
         player.SetVibration(1, rightMotor, duration);
     }
+
     public void MobileVibrate()
     {
         //Handheld.Vibrate(); // untested, may vibrate continuously
         Solo.MOST_IN_ONE.MOST_HapticFeedback.Generate(Solo.MOST_IN_ONE.MOST_HapticFeedback.HapticTypes.MediumImpact);
     }
+
     private async Task GetInput()
     {
         if (GameManager.Instance.isLoading)
@@ -240,11 +384,11 @@ public class OldInputManager : MonoBehaviour
             {
                 if (!gamepadMode)
                 {
-                    await InputNote(0, player.GetButton("Green"));
-                    await InputNote(1, player.GetButton("Red"));
-                    await InputNote(2, player.GetButton("Yellow"));
-                    await InputNote(3, player.GetButton("Blue"));
-                    await InputNote(4, player.GetButton("Orange"));
+                    await InputNote(0, GetControllerPressure("Green", player.GetButton("Green")), player.GetButton("Green"));
+                    await InputNote(1, GetControllerPressure("Red", player.GetButton("Red")), player.GetButton("Red"));
+                    await InputNote(2, GetControllerPressure("Yellow", player.GetButton("Yellow")), player.GetButton("Yellow"));
+                    await InputNote(3, GetControllerPressure("Blue", player.GetButton("Blue")), player.GetButton("Blue"));
+                    await InputNote(4, GetControllerPressure("Orange", player.GetButton("Orange")), player.GetButton("Orange"));
 
                     if (player.GetButtonDown("StrumUp")) await InputStrum();
                     if (player.GetButtonDown("StrumDown")) await InputStrum();
@@ -265,11 +409,11 @@ public class OldInputManager : MonoBehaviour
                 }
                 else
                 {
-                    await InputNote(0, player.GetButtonDown("Green"));
-                    await InputNote(1, player.GetButtonDown("Red"));
-                    await InputNote(2, player.GetButtonDown("Yellow"));
-                    await InputNote(3, player.GetButtonDown("Blue"));
-                    await InputNote(4, player.GetButtonDown("Orange"));
+                    await InputNote(0, GetControllerPressure("Green", player.GetButtonDown("Green")), player.GetButtonDown("Green"));
+                    await InputNote(1, GetControllerPressure("Red", player.GetButtonDown("Red")), player.GetButtonDown("Red"));
+                    await InputNote(2, GetControllerPressure("Yellow", player.GetButtonDown("Yellow")), player.GetButtonDown("Yellow"));
+                    await InputNote(3, GetControllerPressure("Blue", player.GetButtonDown("Blue")), player.GetButtonDown("Blue"));
+                    await InputNote(4, GetControllerPressure("Orange", player.GetButtonDown("Orange")), player.GetButtonDown("Orange"));
 
                     if (player.GetButtonUp("Start")) PauseGame();
                     if (player.GetButtonUp("Select")) ReleaseSP();

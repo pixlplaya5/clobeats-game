@@ -75,6 +75,11 @@ public class LaneInputManager : MonoBehaviour
     public float secondsUntil;
     public int lastHitLane;
 
+    List<GameManager.GameStates> gameStates = new List<GameManager.GameStates>
+    {
+        GameManager.GameStates.LaneIsChord
+    };
+
 
     void Start()
     {
@@ -172,41 +177,41 @@ public class LaneInputManager : MonoBehaviour
         if (autoPlayEnabled)
         {           
             OldInputManager.Instance.denyInput = SceneManager.GetSceneByName("Gameplay").isLoaded;
-            TryHitLane(0, true, NoteVisualChanger.NoteType.Forced, true);
-            TryHitLane(1, true, NoteVisualChanger.NoteType.Forced, true);
-            TryHitLane(2, true, NoteVisualChanger.NoteType.Forced, true);
-            TryHitLane(3, true, NoteVisualChanger.NoteType.Forced, true);
-            TryHitLane(4, true, NoteVisualChanger.NoteType.Forced, true);
-            TryHitLane(7, true, NoteVisualChanger.NoteType.Forced, true);
-            TryHitLane(8, true, NoteVisualChanger.NoteType.Forced, true);
+            TryHitLane(0, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(1, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(2, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(3, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(4, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(7, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(8, 127, gameStates, NoteVisualChanger.NoteType.Forced);
         }
         if (OldInputManager.Instance.gamepadMode)
         {
-            TryHitLane(7, true, NoteVisualChanger.NoteType.Forced, true);
+            TryHitLane(7, 127, gameStates, NoteVisualChanger.NoteType.Forced);
         }
     }
 
     // Input handlers to wire from the Input System
-    public void OnFretPressed(int laneIndex)
+    public void OnFretPressed(int laneIndex, int velocity)
     {
         heldLanes.Add(laneIndex);
         if (OldInputManager.Instance.gamepadMode)
         {
             ResetSustainTimeoutForLane(laneIndex);
-            if (!TryHitLane(8, false, NoteVisualChanger.NoteType.Any, true))
-            TryHitLane(laneIndex, false, NoteVisualChanger.NoteType.Any, true);
+            if (!TryHitLane(8, velocity, gameStates, NoteVisualChanger.NoteType.Any))
+            TryHitLane(laneIndex, velocity, gameStates, NoteVisualChanger.NoteType.Any);
         }
         else if (laneIndex == 8)
         {
-            TryHitLane(8, false, NoteVisualChanger.NoteType.Any, true);
+            TryHitLane(8, velocity, gameStates, NoteVisualChanger.NoteType.Any);
         }
         else if (CanHitTapOrHopo(laneIndex))
         {
-            TryHitLane(laneIndex, false, NoteVisualChanger.NoteType.Any, true);
+            TryHitLane(laneIndex, velocity, gameStates, NoteVisualChanger.NoteType.Any);
         }
     }
 
-    public void OnFretReleased(int laneIndex)
+    public void OnFretReleased(int laneIndex, int velocity)
     {
         if (OldInputManager.Instance.gamepadMode)
         {
@@ -214,7 +219,7 @@ public class LaneInputManager : MonoBehaviour
             StartSustainTimeoutForLane(laneIndex);
             if (CanHitTapOrHopo(laneIndex) || laneIndex == 8)
             {
-                TryHitLane(laneIndex, false, NoteVisualChanger.NoteType.FretRelease, true);
+                TryHitLane(laneIndex, velocity, gameStates, NoteVisualChanger.NoteType.FretRelease);
             }
         }
         else
@@ -282,7 +287,7 @@ public class LaneInputManager : MonoBehaviour
             List<int> anyLanes = new List<int>(8);
             foreach (int lane in anyLanes)
             {
-                if (TryHitLane(lane, false, NoteVisualChanger.NoteType.Any, true))
+                if (TryHitLane(lane, 127, gameStates, NoteVisualChanger.NoteType.Any))
                 {
                 
                 }
@@ -291,14 +296,13 @@ public class LaneInputManager : MonoBehaviour
                     OnOverstrum();
                 }
             }
-            
         }
         else
         {
             if (heldLanes.Count == 0)
             {
-                if (TryHitLane(7, false, NoteVisualChanger.NoteType.Any, true) ||
-                TryHitLane(8, false, NoteVisualChanger.NoteType.Any, true))
+                if (TryHitLane(7, 127, gameStates, NoteVisualChanger.NoteType.Any) ||
+                TryHitLane(8, 127, gameStates, NoteVisualChanger.NoteType.Any))
                 {
                     
                 }
@@ -310,7 +314,7 @@ public class LaneInputManager : MonoBehaviour
 
             if (heldLanes.Contains(8))
             {
-                if (TryHitLane(8, false, NoteVisualChanger.NoteType.Any, true))
+                if (TryHitLane(8, 127, gameStates, NoteVisualChanger.NoteType.Any))
                 {
                     
                 }
@@ -333,7 +337,8 @@ public class LaneInputManager : MonoBehaviour
                 }
 
                 if (highestLane < 0) return;
-                if (TryHitLane(highestLane, false, NoteVisualChanger.NoteType.Forced, false))
+                
+                if (TryHitLane(highestLane, 127, gameStates, NoteVisualChanger.NoteType.Forced))
                 {
                     
                 }
@@ -348,7 +353,7 @@ public class LaneInputManager : MonoBehaviour
                 
                 foreach (int lane in heldLanes)
                 {
-                    if (TryHitLane(lane, false, NoteVisualChanger.NoteType.Forced, true))
+                    if (TryHitLane(lane, 127, gameStates, NoteVisualChanger.NoteType.Forced))
                     {
                         
                     }
@@ -371,20 +376,52 @@ public class LaneInputManager : MonoBehaviour
     }
 
     // Backwards-compatible single-fret hit (e.g., mapping a single key without a strum action)
-    public void OnFretHit(int laneIndex)
+    public void OnFretHit(int laneIndex, int midiVelocity = 127)
     {
-        TryHitLane(laneIndex, false, NoteVisualChanger.NoteType.Any, true);
+        TryHitLane(laneIndex, midiVelocity, gameStates, NoteVisualChanger.NoteType.Any);
+    }
+    public void OnFretHitFreestyle(int laneIndex, int midiVelocity = 127)
+    {
+        List<GameManager.GameStates> gameStates = new List<GameManager.GameStates>
+        {
+            GameManager.GameStates.LaneIsFreestyle
+        };
+        TryHitLane(laneIndex, midiVelocity, gameStates, NoteVisualChanger.NoteType.Any);
     }
     public void OnLaneHeldCountChanged()
     {
         
     }
 
-    bool TryHitLane(int laneIndex, bool autoHit = false, NoteVisualChanger.NoteType noteType = NoteVisualChanger.NoteType.Forced, bool isChord = false)
+    bool TryHitLane(int laneIndex, int midiVelocity, List<GameManager.GameStates> states, NoteVisualChanger.NoteType noteType = NoteVisualChanger.NoteType.Forced)
     {
         try
         {
+            bool autoHit = false;
+            bool isChord = false;
+            bool isFreestyle = false;
+            foreach (var state in states)
+            {
+                if (state == GameManager.GameStates.Autoplay)
+                {
+                    autoHit = true;
+                }
+                else if (state == GameManager.GameStates.LaneIsChord)
+                {
+                    isChord = true;
+                }
+                else if (state == GameManager.GameStates.LaneIsFreestyle)
+                {
+                    isFreestyle = true;
+                }
+            }
             if (NoteSpawner.Instance == null) return false;
+            if (isFreestyle)
+            {
+                ImprovedStrikeline.Instance.HitNote(laneIndex - 2, midiVelocity); // zero-based xOffset
+                ImprovedStrikeline.Instance.SLTopHit(laneIndex);
+                return true;
+            }
             float spacingFactor = GameManager.Instance.GetNoteSpeed();
             float strikeY = NoteSpawner.Instance.GetStrikeLineY();
             // Use the same base Y as NoteSpawner so world Y <-> seconds mapping matches:
@@ -457,7 +494,7 @@ public class LaneInputManager : MonoBehaviour
                     // Optionally: play sustain start FX / scoring events here
                     if (ImprovedStrikeline.Instance != null)
                     {
-                        ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                        ImprovedStrikeline.Instance.HitNote(laneIndex - 2, midiVelocity); // zero-based xOffset
                         ImprovedStrikeline.Instance.HitSustain(laneIndex - 2); // zero-based xOffset
                         ImprovedStrikeline.Instance.SLTopHold(laneIndex);
                     }
@@ -486,12 +523,12 @@ public class LaneInputManager : MonoBehaviour
                     {
                         if (laneIndex == 7)
                         {
-                            ImprovedStrikeline.Instance.HitNote(7);
+                            ImprovedStrikeline.Instance.HitNote(7, midiVelocity);
                             ImprovedStrikeline.Instance.SLTopHit(laneIndex);
                         }
                         else
                         {
-                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2, midiVelocity); // zero-based xOffset
                             ImprovedStrikeline.Instance.SLTopHit(laneIndex);
                         }
                     }
@@ -530,11 +567,11 @@ public class LaneInputManager : MonoBehaviour
                     {
                         if (laneIndex != 7) 
                         {
-                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2, midiVelocity); // zero-based xOffset
                         }
                         else
                         {
-                            ImprovedStrikeline.Instance.HitNote(7);
+                            ImprovedStrikeline.Instance.HitNote(7, midiVelocity);
                         }
                         ImprovedStrikeline.Instance.HitSustain(laneIndex - 2); // zero-based xOffset
                         ImprovedStrikeline.Instance.SLTopHold(laneIndex);
@@ -564,12 +601,12 @@ public class LaneInputManager : MonoBehaviour
                     {
                         if (laneIndex == 7)
                         {
-                            ImprovedStrikeline.Instance.HitNote(7);
+                            ImprovedStrikeline.Instance.HitNote(7, midiVelocity);
                             ImprovedStrikeline.Instance.SLTopHit(laneIndex);
                         }
                         else
                         {
-                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2); // zero-based xOffset
+                            ImprovedStrikeline.Instance.HitNote(laneIndex - 2, midiVelocity); // zero-based xOffset
                             ImprovedStrikeline.Instance.SLTopHit(laneIndex);
                         }
                     }
@@ -586,6 +623,8 @@ public class LaneInputManager : MonoBehaviour
             return false;
         }
     }
+
+
 
     void UpdateActiveSustains()
     {
