@@ -595,6 +595,8 @@ MonoBehaviour:
   tiltAmount: -1
   scrollAxis: 0
   isTextBoxFocused: 0
+  midiInputDeviceName: 
+  midiNoteNumbers: 260000002a0000002d000000310000002b000000000000000000000023000000
 --- !u!4 &304963985
 Transform:
   m_ObjectHideFlags: 0
@@ -2883,6 +2885,7 @@ MonoBehaviour:
   allowFail: 1
   autoSave: 1
   isFullscreen: 0
+  inFreestyle: 0
   serverIPAddr: pixlplaya5.xyz
   cachedEntries: []
   ddst: 

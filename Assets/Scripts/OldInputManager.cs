@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Rewired;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Multimedia;
+using System.Collections.Generic;
 
 
 public class OldInputManager : MonoBehaviour
@@ -186,8 +187,9 @@ public class OldInputManager : MonoBehaviour
 
         float axisValue = Mathf.Abs(player.GetAxis(actionName));
         if (axisValue <= Mathf.Epsilon) return 127;
-
-        return Mathf.Clamp(Mathf.RoundToInt(axisValue * 127f), 1, 127);
+        int finalValue = Mathf.Clamp(Mathf.RoundToInt(axisValue * 127f), 1, 127);
+        Debug.Log(actionName + " " + finalValue);
+        return finalValue;
     }
 
     public void ToggleGamepadMode(bool yes)
@@ -308,7 +310,79 @@ public class OldInputManager : MonoBehaviour
         {
             return;
         }
-        if (SceneManager.GetSceneByName("MainMenu").isLoaded && !SceneManager.GetSceneByName("Gameplay").isLoaded)
+        if (SceneManager.GetSceneByName("Gameplay").isLoaded)
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                Debug.Log("ESC pressed");
+                var states = new List<GameManager.GameStates>{GameManager.GameStates.None};
+                StartCoroutine(MusicPlayer.Instance.EndSong(states));
+                SceneManager.UnloadSceneAsync("Gameplay");
+                MenuManager.Instance.ShowMenu("main");
+            }
+            if (isPaused)
+            {
+                if (player.GetButtonDown("Green"))
+                {
+                    MenuManager.Instance.SubmitCurrentSelection();
+                }
+                if (player.GetButtonDown("Red"))
+                {
+                    MenuManager.Instance.Exit();
+                }
+                if (player.GetButtonUp("Start")) PauseGame();
+                if (player.GetButtonDown("StrumDown"))
+                {
+                    MenuManager.Instance.SelectNextControl();
+                }
+                else if (player.GetButtonDown("StrumUp"))
+                {
+                    MenuManager.Instance.SelectPreviousControl();
+                }
+            }
+            else
+            {
+                if (!gamepadMode)
+                {
+                    await InputNote(0, GetControllerPressure("Green", player.GetButton("Green")), player.GetButton("Green"));
+                    await InputNote(1, GetControllerPressure("Red", player.GetButton("Red")), player.GetButton("Red"));
+                    await InputNote(2, GetControllerPressure("Yellow", player.GetButton("Yellow")), player.GetButton("Yellow"));
+                    await InputNote(3, GetControllerPressure("Blue", player.GetButton("Blue")), player.GetButton("Blue"));
+                    await InputNote(4, GetControllerPressure("Orange", player.GetButton("Orange")), player.GetButton("Orange"));
+                    await InputNote(7, GetControllerPressure("Kick", player.GetButton("Kick")), player.GetButton("Kick"));
+
+                    if (player.GetButtonDown("StrumUp")) await InputStrum();
+                    if (player.GetButtonDown("StrumDown")) await InputStrum();
+
+                    if (player.GetButtonUp("Start")) PauseGame();
+                    if (player.GetButtonUp("Select")) ReleaseSP();
+
+                
+                    if (tiltAmount == 1)
+                    {
+                        ReleaseSP();
+                    }
+                }
+                else if (denyInput)
+                {
+                    if (player.GetButtonUp("Start")) PauseGame();
+                    if (player.GetButtonUp("Select")) ReleaseSP();
+                }
+                else
+                {
+                    await InputNote(0, GetControllerPressure("Green", player.GetButtonDown("Green")), player.GetButtonDown("Green"));
+                    await InputNote(1, GetControllerPressure("Red", player.GetButtonDown("Red")), player.GetButtonDown("Red"));
+                    await InputNote(2, GetControllerPressure("Yellow", player.GetButtonDown("Yellow")), player.GetButtonDown("Yellow"));
+                    await InputNote(3, GetControllerPressure("Blue", player.GetButtonDown("Blue")), player.GetButtonDown("Blue"));
+                    await InputNote(4, GetControllerPressure("Orange", player.GetButtonDown("Orange")), player.GetButtonDown("Orange"));
+                    await InputNote(7, GetControllerPressure("Kick", player.GetButtonDown("Kick")), player.GetButtonDown("Kick"));
+
+                    if (player.GetButtonUp("Start")) PauseGame();
+                    if (player.GetButtonUp("Select")) ReleaseSP();
+                }
+            }
+        }
+        else if (SceneManager.GetSceneByName("MainMenu").isLoaded)
         {
             if (MenuManager.Instance != null)
             {
@@ -354,69 +428,6 @@ public class OldInputManager : MonoBehaviour
                     {
                         MenuManager.Instance.SelectPreviousControl();
                     }
-                }
-                
-            }
-        }
-        else if (SceneManager.GetSceneByName("Gameplay").isLoaded)
-        {
-            if (isPaused)
-            {
-                if (player.GetButtonDown("Green"))
-                {
-                    MenuManager.Instance.SubmitCurrentSelection();
-                }
-                if (player.GetButtonDown("Red"))
-                {
-                    MenuManager.Instance.Exit();
-                }
-                if (player.GetButtonUp("Start")) PauseGame();
-                if (player.GetButtonDown("StrumDown"))
-                {
-                    MenuManager.Instance.SelectNextControl();
-                }
-                else if (player.GetButtonDown("StrumUp"))
-                {
-                    MenuManager.Instance.SelectPreviousControl();
-                }
-            }
-            else
-            {
-                if (!gamepadMode)
-                {
-                    await InputNote(0, GetControllerPressure("Green", player.GetButton("Green")), player.GetButton("Green"));
-                    await InputNote(1, GetControllerPressure("Red", player.GetButton("Red")), player.GetButton("Red"));
-                    await InputNote(2, GetControllerPressure("Yellow", player.GetButton("Yellow")), player.GetButton("Yellow"));
-                    await InputNote(3, GetControllerPressure("Blue", player.GetButton("Blue")), player.GetButton("Blue"));
-                    await InputNote(4, GetControllerPressure("Orange", player.GetButton("Orange")), player.GetButton("Orange"));
-
-                    if (player.GetButtonDown("StrumUp")) await InputStrum();
-                    if (player.GetButtonDown("StrumDown")) await InputStrum();
-
-                    if (player.GetButtonUp("Start")) PauseGame();
-                    if (player.GetButtonUp("Select")) ReleaseSP();
-
-                
-                    if (tiltAmount == 1)
-                    {
-                        ReleaseSP();
-                    }
-                }
-                else if (denyInput)
-                {
-                    if (player.GetButtonUp("Start")) PauseGame();
-                    if (player.GetButtonUp("Select")) ReleaseSP();
-                }
-                else
-                {
-                    await InputNote(0, GetControllerPressure("Green", player.GetButtonDown("Green")), player.GetButtonDown("Green"));
-                    await InputNote(1, GetControllerPressure("Red", player.GetButtonDown("Red")), player.GetButtonDown("Red"));
-                    await InputNote(2, GetControllerPressure("Yellow", player.GetButtonDown("Yellow")), player.GetButtonDown("Yellow"));
-                    await InputNote(3, GetControllerPressure("Blue", player.GetButtonDown("Blue")), player.GetButtonDown("Blue"));
-                    await InputNote(4, GetControllerPressure("Orange", player.GetButtonDown("Orange")), player.GetButtonDown("Orange"));
-
-                    if (player.GetButtonUp("Start")) PauseGame();
-                    if (player.GetButtonUp("Select")) ReleaseSP();
                 }
             }
         }

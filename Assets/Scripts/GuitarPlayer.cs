@@ -3,13 +3,52 @@ using UnityEngine;
 
 public class GuitarPlayer : MonoBehaviour
 {
-    public void NoteHit()
+    public void NoteHit(int laneIndex, int midiVelocity)
     {
         SFXPlayer player = FindAnyObjectByType<SFXPlayer>();
         if (player != null)
         {
             //Shake(gameObject, 0.2f, 100);
-            player.PlayClip("Tick");
+            float volumeScale = Mathf.Round(midiVelocity / 127f * 100f) / 100f;
+            if (GameManager.Instance.currentPart == "Drums")
+            {
+                if (laneIndex == 0)
+                {
+                    player.PlayClip("Snare", volumeScale);
+                }
+                else if (laneIndex == 1)
+                {
+                    player.PlayClip("Hihat", volumeScale);
+                }
+                else if (laneIndex == 2)
+                {
+                    player.PlayClip("HighTom", volumeScale);
+                }
+                else if (laneIndex == 3)
+                {
+                    player.PlayClip("Crash", volumeScale);
+                }
+                else if (laneIndex == 4)
+                {
+                    player.PlayClip("LowTom", volumeScale);
+                }
+                else if (laneIndex == 5)
+                {
+                    player.PlayClip("Kick", volumeScale);
+                }
+                else if (laneIndex == 6)
+                {
+                    player.PlayClip("Kick", volumeScale);
+                }
+                else if (laneIndex == 7)
+                {
+                    player.PlayClip("Kick", volumeScale);
+                }
+            }
+            else
+            {
+                player.PlayClip("Tick", volumeScale);
+            }
         }
     }
     public void SetOpacity(float amount)

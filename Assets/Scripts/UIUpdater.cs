@@ -67,7 +67,7 @@ public class UIUpdater : MonoBehaviour
         rockMeterSlider.value = rockMeter;
         spMeter.value = spMeterRead;
     }
-    public void UpdateForNoteHit()
+    public void UpdateForNoteHit(int velocity)
     {
         lim = FindAnyObjectByType<LaneInputManager>();
         if (lim != null)
@@ -84,7 +84,7 @@ public class UIUpdater : MonoBehaviour
         GuitarPlayer player = FindAnyObjectByType<GuitarPlayer>();
         if (player != null)
         {
-            player.NoteHit();
+            player.NoteHit(lim.lastHitLane, velocity);
         }
         
     }

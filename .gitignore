@@ -101,3 +101,4 @@ InitTestScene*.unity*
 
 /[Aa]ssets/_[Rr]ecovery/
 *.meta
+!Assets/Plugins/DryWetMidi/Melanchall_DryWetMidi_Native64.dll.meta

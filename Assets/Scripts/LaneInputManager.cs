@@ -79,6 +79,11 @@ public class LaneInputManager : MonoBehaviour
     {
         GameManager.GameStates.LaneIsChord
     };
+    List<GameManager.GameStates> autoGameStates = new List<GameManager.GameStates>
+    {
+        GameManager.GameStates.LaneIsChord,
+        GameManager.GameStates.Autoplay
+    };
 
 
     void Start()
@@ -177,17 +182,17 @@ public class LaneInputManager : MonoBehaviour
         if (autoPlayEnabled)
         {           
             OldInputManager.Instance.denyInput = SceneManager.GetSceneByName("Gameplay").isLoaded;
-            TryHitLane(0, 127, gameStates, NoteVisualChanger.NoteType.Forced);
-            TryHitLane(1, 127, gameStates, NoteVisualChanger.NoteType.Forced);
-            TryHitLane(2, 127, gameStates, NoteVisualChanger.NoteType.Forced);
-            TryHitLane(3, 127, gameStates, NoteVisualChanger.NoteType.Forced);
-            TryHitLane(4, 127, gameStates, NoteVisualChanger.NoteType.Forced);
-            TryHitLane(7, 127, gameStates, NoteVisualChanger.NoteType.Forced);
-            TryHitLane(8, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(0, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(1, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(2, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(3, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(4, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(7, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(8, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
         }
         if (OldInputManager.Instance.gamepadMode)
         {
-            TryHitLane(7, 127, gameStates, NoteVisualChanger.NoteType.Forced);
+            TryHitLane(7, 127, autoGameStates, NoteVisualChanger.NoteType.Forced);
         }
     }
 
@@ -197,9 +202,13 @@ public class LaneInputManager : MonoBehaviour
         heldLanes.Add(laneIndex);
         if (OldInputManager.Instance.gamepadMode)
         {
+            List<GameManager.GameStates> freeGameStates = new List<GameManager.GameStates>
+            {
+                GameManager.GameStates.LaneIsFreestyle
+            };
             ResetSustainTimeoutForLane(laneIndex);
             if (!TryHitLane(8, velocity, gameStates, NoteVisualChanger.NoteType.Any))
-            TryHitLane(laneIndex, velocity, gameStates, NoteVisualChanger.NoteType.Any);
+            TryHitLane(laneIndex, velocity, GameManager.Instance.inFreestyle ? freeGameStates : gameStates, NoteVisualChanger.NoteType.Any);
         }
         else if (laneIndex == 8)
         {
@@ -397,6 +406,7 @@ public class LaneInputManager : MonoBehaviour
     {
         try
         {
+            lastHitLane = laneIndex;
             bool autoHit = false;
             bool isChord = false;
             bool isFreestyle = false;
@@ -460,7 +470,6 @@ public class LaneInputManager : MonoBehaviour
                     syncInd.msText = secondsUntil * 1000;
                     syncInd.plainText = sync != null ? sync.syncInPlain : "null";
                 }
-                lastHitLane = laneIndex;
                 var sustainComp = note.GetComponent<SustainedNote>();
                 if (visual != null)
                 {
@@ -547,7 +556,6 @@ public class LaneInputManager : MonoBehaviour
                     syncInd.msText = secondsUntil * 1000;
                     syncInd.plainText = sync != null ? sync.syncInPlain : "null";
                 }
-                lastHitLane = laneIndex;
                 var sustainComp = note.GetComponent<SustainedNote>();
                 LaneManager.Instance.UnregisterNote(note);
                 Color sustainColor = Color.white;

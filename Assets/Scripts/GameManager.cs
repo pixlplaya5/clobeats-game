@@ -62,6 +62,7 @@ public class GameManager : MonoBehaviour
     public bool allowFail = true;
     public bool autoSave = true;
     public bool isFullscreen = false;
+    public bool inFreestyle = false;
     [Tooltip("Change this to the actual server you want to connect to.")]
     public string serverIPAddr = "pixlplaya5.xyz";
     public class SongFolderEntry
@@ -152,6 +153,104 @@ public class GameManager : MonoBehaviour
         ["Hard"] = new Dictionary<int,int> { {89,0}, {85,1}, {86,2}, {87,3}, {88,4}, {84,7} },
         ["Expert"] = new Dictionary<int,int> { {97,0}, {98,1}, {99,2}, {100,3}, {101,4}, {96,7}, {95,7} },
     };
+
+    Dictionary<string, Dictionary<int, int>> partDrumsChartDifficultyMappings = new Dictionary<string, Dictionary<int,int>>
+    {
+        ["Easy"] = new Dictionary<int,int> 
+        { 
+            {1,0},
+            {2,1},
+            {3,2},
+            {4,3},
+            {5,4},
+            {0,7},
+            {32,7},
+            {34,-1},
+            {35,-1},
+            {36,-1},
+            {37,-1},
+            {38,-1},
+            {40,-1},
+            {41,-1},
+            {42,-1},
+            {43,-1},
+            {44,-1},
+            {66,-1},
+            {67,-1},
+            {68,-1},
+        },
+        ["Medium"] = new Dictionary<int,int> 
+        { 
+            {1,0},
+            {2,1},
+            {3,2},
+            {4,3},
+            {5,4},
+            {0,7},
+            {32,7},
+            {34,-1},
+            {35,-1},
+            {36,-1},
+            {37,-1},
+            {38,-1},
+            {40,-1},
+            {41,-1},
+            {42,-1},
+            {43,-1},
+            {44,-1},
+            {66,-1},
+            {67,-1},
+            {68,-1},
+        },
+        ["Hard"] = new Dictionary<int,int> 
+        { 
+            {1,0},
+            {2,1},
+            {3,2},
+            {4,3},
+            {5,4},
+            {0,7},
+            {32,7},
+            {34,-1},
+            {35,-1},
+            {36,-1},
+            {37,-1},
+            {38,-1},
+            {40,-1},
+            {41,-1},
+            {42,-1},
+            {43,-1},
+            {44,-1},
+            {66,-1},
+            {67,-1},
+            {68,-1},
+        },
+        ["Expert"] = new Dictionary<int,int> 
+        { 
+            {1,0},
+            {2,1},
+            {3,2},
+            {4,3},
+            {5,4},
+            {0,7},
+            {32,7},
+            {34,-1},
+            {35,-1},
+            {36,-1},
+            {37,-1},
+            {38,-1},
+            {40,-1},
+            {41,-1},
+            {42,-1},
+            {43,-1},
+            {44,-1},
+            {66,-1},
+            {67,-1},
+            {68,-1},
+        },
+    };
+
+
     public string sfxPackName = "default";
 
     public string GetSFXPackName()
@@ -291,6 +390,25 @@ public class GameManager : MonoBehaviour
             yield return StartCoroutine(NoteSpawner.Instance.InitGameplay(path));
         }
         yield return null;
+    }
+
+    public IEnumerator PlayDrumsFreestyle()
+    {
+        if (GetIsLoading()) yield return null;
+        if (SceneManager.GetSceneByName("Gameplay").isLoaded) SceneManager.UnloadSceneAsync("Gameplay");
+        ResetAllValues();
+        yield return EnableGenericLoadingVisual("Loading freestyle drums...");
+        SetIsLoading(true);
+        MenuManager.Instance.ShowMenu("null");
+        if (!SceneManager.GetSceneByName("Gameplay").isLoaded) SceneManager.LoadSceneAsync("Gameplay", LoadSceneMode.Additive);
+        inFreestyle = true;
+        OldInputManager.Instance.ToggleGamepadMode(true);
+        SwapInstrument("Drums");
+        yield return new WaitForSeconds(3);
+        DisableGenericLoadingVisual();
+        UIUpdater.Instance.ScoreVisibility(false);
+        UIUpdater.Instance.SetSongInfoOpacity(0);
+        SetIsLoading(false);
     }
 
     public IEnumerator PlayAllSongs()
@@ -1016,6 +1134,10 @@ public class GameManager : MonoBehaviour
         {
             desiredTrack = chosenDiff + "Motion";
         }
+        else if (chosenPart == "DRUMS")
+        {
+            desiredTrack = chosenDiff + "Drums";
+        }
         else
         {
             desiredTrack = chosenDiff + "Single";
@@ -1050,9 +1172,17 @@ public class GameManager : MonoBehaviour
                 int length = int.Parse(nm.Groups[3].Value);
 
                 int fret = -1;
-                if (partGuitarDifficultyMappings.TryGetValue(chosenDiff, out var map) && map.TryGetValue(noteNum, out var mapped)) fret = mapped;
-                else if (noteNum >= 0 && noteNum <= 8) fret = noteNum; // chart-style fret numbers
-                else if (partGuitarDifficultyMappings.TryGetValue("Expert", out var emap) && emap.TryGetValue(noteNum, out var m2)) fret = m2; // fallback
+                if (chosenPart == "DRUMS")
+                {
+                    if (partDrumsChartDifficultyMappings.TryGetValue(chosenDiff, out var map) && map.TryGetValue(noteNum, out var mapped)) fret = mapped;
+                }
+                else
+                {
+                    if (partGuitarDifficultyMappings.TryGetValue(chosenDiff, out var map) && map.TryGetValue(noteNum, out var mapped)) fret = mapped;
+                    else if (noteNum >= 0 && noteNum <= 8) fret = noteNum; // chart-style fret numbers
+                    else if (partGuitarDifficultyMappings.TryGetValue("Expert", out var emap) && emap.TryGetValue(noteNum, out var m2)) fret = m2; // fallback
+                }
+                
 
                 if (fret < 0) { /* unknown mapping, skip */ continue; }
 

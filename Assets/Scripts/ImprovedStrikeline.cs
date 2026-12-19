@@ -96,7 +96,7 @@ public class ImprovedStrikeline : MonoBehaviour
         StartCoroutine(NoteFlame(flamePosition, 0.5f, midiVelocity));
         if (UIUpdater.Instance != null)
         {
-            UIUpdater.Instance.UpdateForNoteHit();
+            UIUpdater.Instance.UpdateForNoteHit(midiVelocity);
         }
     }
 
@@ -142,6 +142,11 @@ public class ImprovedStrikeline : MonoBehaviour
         else if (fret.x == 2)
         {
             flamePrefab = orangeFlamePrefab;
+        }
+        else if (fret.x == 5)
+        {
+            flamePrefab = purpleFlamePrefab;
+            fret = purpleCentered;
         }
         else if (fret.x == 7)
         {

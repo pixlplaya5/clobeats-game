@@ -54,7 +54,8 @@ public class MenuManager : MonoBehaviour
         ToggleFullscreen,
         NotImplemented,
         IncrementAudioOffset,
-        LaunchCalibration
+        LaunchCalibration,
+        LaunchFreestyleDrums
     }
 
     [Serializable]
@@ -527,6 +528,9 @@ public class MenuManager : MonoBehaviour
                     ShowMenu("cal");
                     GameManager.Instance.InitCalibration();
                     StartCoroutine(GameManager.Instance.PlayRandomSong(true));
+                    break;
+                case MenuAction.LaunchFreestyleDrums:
+                    StartCoroutine(GameManager.Instance.PlayDrumsFreestyle());
                     break;
             }
         }

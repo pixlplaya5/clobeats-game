@@ -24,16 +24,17 @@ public class SFXPlayer : MonoBehaviour
         }
     }
     
-    public void PlayClip(string clipName)
+    public void PlayClip(string clipName, float volume = 1.0f)
     {
         if (loadedAudioClips.TryGetValue(clipName.ToLowerInvariant(), out var clip))
         {
             audioSource.clip = null;
-            audioSource.PlayOneShot(clip);
+            audioSource.PlayOneShot(clip, volume);
+            Debug.Log("[SFXPlayer] Played audio clip \"" + clipName + "\" at volume scale " + volume);
         }
         else
         {
-            Debug.LogError("[SFXPlayer] Audio clip '" + clipName + "' is not loaded.");
+            Debug.LogError("[SFXPlayer] Audio clip \"" + clipName + "\" is not loaded.");
         }
     }
 
@@ -50,7 +51,7 @@ public class SFXPlayer : MonoBehaviour
         }
         else
         {
-            Debug.LogError("[SFXPlayer] Audio clip '" + clipName + "' is not loaded.");
+            Debug.LogError("[SFXPlayer] Audio clip \"" + clipName + "\" is not loaded.");
         }
     }
 
