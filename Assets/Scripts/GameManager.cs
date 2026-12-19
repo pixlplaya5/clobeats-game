@@ -409,6 +409,7 @@ public class GameManager : MonoBehaviour
         UIUpdater.Instance.ScoreVisibility(false);
         UIUpdater.Instance.SetSongInfoOpacity(0);
         SetIsLoading(false);
+        yield return null;
     }
 
     public IEnumerator PlayAllSongs()
