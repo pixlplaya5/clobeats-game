@@ -33,16 +33,16 @@ _Note: These requirements are untested and may not correspond to your actual sys
 - **Animation Editor** – Blender/MMD style in-game animation editor that can be used to create your own MV/PV animations.
 - **Custom Online Downloads** – Download community-curated songs, venue decor, and 3D models.
 - **Custom Player Models** – Import custom player models in VRM 0.x format. BlendShapes and model bones will be passed through a proxy to ensure compatible animation.
-- **Motion Controls** – Use a smartphone, Wii Remote, or any accel+gyro-integrated device (i.e., OpenMote) to control a new motion-controlled rhythm engine coming soon!
+- **Motion Controls** – Use a smartphone, Wii Remote, or any accel+gyro-integrated device (i.e., [OpenMote](https://openmote.io/)) to control a new motion-controlled rhythm engine coming soon!
 - **Rapid/Tremolo Sustains** – When sustains show up as squiggly lines, the player can rapidly strum until the note ends.
-- **Sliding Sustains** – When sliding sustains show up, keep holding the first fret of the sustain, then press the fret at the end of the sustain. (similar to a HOPO, but a sustain is connected linearly to the end of the ending note.)
+- **Sliding Sustains** – When sliding sustains show up, keep holding the first fret of the sustain, then press the fret at the end of the sustain. (Similar to a HOPO, but a sustain is connected linearly to the end of the ending note.)
 - **and more coming soon!**
 
 ## 📦 Installation
 
 Every time the game launches, it will scan your song library in a specific folder `C:\Users\$USER\Documents\CloBeats\songs\local`, so it may take a while to start the game.
 
-If your song library has custom songs, it will take a **ETERNITY** based on how large your library is to load for the first time thanks to a new update that will try to remux each song into a 30-second preview. A cache will be generated to ensure future game loading won't take an eternity by referencing generated song preview .WAV files and metadata via JSON.
+If your song library has custom songs, it will take an **ETERNITY** based on how large your library is to load for the first time thanks to a new update that will try to remux each song into a 30-second preview. A cache will be generated to ensure future game loading won't take an eternity by referencing generated song preview .WAV files and metadata via JSON.
 
 Your song library must be less than 50 songs, but there is no definite limit on the number of songs, because I didn't test with that many songs.
 
