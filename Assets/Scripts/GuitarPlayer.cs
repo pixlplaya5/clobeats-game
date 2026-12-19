@@ -5,6 +5,7 @@ public class GuitarPlayer : MonoBehaviour
 {
     public void NoteHit(int laneIndex, int midiVelocity)
     {
+        if (!GameManager.Instance.inFreestyle) return;
         SFXPlayer player = FindAnyObjectByType<SFXPlayer>();
         if (player != null)
         {
