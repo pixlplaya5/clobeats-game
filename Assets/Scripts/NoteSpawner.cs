@@ -74,7 +74,7 @@ public class NoteSpawner : MonoBehaviour
     // Prewarm pooled note and sustain prefabs based on note density in the chart.
     private async Task PrewarmNotePools()
     {
-        Debug.Log($"[PrewarmNotePools] Prewarming note pools...");
+        if (GameManager.Instance.enableLogging) Debug.Log($"[PrewarmNotePools] Prewarming note pools...");
         try
         {
             // count notes per fret and sustains
@@ -111,18 +111,18 @@ public class NoteSpawner : MonoBehaviour
                 logOpen = cnt;
             }
             await Task.Yield();
-            Debug.Log($"[PrewarmNotePools] Notes prewarmed: {{{logColored}, {logOpen}}}");
+            if (GameManager.Instance.enableLogging) Debug.Log($"[PrewarmNotePools] Notes prewarmed: {{{logColored}, {logOpen}}}");
         }
         catch (System.Exception ex)
         {
-            Debug.LogWarning("[PrewarmNotePools] PrewarmNotePools failed: " + ex);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[PrewarmNotePools] PrewarmNotePools failed: " + ex);
         }
     }
 
     // Prewarm pooled note and sustain prefabs based on specified number.
     private async Task PrewarmNotePoolsNonChart(int amount)
     {
-        Debug.Log($"[PrewarmNotePools] Prewarming note pools... (specified number)");
+        if (GameManager.Instance.enableLogging) Debug.Log($"[PrewarmNotePools] Prewarming note pools... (specified number)");
         try
         {
             int logGreen = 0, logOpen = 0, logFree = 0;
@@ -151,11 +151,11 @@ public class NoteSpawner : MonoBehaviour
                 logFree = cnt;
             }
             await Task.Yield();
-            Debug.Log($"[PrewarmNotePools] Specific notes prewarmed: {{{logGreen}, {logOpen}, {logFree}}}");
+            if (GameManager.Instance.enableLogging) Debug.Log($"[PrewarmNotePools] Specific notes prewarmed: {{{logGreen}, {logOpen}, {logFree}}}");
         }
         catch (System.Exception ex)
         {
-            Debug.LogWarning("[PrewarmNotePools] PrewarmNotePools failed: " + ex);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[PrewarmNotePools] PrewarmNotePools failed: " + ex);
         }
     }
     public class SyncInfo
@@ -251,11 +251,11 @@ public class NoteSpawner : MonoBehaviour
             }
             else
             {
-                Debug.Log("[NoteSpawner.Load] Video playback is disabled.");
+                if (GameManager.Instance.enableLogging) Debug.Log("[NoteSpawner.Load] Video playback is disabled.");
             }
             if (!string.IsNullOrEmpty(videoClipPath))
             {
-                Debug.Log("Loading video clip: " + videoClipPath);
+                if (GameManager.Instance.enableLogging) Debug.Log("Loading video clip: " + videoClipPath);
                 LoadVideoVenue();
             }
             else
@@ -272,7 +272,7 @@ public class NoteSpawner : MonoBehaviour
 
     public IEnumerator InitGameplay(string path)
     {
-        Debug.Log("Song data loaded successfully.");
+        if (GameManager.Instance.enableLogging) Debug.Log("Song data loaded successfully.");
         INIParser parser = new INIParser();
         parser.Open(path + @"\song.ini");
         bool checkSectionCase = parser.IsSectionExists("song");
@@ -338,7 +338,7 @@ public class NoteSpawner : MonoBehaviour
         // schedule countdown clips for the configured bar number
         if (enableCountdown && !countdownScheduled)
         {
-            try { ScheduleCountdownForBar(dspStart, countdownBarNumber); } catch (Exception ex) { Debug.LogWarning("ScheduleCountdownForSecondBar failed: " + ex.Message); }
+            try { ScheduleCountdownForBar(dspStart, countdownBarNumber); } catch (Exception ex) { if (GameManager.Instance.enableLogging) Debug.LogWarning("ScheduleCountdownForSecondBar failed: " + ex.Message); }
             countdownScheduled = true;
         }
         MusicPlayer.Instance.PlayScheduled(dspStart);
@@ -433,8 +433,8 @@ public class NoteSpawner : MonoBehaviour
                 beatPool.Enqueue(go);
             }
         }
-        Debug.Log($"[CreateTempoMapPools] Prewarmed {barPool.Count} bar objects.");
-        Debug.Log($"[CreateTempoMapPools] Prewarmed {beatPool.Count} beat objects.");
+        if (GameManager.Instance.enableLogging) Debug.Log($"[CreateTempoMapPools] Prewarmed {barPool.Count} bar objects.");
+        if (GameManager.Instance.enableLogging) Debug.Log($"[CreateTempoMapPools] Prewarmed {beatPool.Count} beat objects.");
     }
 
     private GameObject GetBarFromPool()
@@ -828,7 +828,7 @@ public class NoteSpawner : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("ScheduleCountdownForSecondBar (BEAT) failed: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("ScheduleCountdownForSecondBar (BEAT) failed: " + ex.Message);
         }
     }
 
@@ -849,7 +849,7 @@ public class NoteSpawner : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("ScheduleClipAtDspTime PlayScheduled failed: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("ScheduleClipAtDspTime PlayScheduled failed: " + ex.Message);
             try { src.Play(); } catch { }
         }
 
@@ -950,7 +950,7 @@ public class NoteSpawner : MonoBehaviour
             return;
         }
 
-        Debug.Log($"Spawning note [spawnTime={n.spawnTime}, spawnTimeMs={n.spawnTimeMs}, fret={n.fret}, length={n.length}, lengthMs={n.lengthMs}, belongingPart={n.belongingPart}] at index " + noteIndex + " at timeSeconds " + timeSeconds + " with hyperspeed " + spacingFactor);
+        if (GameManager.Instance.enableLogging) Debug.Log($"Spawning note [spawnTime={n.spawnTime}, spawnTimeMs={n.spawnTimeMs}, fret={n.fret}, length={n.length}, lengthMs={n.lengthMs}, belongingPart={n.belongingPart}] at index " + noteIndex + " at timeSeconds " + timeSeconds + " with hyperspeed " + spacingFactor);
         int fret = n.fret;
         float strikeY = GetStrikeLineY();
         float currentSongSeconds = (float)MusicPlayer.Instance.GetElapsedTimeDsp();
@@ -1089,7 +1089,7 @@ public class NoteSpawner : MonoBehaviour
             return;
         }
 
-        //Debug.Log($"Spawning note [spawnTime={n.spawnTime}, spawnTimeMs={n.spawnTimeMs}, fret={n.fret}, length={n.length}, lengthMs={n.lengthMs}] at index " + noteIndex + " at timeSeconds " + timeSeconds + " with hyperspeed " + spacingFactor);
+        //if (GameManager.Instance.enableLogging) Debug.Log($"Spawning note [spawnTime={n.spawnTime}, spawnTimeMs={n.spawnTimeMs}, fret={n.fret}, length={n.length}, lengthMs={n.lengthMs}] at index " + noteIndex + " at timeSeconds " + timeSeconds + " with hyperspeed " + spacingFactor);
         int fret = noteEntry.fret;
         float strikeY = GetStrikeLineY();
         float currentSongSeconds = (float)MusicPlayer.Instance.GetElapsedTimeDsp();
@@ -1335,7 +1335,7 @@ public class NoteSpawner : MonoBehaviour
                         });
                         if (insertIndex >= 0) activeBars.Insert(insertIndex, bar); else activeBars.Add(bar);
                         spawnedBeatKeys.Add(evKey);
-                        //Debug.Log("[ManageBarBeatSpawning] Spawned BEAT track BAR (" + noteNum + ") at evTime: " + evTime);
+                        //if (GameManager.Instance.enableLogging) Debug.Log("[ManageBarBeatSpawning] Spawned BEAT track BAR (" + noteNum + ") at evTime: " + evTime);
                     }
                     else if (noteNum == 13) // regular beat
                     {
@@ -1390,7 +1390,7 @@ public class NoteSpawner : MonoBehaviour
                         });
                         if (bInsert >= 0) activeBeats.Insert(bInsert, beatGO); else activeBeats.Add(beatGO);
                         spawnedBeatKeys.Add(evKey);
-                        //Debug.Log("[ManageBarBeatSpawning] Spawned BEAT track STRONG/WEAK BEAT (" + noteNum + ") at evTime: " + evTime);
+                        //if (GameManager.Instance.enableLogging) Debug.Log("[ManageBarBeatSpawning] Spawned BEAT track STRONG/WEAK BEAT (" + noteNum + ") at evTime: " + evTime);
                     }
 
                     nextBeatEventIndex++;
@@ -1426,7 +1426,7 @@ public class NoteSpawner : MonoBehaviour
                         return btime > barTime;
                     });
                     if (insertIndex >= 0) activeBars.Insert(insertIndex, bar); else activeBars.Add(bar);
-                    //Debug.Log("[ManageBarBeatSpawning] Spawned tempo map BAR at barTime: " + barTime);
+                    //if (GameManager.Instance.enableLogging) Debug.Log("[ManageBarBeatSpawning] Spawned tempo map BAR at barTime: " + barTime);
 
                 
 
@@ -1480,7 +1480,7 @@ public class NoteSpawner : MonoBehaviour
                             return btime > beatTime;
                         });
                         if (bInsert >= 0) activeBeats.Insert(bInsert, beatGO); else activeBeats.Add(beatGO);
-                        //Debug.Log("[ManageBarBeatSpawning] Spawned tempo map BEAT at beatTime: " + beatTime);
+                        //if (GameManager.Instance.enableLogging) Debug.Log("[ManageBarBeatSpawning] Spawned tempo map BEAT at beatTime: " + beatTime);
                     }
 
                     // advance to next bar tick based on current sync's bar size

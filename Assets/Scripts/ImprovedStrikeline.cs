@@ -75,7 +75,7 @@ public class ImprovedStrikeline : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("[ImprovedStrikeline.ToggleLane] invalid lane index: " + lane);
+           if (GameManager.Instance.enableLogging) Debug.LogWarning("[ImprovedStrikeline.ToggleLane] invalid lane index: " + lane);
         }
 
 
@@ -155,7 +155,7 @@ public class ImprovedStrikeline : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("[ImprovedStrikeline.NoteFlame] invalid fret index: " + fret.x);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[ImprovedStrikeline.NoteFlame] invalid fret index: " + fret.x);
             yield break;
         }
 
@@ -388,7 +388,7 @@ public class ImprovedStrikeline : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Invalid fret lane index: " + laneIndex);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Invalid fret lane index: " + laneIndex);
         }
     }
 
@@ -454,7 +454,7 @@ public class ImprovedStrikeline : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Invalid fret lane index: " + laneIndex);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Invalid fret lane index: " + laneIndex);
         }
     }
 
@@ -473,7 +473,7 @@ public class ImprovedStrikeline : MonoBehaviour
         }
         catch (System.Exception ex)
         {
-            Debug.LogWarning("[ImprovedStrikeline.EnableSustainSparks] Failed to spawn sustain sparks: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[ImprovedStrikeline.EnableSustainSparks] Failed to spawn sustain sparks: " + ex.Message);
         }
     }
     public void DisableSustainSparks(int xOffset)

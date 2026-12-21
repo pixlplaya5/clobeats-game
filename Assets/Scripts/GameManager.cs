@@ -63,6 +63,7 @@ public class GameManager : MonoBehaviour
     public bool autoSave = true;
     public bool isFullscreen = false;
     public bool inFreestyle = false;
+    public bool enableLogging = true;
     [Tooltip("Change this to the actual server you want to connect to.")]
     public string serverIPAddr = "pixlplaya5.xyz";
     public class SongFolderEntry
@@ -303,7 +304,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("[GameManager.ToggleVenue] Venue is already loaded.");
+                if (enableLogging) Debug.Log("[GameManager.ToggleVenue] Venue is already loaded.");
             }
         }
         else
@@ -316,7 +317,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("[GameManager.ToggleVenue] Venue is already unloaded.");
+                if (enableLogging) Debug.Log("[GameManager.ToggleVenue] Venue is already unloaded.");
             }
         }
     }
@@ -379,7 +380,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError("SongFolderLoader not found in scene!");
+            if (enableLogging) Debug.LogError("SongFolderLoader not found in scene!");
         }
             
         if (!SceneManager.GetSceneByName("Gameplay").isLoaded) SceneManager.LoadSceneAsync("Gameplay", LoadSceneMode.Additive);
@@ -442,7 +443,7 @@ public class GameManager : MonoBehaviour
     {
         if (songFolders.Count == 0)
         {
-            Debug.LogWarning("[GameManager.PlayRandomSong] No songs available to play.");
+            if (enableLogging) Debug.LogWarning("[GameManager.PlayRandomSong] No songs available to play.");
             yield break;
         }
         int randomIndex = UnityEngine.Random.Range(0, songFolders.Count);
@@ -493,7 +494,7 @@ public class GameManager : MonoBehaviour
     {
         hyperspeed = speed;
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Set Note Speed to " + speed, 5f));
-        Debug.Log("Set Note Speed to " + speed);
+        if (enableLogging) Debug.Log("Set Note Speed to " + speed);
     }
 
     public bool GetTempoMapToggle()
@@ -505,7 +506,7 @@ public class GameManager : MonoBehaviour
     {
         tempoMapEnabled = toggle;
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Set Enable Tempo Map to " + toggle, 5f));
-        Debug.Log("Set Tempo Map to " + toggle);
+        if (enableLogging) Debug.Log("Set Tempo Map to " + toggle);
     }
 
     public bool GetPostProcSetting()
@@ -517,7 +518,7 @@ public class GameManager : MonoBehaviour
     {
         postProcEnabled = toggle;
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Set Enable Post Proc to " + toggle, 5f));
-        Debug.Log("Set Enable Post Proc to " + toggle);
+        if (enableLogging) Debug.Log("Set Enable Post Proc to " + toggle);
     }
 
     public bool GetVSyncToggle()
@@ -536,7 +537,7 @@ public class GameManager : MonoBehaviour
             QualitySettings.vSyncCount = 0;
         }
         StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("Set VSync to " + toggle, 5f));
-        Debug.Log("Set VSync to " + toggle);
+        if (enableLogging) Debug.Log("Set VSync to " + toggle);
     }
 
     // Start is called before the first frame update
@@ -608,7 +609,7 @@ public class GameManager : MonoBehaviour
             {
                 if (uwr.result == UnityWebRequest.Result.ConnectionError || uwr.result == UnityWebRequest.Result.ProtocolError)
                 {
-                    Debug.LogError("Error loading audio clip: " + uwr.error);
+                    if (enableLogging) Debug.LogError("Error loading audio clip: " + uwr.error);
                 }
                 else
                 {
@@ -687,7 +688,7 @@ public class GameManager : MonoBehaviour
         // Read MIDI, cache it by a stable hash of the full path, and copy into current song queues
         string fullPath = Path.GetFullPath(path ?? string.Empty);
         int songID = Mathf.Abs(fullPath.GetHashCode());
-        //Debug.Log(songID);
+        //if (enableLogging) Debug.Log(songID);
 
         try
         {
@@ -720,14 +721,14 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogError("[ReadMidiFile] Failed to read MIDI file.");
+                    if (enableLogging) Debug.LogError("[ReadMidiFile] Failed to read MIDI file.");
                     MessageBox.Instance.Show("Failed to read MIDI file.", "Error", null);
                 }
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError("ReadMidiFile failed: " + ex.Message);
+            if (enableLogging) Debug.LogError("ReadMidiFile failed: " + ex.Message);
         }
         await Task.Yield();
     }
@@ -736,7 +737,7 @@ public class GameManager : MonoBehaviour
         // Read MIDI, cache it by a stable hash of the full path, and copy into current song queues
         string fullPath = Path.GetFullPath(path ?? string.Empty);
         int songID = Mathf.Abs(fullPath.GetHashCode());
-        //Debug.Log(songID);
+        //if (enableLogging) Debug.Log(songID);
 
         try
         {
@@ -770,14 +771,14 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogError("[ReadChartFile] Failed to read chart file.");
+                    if (enableLogging) Debug.LogError("[ReadChartFile] Failed to read chart file.");
                     MessageBox.Instance.Show("Failed to read Chart file.", "Error", null);
                 }
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError("ReadChartFile failed: " + ex.Message);
+            if (enableLogging) Debug.LogError("ReadChartFile failed: " + ex.Message);
         }
         await Task.Yield();
     }
@@ -788,7 +789,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public async Task CacheMidiFile(string path, int songID)
     {
-        Debug.Log("Parsing MIDI file");
+        if (enableLogging) Debug.Log("Parsing MIDI file");
         if (string.IsNullOrEmpty(path) || !File.Exists(path))
             throw new FileNotFoundException("MIDI file not found", path);
 
@@ -848,7 +849,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("CacheMidiFile: failed to parse BEAT track: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("CacheMidiFile: failed to parse BEAT track: " + ex.Message);
         }
         
 
@@ -859,7 +860,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheMidiFile] Failed to parse lyrics: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheMidiFile] Failed to parse lyrics: " + ex.Message);
         }
         
         
@@ -884,7 +885,7 @@ public class GameManager : MonoBehaviour
                         bpm = bpm,
                         timeSignature = "4"
                     });
-                    Debug.Log("[GameManager.CacheMidiFile] parsed Tempo entry: \"" + bpm + "\" at tick " + tick);
+                    if (enableLogging) Debug.Log("[GameManager.CacheMidiFile] parsed Tempo entry: \"" + bpm + "\" at tick " + tick);
                 }
                 else if (te.Event is Melanchall.DryWetMidi.Core.TimeSignatureEvent tse)
                 {
@@ -902,13 +903,13 @@ public class GameManager : MonoBehaviour
                     {
                         info.syncInfos.Enqueue(new NoteSpawner.SyncInfo { time = tick, bpm = 120f, timeSignature = ts });
                     }
-                    Debug.Log("[GameManager.CacheMidiFile] parsed Time Signature entry: \"" + ts + "\" at tick " + tick);
+                    if (enableLogging) Debug.Log("[GameManager.CacheMidiFile] parsed Time Signature entry: \"" + ts + "\" at tick " + tick);
                 }
             }
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheMidiFile] failed to parse tempo map: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheMidiFile] failed to parse tempo map: " + ex.Message);
         }
 
         try
@@ -918,7 +919,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheMidiFile] failed to parse Venue/Scripting track: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheMidiFile] failed to parse Venue/Scripting track: " + ex.Message);
         }
         
         try
@@ -947,7 +948,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheMidiFile] Failed to parse notes: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheMidiFile] Failed to parse notes: " + ex.Message);
         }
 
         // Compute max tick from collected noteInfos (already scaled)
@@ -964,7 +965,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheMidiFile] failed to compute maxTick: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheMidiFile] failed to compute maxTick: " + ex.Message);
         }
 
         // If we didn't get any explicit length from notes, fall back to last sync time
@@ -997,7 +998,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheMidiFile] failed to generate beat events: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheMidiFile] failed to generate beat events: " + ex.Message);
         }
 
         // Store in cache (pool)
@@ -1008,7 +1009,7 @@ public class GameManager : MonoBehaviour
 
     public async Task CacheChartFile(string path, int songID)
     {
-        Debug.LogWarning("[CacheChartFile] Please convert your chart to a Clone Hero/Phase Shift MIDI file for best experience.");
+        if (enableLogging) Debug.LogWarning("[CacheChartFile] Please convert your chart to a Clone Hero/Phase Shift MIDI file for best experience.");
         if (string.IsNullOrEmpty(path) || !File.Exists(path))
             throw new FileNotFoundException("Chart file not found", path);
 
@@ -1042,7 +1043,7 @@ public class GameManager : MonoBehaviour
                 if (string.Equals(k, "Resolution", StringComparison.OrdinalIgnoreCase))
                 {
                     if (int.TryParse(v, out int res)) info.resolution = res;
-                    Debug.Log("[GameManager.CacheChartFile] parsed resolution: " + res);
+                    if (enableLogging) Debug.Log("[GameManager.CacheChartFile] parsed resolution: " + res);
                 }
             }
         }
@@ -1065,7 +1066,7 @@ public class GameManager : MonoBehaviour
                     {
                         float bpm = bpmUnSolved / 1000;
                         info.syncInfos.Enqueue(new NoteSpawner.SyncInfo { time = tick, bpm = bpm, timeSignature = "4" });
-                        Debug.Log("[GameManager.CacheChartFile] parsed Tempo entry: \"" + bpm + "\" at tick " + tick);
+                        if (enableLogging) Debug.Log("[GameManager.CacheChartFile] parsed Tempo entry: \"" + bpm + "\" at tick " + tick);
                     }
                 }
                 else if (typ == "TS")
@@ -1083,7 +1084,7 @@ public class GameManager : MonoBehaviour
                     {
                         info.syncInfos.Enqueue(new NoteSpawner.SyncInfo { time = tick, bpm = 120f, timeSignature = ts });
                     }
-                    Debug.Log("[GameManager.CacheChartFile] parsed Time Signature entry: \"" + ts + "\" at tick " + tick);
+                    if (enableLogging) Debug.Log("[GameManager.CacheChartFile] parsed Time Signature entry: \"" + ts + "\" at tick " + tick);
                 }
             }
         }
@@ -1106,7 +1107,7 @@ public class GameManager : MonoBehaviour
                     var ex = info.globalEvents[tick];
                     if (!string.IsNullOrEmpty(ex.value)) ex.value += "|" + txt; else ex.value = txt;
                 }
-                Debug.Log("[GameManager.CacheChartFile] parsed Event entry: \"" + txt + "\" at tick " + tick);
+                if (enableLogging) Debug.Log("[GameManager.CacheChartFile] parsed Event entry: \"" + txt + "\" at tick " + tick);
             }
         }
 
@@ -1163,7 +1164,7 @@ public class GameManager : MonoBehaviour
 
         if (chosenTrackMatch != null)
         {
-            Debug.Log("[GameManager.CacheChartFile] Parsed Track entry: " + desiredTrack);
+            if (enableLogging) Debug.Log("[GameManager.CacheChartFile] Parsed Track entry: " + desiredTrack);
             var trackBody = chosenTrackMatch.Groups[2].Value;
             var noteRe = new Regex("^\\s*(\\d+)\\s*=\\s*N\\s+(\\d+)\\s+(\\d+)", RegexOptions.Multiline | RegexOptions.IgnoreCase);
             foreach (Match nm in noteRe.Matches(trackBody))
@@ -1196,7 +1197,7 @@ public class GameManager : MonoBehaviour
                     fret = fret,
                     belongingPart = chosenPart.ToLower()
                 });
-                Debug.Log("[GameManager.CacheChartFile] parsed Note entry: \"fret=" + fret + ", length=" + length + "\" at tick " + tick);
+                if (enableLogging) Debug.Log("[GameManager.CacheChartFile] parsed Note entry: \"fret=" + fret + ", length=" + length + "\" at tick " + tick);
             }
         }
 
@@ -1217,7 +1218,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheChartFile] failed to compute maxTick: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheChartFile] failed to compute maxTick: " + ex.Message);
         }
 
         if (maxTick == 0 && info.syncInfos.Count > 0)
@@ -1249,7 +1250,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[GameManager.CacheChartFile] failed to generate beat events: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("[GameManager.CacheChartFile] failed to generate beat events: " + ex.Message);
         }
 
         // Store in cache (pool)
@@ -1421,7 +1422,7 @@ public class GameManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("GenerateBeatEventsFromSync failed: " + ex.Message);
+            if (enableLogging) Debug.LogWarning("GenerateBeatEventsFromSync failed: " + ex.Message);
             return outList;
         }
     }
@@ -1492,7 +1493,7 @@ public class GameManager : MonoBehaviour
                     fret = fret,
                     belongingPart = trackName.Replace("PART ", "").ToLower()
                 });
-                Debug.Log("[GameManager.CacheMidiFile.GetNotesFromTrackByName] parsed Note entry: \"fret=" + fret + ", length=" + (enableSustains ? (int)Math.Round(note.Length * scale) : 0) + "\" at tick " + (int)Math.Round(note.Time * scale));
+                if (enableLogging) Debug.Log("[GameManager.CacheMidiFile.GetNotesFromTrackByName] parsed Note entry: \"fret=" + fret + ", length=" + (enableSustains ? (int)Math.Round(note.Length * scale) : 0) + "\" at tick " + (int)Math.Round(note.Time * scale));
             }
 
             // For each freestyle region create a parent sustain entry only (single visual)
@@ -1548,7 +1549,7 @@ public class GameManager : MonoBehaviour
                     spawnTimeMs = (float)(startSeconds * 1000.0),
                     value = eve.Text
                 });
-                //Debug.Log("Text event Added: " + eve.Text);
+                //if (enableLogging) Debug.Log("Text event Added: " + eve.Text);
             }
 
             // If you expect only one matching track, break here.
@@ -1619,7 +1620,7 @@ public class GameManager : MonoBehaviour
                     spawnTimeMs = (float)(startSeconds * 1000.0),
                     value = textEvent.Text
                 });
-                //Debug.Log("added \"" + textEvent.Text + "\" at tick (" + (int)Math.Round(note.Time * scale) + ")");
+                //if (enableLogging) Debug.Log("added \"" + textEvent.Text + "\" at tick (" + (int)Math.Round(note.Time * scale) + ")");
             }
 
             break; // assume only one BEAT track
@@ -1893,7 +1894,7 @@ public class GameManager : MonoBehaviour
         SFXPlayer.Instance.PlayClip("fail");
         yield return new WaitForSecondsRealtime(3);
         SceneManager.UnloadSceneAsync("Gameplay");
-        MenuManager.Instance.ShowMenu("main");
+        MenuManager.Instance.ShowMenu("eos");
     }
 
     public void ResetAllValues()
@@ -1964,7 +1965,7 @@ public class GameManager : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Server error occoured: " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Server error occoured: " + ex.Message);
                 
             }
         }
@@ -1982,11 +1983,11 @@ public class GameManager : MonoBehaviour
             if (response.IsSuccessStatusCode)
             {
                 string responseString = await response.Content.ReadAsStringAsync();
-                Debug.Log("JSON POST Successful. Response: " + responseString);
+                if (GameManager.Instance.enableLogging) Debug.Log("JSON POST Successful. Response: " + responseString);
             }
             else
             {
-                Debug.LogError("JSON POST failed with status code " + response.StatusCode);
+                if (GameManager.Instance.enableLogging) Debug.LogError("JSON POST failed with status code " + response.StatusCode);
             }
         }
     }

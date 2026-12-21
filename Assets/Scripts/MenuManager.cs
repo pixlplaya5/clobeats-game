@@ -338,7 +338,7 @@ public class MenuManager : MonoBehaviour
 
         if (string.IsNullOrEmpty(currentPreviewingSongPath) || currentPreviewingID <= 0)
         {
-            Debug.LogWarning("No song is selected yet.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("No song is selected yet.");
             return;
         }
 
@@ -347,7 +347,7 @@ public class MenuManager : MonoBehaviour
         {
             GameManager.Instance.currentSongID = currentPreviewingID;
             GameManager.Instance.currentSongPath = currentPreviewingSongPath;
-            Debug.Log("[MenuManager] Loading selected song. (Include loading visual)");
+            if (GameManager.Instance.enableLogging) Debug.Log("[MenuManager] Loading selected song. (Include loading visual)");
             StopPreviewAudio();
             ShowMenu("songentry");
         }
@@ -427,8 +427,8 @@ public class MenuManager : MonoBehaviour
                     mic.allowMouseInput = false;
                     currentPreviewingSongPath = paths[0];
                     ShowMenu("songentry");
-                    Debug.Log("Folder selected: '" + paths[0] + "'"); },
-			        	() => { Debug.Log( "Canceled" ); },
+                    if (GameManager.Instance.enableLogging) Debug.Log("Folder selected: '" + paths[0] + "'"); },
+			        	() => { if (GameManager.Instance.enableLogging) Debug.Log( "Canceled" ); },
 			        	SimpleFileBrowser.FileBrowser.PickMode.Folders, false, null, null, "Select Folder", "Select" );
                     break;
                 case MenuAction.QualityZero:
@@ -536,7 +536,7 @@ public class MenuManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogException(ex);
+            if (GameManager.Instance.enableLogging) Debug.LogException(ex);
         }
     }
 
@@ -554,7 +554,7 @@ public class MenuManager : MonoBehaviour
 
         if (!screensById.TryGetValue(menuId, out MenuScreen targetScreen))
         {
-            Debug.LogWarning("Menu screen not configured: " + menuId);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Menu screen not configured: " + menuId);
             return;
         }
 
@@ -604,7 +604,7 @@ public class MenuManager : MonoBehaviour
 
         if (!screensById.TryGetValue(menuId, out MenuScreen targetScreen))
         {
-            Debug.LogWarning("Menu screen not configured: " + menuId);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Menu screen not configured: " + menuId);
             return null;
         }
 

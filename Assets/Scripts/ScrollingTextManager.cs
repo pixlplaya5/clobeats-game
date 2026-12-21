@@ -31,7 +31,7 @@ public class ScrollingTextManager : MonoBehaviour
     {
         if (tmpObject == null)
         {
-            Debug.LogError("tmpObject is not assigned on ScrollingTextManager.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("tmpObject is not assigned on ScrollingTextManager.");
             enabled = false;
             return;
         }

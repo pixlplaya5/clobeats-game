@@ -130,33 +130,33 @@ public class MusicPlayer : MonoBehaviour
             {
                 if (Bass.LastError == Errors.Already)
                 {
-                    Debug.Log("BASS already initialized.");
+                    if (GameManager.Instance.enableLogging) Debug.Log("BASS already initialized.");
                     bassInitialized = true;
                 }
                 else
                 {
-                    Debug.LogError("BASS init failed: " + Bass.LastError);
+                    if (GameManager.Instance.enableLogging) Debug.LogError("BASS init failed: " + Bass.LastError);
                     bassInitialized = false;
                 }
             }
             else
             {
                 bassInitialized = true;
-                Debug.Log("BASS initialized.");
+                if (GameManager.Instance.enableLogging) Debug.Log("BASS initialized.");
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError("BASS initialization exception: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("BASS initialization exception: " + ex.Message);
             bassInitialized = false;
         }
     }
 
     public async Task TestFullAudio()
     {
-        Debug.Log("[MusicPlayer.TestFullAudio] Testing BASS Audio");
+        if (GameManager.Instance.enableLogging) Debug.Log("[MusicPlayer.TestFullAudio] Testing BASS Audio");
         await Task.Delay(Mathf.CeilToInt((float)await TestBASSAudio(Path.Combine(Application.streamingAssetsPath, "soundcheck.wav")) * 1000));
-        Debug.Log("[MusicPlayer.TestFullAudio] Testing Unity Audio");
+        if (GameManager.Instance.enableLogging) Debug.Log("[MusicPlayer.TestFullAudio] Testing Unity Audio");
         await Task.Delay(Mathf.CeilToInt(await TestUnityAudio(Path.Combine(Application.streamingAssetsPath, "soundcheck.wav")) * 1000));
     }
 
@@ -172,7 +172,7 @@ public class MusicPlayer : MonoBehaviour
         }
         else
         {
-            Debug.LogError("[MusicPlayer.TestBASS] Failed to test BASS audio playback: " + Bass.LastError);
+            if (GameManager.Instance.enableLogging) Debug.LogError("[MusicPlayer.TestBASS] Failed to test BASS audio playback: " + Bass.LastError);
             return 0.0;
         }
     }
@@ -204,7 +204,7 @@ public class MusicPlayer : MonoBehaviour
 
             if (uwr.result != UnityWebRequest.Result.Success)
             {
-                Debug.LogError("Error loading audio clip: " + uwr.error);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Error loading audio clip: " + uwr.error);
                 return null;
             }
 
@@ -299,7 +299,7 @@ public class MusicPlayer : MonoBehaviour
             if (!bassInitialized) InitBASS();
             if (bassInitialized)
             {
-                Debug.Log("Loading regular audio (ManagedBass) from path: " + audioClipPath);
+                if (GameManager.Instance.enableLogging) Debug.Log("Loading regular audio (ManagedBass) from path: " + audioClipPath);
                 try
                 {
                     await Task.Yield();
@@ -307,7 +307,7 @@ public class MusicPlayer : MonoBehaviour
                     int streamHandle = Bass.CreateStream(audioClipPath, 0, 0, BassFlags.Prescan);
                     if (streamHandle == 0)
                     { 
-                        Debug.LogError("Failed to create BASS stream: " + Bass.LastError);
+                        if (GameManager.Instance.enableLogging) Debug.LogError("Failed to create BASS stream: " + Bass.LastError);
                         MessageBox.Instance.Show("Failed to create BASS stream: " + Bass.LastError + "<br>Audio playback Failed.", "Error", null);
                         return 0;
                     }
@@ -318,7 +318,7 @@ public class MusicPlayer : MonoBehaviour
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogError("Exception creating BASS stream: " + ex.Message);
+                    if (GameManager.Instance.enableLogging) Debug.LogError("Exception creating BASS stream: " + ex.Message);
                     return 0;
                 }
             }
@@ -329,7 +329,7 @@ public class MusicPlayer : MonoBehaviour
         }
         else
         {
-            Debug.LogError("No AudioClip provided to loadAudio.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("No AudioClip provided to loadAudio.");
             return 0;
         }
     }
@@ -350,32 +350,32 @@ public class MusicPlayer : MonoBehaviour
                 if (!bassInitialized) InitBASS();
                 if (bassInitialized)
                 {
-                    Debug.Log("Loading song audio (ManagedBass) from path: " + audioClipPath);
+                    if (GameManager.Instance.enableLogging) Debug.Log("Loading song audio (ManagedBass) from path: " + audioClipPath);
                     NSSonglength = NoteSpawner.Instance != null ? NoteSpawner.Instance.songLengthInTicks : NSSonglength;
                     try
                     {
                         await Task.Yield();
                         if (songStreamHandle != 0) { Bass.StreamFree(songStreamHandle); songStreamHandle = 0; }
                         songStreamHandle = Bass.CreateStream(audioClipPath, 0, 0, BassFlags.Prescan);
-                        if (songStreamHandle == 0) { Debug.LogError("Failed to create BASS stream: " + Bass.LastError); MessageBox.Instance.Show("Failed to create BASS stream: " + Bass.LastError + "<br>Audio playback Failed.", "Error", null); }
+                        if (songStreamHandle == 0) { if (GameManager.Instance.enableLogging) Debug.LogError("Failed to create BASS stream: " + Bass.LastError); MessageBox.Instance.Show("Failed to create BASS stream: " + Bass.LastError + "<br>Audio playback Failed.", "Error", null); }
                     }
                     catch (Exception ex)
                     {
-                        Debug.LogError("Exception creating BASS stream: " + ex.Message);
+                        if (GameManager.Instance.enableLogging) Debug.LogError("Exception creating BASS stream: " + ex.Message);
                     }
                 }
             }
         }
         else
         {
-            Debug.LogError("No AudioClip provided to loadAudio.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("No AudioClip provided to loadAudio.");
         }
     }
     public async Task loadSongMidi(string audioClipPath)
     {
         if (string.IsNullOrEmpty(audioClipPath))
         {
-            Debug.LogError("No AudioClip provided to loadAudio.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("No AudioClip provided to loadAudio.");
             return;
         }
 
@@ -403,12 +403,12 @@ public class MusicPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("Failed to select MIDI output device: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("Failed to select MIDI output device: " + ex.Message);
         }
 
         if (midiOutput == null)
         {
-            Debug.LogError("No MIDI output devices available on system.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("No MIDI output devices available on system.");
         }
 
         return midiOutput;
@@ -444,7 +444,7 @@ public class MusicPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("Failed to load MIDI stem '" + stemName + "': " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("Failed to load MIDI stem '" + stemName + "': " + ex.Message);
             return null;
         }
     }
@@ -464,12 +464,12 @@ public class MusicPlayer : MonoBehaviour
             }
             else
             {
-                Debug.LogError("No VideoPlayer found in the scene to load video.");
+                if (GameManager.Instance.enableLogging) Debug.LogError("No VideoPlayer found in the scene to load video.");
             }
         }
         else
         {
-            Debug.LogError("No videoClipPath provided to loadVideo.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("No videoClipPath provided to loadVideo.");
         }
     }
 
@@ -524,7 +524,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Failed to start MIDI playback at scheduled time: " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Failed to start MIDI playback at scheduled time: " + ex.Message);
             }
         }
         midiScheduledCoroutine = null;
@@ -625,7 +625,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Failed to resume BASS streams: " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Failed to resume BASS streams: " + ex.Message);
             }
         }
 
@@ -662,7 +662,7 @@ public class MusicPlayer : MonoBehaviour
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogError("Failed to resume stem '" + pair.Key + "' from paused time: " + ex.Message);
+                    if (GameManager.Instance.enableLogging) Debug.LogError("Failed to resume stem '" + pair.Key + "' from paused time: " + ex.Message);
                 }
             }
         }
@@ -676,7 +676,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Failed to resume MIDI playback: " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Failed to resume MIDI playback: " + ex.Message);
             }
         }
         // Adjust DSP anchor so DSP-derived elapsed time continues from where we paused
@@ -860,7 +860,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Failed to restart MIDI playback: " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Failed to restart MIDI playback: " + ex.Message);
             }
         }
     }
@@ -868,7 +868,7 @@ public class MusicPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        SetAllStemVolume((float)musicVolume);
+        //SetAllStemVolume((float)musicVolume);
         if (NoteSpawner.Instance != null)
         {
             // Provide DSP-derived elapsed seconds (may be negative before scheduled start)
@@ -924,7 +924,7 @@ public class MusicPlayer : MonoBehaviour
         }
         if (videoPlayer != null && !videoPlayer.isPlaying && videoPlayer.isPrepared && currentTime > previousTime && !isPaused && GameManager.Instance.inSong)
         {
-            Debug.Log("Syncing video to audio at time: " + currentTime);
+            if (GameManager.Instance.enableLogging) Debug.Log("Syncing video to audio at time: " + currentTime);
             videoPlayer.time = currentTime;
             videoPlayer.Play();
         }
@@ -938,7 +938,7 @@ public class MusicPlayer : MonoBehaviour
     // Unloads song resources and plays "You Rock" animation if player successfully cleared the song
     public IEnumerator EndSong(List<GameManager.GameStates> states)
     {
-        Debug.Log("[MusicPlayer.EndSong] Unloading song...");
+        if (GameManager.Instance.enableLogging) Debug.Log("[MusicPlayer.EndSong] Unloading song...");
         UIUpdater.Instance.ScoreVisibility(false);
         GameManager.Instance.inSong = false;
         GameManager.Instance.currentSongLengthInTicks = 0;
@@ -967,8 +967,8 @@ public class MusicPlayer : MonoBehaviour
         };
         List<SaveData.DataEntry> dataEntries = new List<SaveData.DataEntry>
         {
-            { new SaveData.DataEntry { key = "teir", value = SaveData.CalculateTeir((GameManager.Instance.currentSongNotes.Count - UIUpdater.Instance.savedMissedNotes) / GameManager.Instance.currentSongNotes.Count * 100) } },
-            { new SaveData.DataEntry { key = "acc", value = ((GameManager.Instance.currentSongNotes.Count - UIUpdater.Instance.savedMissedNotes) / GameManager.Instance.currentSongNotes.Count * 100).ToString() + "%" } },
+            { new SaveData.DataEntry { key = "teir", value = SaveData.CalculateTeir((Mathf.Max(1, UIUpdater.Instance.savedGeneralNotesHit) / Mathf.Max(1, GameManager.Instance.currentSongNotes.Count)) * 100) } },
+            { new SaveData.DataEntry { key = "acc", value = ((float)((Mathf.Max(1, UIUpdater.Instance.savedGeneralNotesHit) / Mathf.Max(1, GameManager.Instance.currentSongNotes.Count)) * 100)).ToString() } },
             { new SaveData.DataEntry { key = "name", value = GameManager.Instance.currentSongTitle } },
             { new SaveData.DataEntry { key = "score", value = UIUpdater.Instance.savedScore.ToString() } },
             { new SaveData.DataEntry { key = "perfect", value = UIUpdater.Instance.savedPerfectNotesHit.ToString() } },
@@ -984,7 +984,7 @@ public class MusicPlayer : MonoBehaviour
         ImprovedStrikeline.Instance.ResetAnims();
         VenueAnimationPlayer.Instance.Unload();
         VenueAnimationPlayer.Instance.TryToggleHighwayCam(false);
-        Debug.Log("[MusicPlayer.EndSong] Song unloaded.");
+        if (GameManager.Instance.enableLogging) Debug.Log("[MusicPlayer.EndSong] Song unloaded.");
 
         foreach (var state in states)
         {
@@ -1008,7 +1008,7 @@ public class MusicPlayer : MonoBehaviour
                 {
                     GameManager.Instance.currentSetlistIndex = 0;
                     GameManager.Instance.currentSetlistPaths.Clear();
-                    Debug.Log("[MusicPlayer.EndSong] Assuming end of setlist, setlist will be cleared");
+                    if (GameManager.Instance.enableLogging) Debug.Log("[MusicPlayer.EndSong] Assuming end of setlist, setlist will be cleared");
                     StartCoroutine(GameManager.Instance.PlayerRocksAnim("Setlist Cleared!"));
                 }
             }
@@ -1200,7 +1200,7 @@ public class MusicPlayer : MonoBehaviour
     {
         if (string.IsNullOrEmpty(songFolderPath) || !Directory.Exists(songFolderPath))
         {
-            Debug.LogError("[MusicPlayer.LoadAvailableStemsInPath] Invalid song folder path: " + songFolderPath);
+            if (GameManager.Instance.enableLogging) Debug.LogError("[MusicPlayer.LoadAvailableStemsInPath] Invalid song folder path: " + songFolderPath);
             yield return null;
         }
 
@@ -1214,7 +1214,7 @@ public class MusicPlayer : MonoBehaviour
                 {
                     if (_ = LoadSplitStemAudio(stemName, drumFiles) != null)
                     {
-                        Debug.Log("[MusicPlayer.LoadAvailableStemsInPath] Loaded mixed-down drums audio from " + drumFiles.Count + " split files.");
+                        if (GameManager.Instance.enableLogging) Debug.Log("[MusicPlayer.LoadAvailableStemsInPath] Loaded mixed-down drums audio from " + drumFiles.Count + " split files.");
                     }
                     continue;
                 }
@@ -1228,7 +1228,7 @@ public class MusicPlayer : MonoBehaviour
 
             if (_ = LoadStemAudio(stemName, stemPath) != null)
             {
-                Debug.Log("[MusicPlayer.LoadAvailableStemsInPath] Loaded " + stemName + " audio from " + Path.GetFileName(stemPath) + ".");
+                if (GameManager.Instance.enableLogging) Debug.Log("[MusicPlayer.LoadAvailableStemsInPath] Loaded " + stemName + " audio from " + Path.GetFileName(stemPath) + ".");
                 yield return null;
             }
         }
@@ -1261,7 +1261,7 @@ public class MusicPlayer : MonoBehaviour
                 AudioClip childClip = await LoadUnityAudioFile(drumFiles[i]);
                 if (childClip == null)
                 {
-                    Debug.LogWarning("LoadSplitStemAudio: failed to load split drums clip '" + drumFiles[i] + "'.");
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning("LoadSplitStemAudio: failed to load split drums clip '" + drumFiles[i] + "'.");
                     continue;
                 }
                 AudioSource childSource = CreateUnityAudioSource(childClip, GetAudioMixerGroupByName(stemName + " Split " + i), stemName + " Split " + i, primaryStem.volume);
@@ -1272,7 +1272,7 @@ public class MusicPlayer : MonoBehaviour
             int childHandle = Bass.CreateStream(drumFiles[i], 0, 0, BassFlags.Prescan);
             if (childHandle == 0)
             {
-                Debug.LogWarning("LoadSplitStemAudio: failed to create split drums handle for '" + drumFiles[i] + "': " + Bass.LastError);
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("LoadSplitStemAudio: failed to create split drums handle for '" + drumFiles[i] + "': " + Bass.LastError);
                 continue;
             }
 
@@ -1287,12 +1287,12 @@ public class MusicPlayer : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(stemName))
         {
-            Debug.LogError("LoadStemAudio: stemName is required.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("LoadStemAudio: stemName is required.");
             return null;
         }
         if (string.IsNullOrEmpty(audioClipPath))
         {
-            Debug.LogError("LoadStemAudio: audioClipPath is required for stem '" + stemName + "'.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("LoadStemAudio: audioClipPath is required for stem '" + stemName + "'.");
             return null;
         }
 
@@ -1316,7 +1316,7 @@ public class MusicPlayer : MonoBehaviour
             AudioClip clip = await LoadUnityAudioFile(audioClipPath);
             if (clip == null)
             {
-                Debug.LogError("LoadStemAudio: failed to load Unity audio clip for stem '" + stemName + "'.");
+                if (GameManager.Instance.enableLogging) Debug.LogError("LoadStemAudio: failed to load Unity audio clip for stem '" + stemName + "'.");
                 return null;
             }
 
@@ -1347,7 +1347,7 @@ public class MusicPlayer : MonoBehaviour
         int stemHandle = Bass.CreateStream(audioClipPath, 0, 0, BassFlags.Prescan);
         if (stemHandle == 0)
         {
-            Debug.LogError("LoadStemAudio: failed to create stem handle for '" + stemName + "': " + Bass.LastError);
+            if (GameManager.Instance.enableLogging) Debug.LogError("LoadStemAudio: failed to create stem handle for '" + stemName + "': " + Bass.LastError);
             return null;
         }
 
@@ -1379,7 +1379,7 @@ public class MusicPlayer : MonoBehaviour
         string unStemmedName = "song";
         if (string.IsNullOrEmpty(audioClipPath))
         {
-            Debug.LogError("LoadStemAudio: audioClipPath is required.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("LoadStemAudio: audioClipPath is required.");
             return null;
         }
 
@@ -1403,7 +1403,7 @@ public class MusicPlayer : MonoBehaviour
             AudioClip clip = await LoadUnityAudioFile(audioClipPath);
             if (clip == null)
             {
-                Debug.LogError("LoadStemAudio: failed to load Unity audio clip for stem '" + unStemmedName + "'.");
+                if (GameManager.Instance.enableLogging) Debug.LogError("LoadStemAudio: failed to load Unity audio clip for stem '" + unStemmedName + "'.");
                 return null;
             }
 
@@ -1434,7 +1434,7 @@ public class MusicPlayer : MonoBehaviour
         int stemHandle = Bass.CreateStream(audioClipPath, 0, 0, BassFlags.Prescan);
         if (stemHandle == 0)
         {
-            Debug.LogError("LoadStemAudio: failed to create stem handle for '" + unStemmedName + "': " + Bass.LastError);
+            if (GameManager.Instance.enableLogging) Debug.LogError("LoadStemAudio: failed to create stem handle for '" + unStemmedName + "': " + Bass.LastError);
             return null;
         }
 
@@ -1477,7 +1477,7 @@ public class MusicPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("ResumeStemChannel failed for handle '" + handle + "': " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("ResumeStemChannel failed for handle '" + handle + "': " + ex.Message);
         }
     }
 
@@ -1523,7 +1523,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("PlayStem failed for '" + stemName + "': " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("PlayStem failed for '" + stemName + "': " + ex.Message);
             }
         }
     }
@@ -1564,7 +1564,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("PauseStem failed for '" + stemName + "': " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("PauseStem failed for '" + stemName + "': " + ex.Message);
             }
         }
     }
@@ -1612,7 +1612,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("PlayAllStems failed for '" + pair.Key + "': " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("PlayAllStems failed for '" + pair.Key + "': " + ex.Message);
             }
         }
     }
@@ -1659,7 +1659,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("PauseAllStems failed for '" + pair.Key + "': " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("PauseAllStems failed for '" + pair.Key + "': " + ex.Message);
             }
         }
     }
@@ -1714,7 +1714,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogWarning("StopAllStems failed for '" + pair.Key + "': " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("StopAllStems failed for '" + pair.Key + "': " + ex.Message);
             }
             finally
             {
@@ -1792,7 +1792,7 @@ public class MusicPlayer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogWarning("StopStem failed for '" + stemName + "': " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("StopStem failed for '" + stemName + "': " + ex.Message);
             }
             finally
             {
@@ -1921,28 +1921,28 @@ public class MusicPlayer : MonoBehaviour
                     if (fxHandle == 0)
                     {
                         var lastErr = Bass.LastError;
-                        Debug.LogError($"ChannelSetFX failed: {lastErr} ({(int)lastErr}). This usually means the effect type/format isn't supported for that channel.");
+                        if (GameManager.Instance.enableLogging) Debug.LogError($"ChannelSetFX failed: {lastErr} ({(int)lastErr}). This usually means the effect type/format isn't supported for that channel.");
                         try
                         {
                             ChannelInfo info;
                             Bass.ChannelGetInfo(handleToAffect, out info);
-                            Debug.Log($"Channel info - Freq: {info.Frequency}, Chans: {info.Channels}, Flags: {info.Flags}, Resolution: {info.Resolution}");
+                            if (GameManager.Instance.enableLogging) Debug.Log($"Channel info - Freq: {info.Frequency}, Chans: {info.Channels}, Flags: {info.Flags}, Resolution: {info.Resolution}");
                         }
                         catch (Exception ex)
                         {
-                            Debug.LogWarning("Failed to retrieve channel info: " + ex.Message);
+                            if (GameManager.Instance.enableLogging) Debug.LogWarning("Failed to retrieve channel info: " + ex.Message);
                         }
                         EnableReverbDspFallback(handleToAffect);
                     }
                     else
                     {
                         stemReverbFxByHandle[handleToAffect] = fxHandle;
-                        Debug.Log(fxHandle + " Added reverb/echo to handle " + handleToAffect + ". LastError: " + Bass.LastError);
+                        if (GameManager.Instance.enableLogging) Debug.Log(fxHandle + " Added reverb/echo to handle " + handleToAffect + ". LastError: " + Bass.LastError);
                     }
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogError("Exception adding reverb FX: " + ex.Message);
+                    if (GameManager.Instance.enableLogging) Debug.LogError("Exception adding reverb FX: " + ex.Message);
                 }
             }
             else
@@ -1961,7 +1961,7 @@ public class MusicPlayer : MonoBehaviour
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogWarning("Failed to remove reverb FX: " + ex.Message);
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning("Failed to remove reverb FX: " + ex.Message);
                 }
             }
         }
@@ -1974,7 +1974,7 @@ public class MusicPlayer : MonoBehaviour
             ChannelInfo info;
             if (!Bass.ChannelGetInfo(handleToAffect, out info))
             {
-                Debug.LogWarning("EnableReverbDspFallback: Failed to get channel info.");
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("EnableReverbDspFallback: Failed to get channel info.");
                 return;
             }
 
@@ -2080,19 +2080,19 @@ public class MusicPlayer : MonoBehaviour
             int dspHandle = Bass.ChannelSetDSP(handleToAffect, dspProc, IntPtr.Zero, 0);
             if (dspHandle == 0)
             {
-                Debug.LogError("EnableReverbDspFallback: ChannelSetDSP failed: " + Bass.LastError);
+                if (GameManager.Instance.enableLogging) Debug.LogError("EnableReverbDspFallback: ChannelSetDSP failed: " + Bass.LastError);
                 stemReverbDspFallbackByHandle[handleToAffect] = false;
             }
             else
             {
                 stemReverbDspFallbackByHandle[handleToAffect] = true;
                 stemReverbDspByHandle[handleToAffect] = dspHandle;
-                Debug.Log($"Enabled DSP reverb fallback (handle={dspHandle}) delaySamples={delayLen} channels={dspChannels}");
+                if (GameManager.Instance.enableLogging) Debug.Log($"Enabled DSP reverb fallback (handle={dspHandle}) delaySamples={delayLen} channels={dspChannels}");
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError("EnableReverbDspFallback exception: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("EnableReverbDspFallback exception: " + ex.Message);
         }
     }
     // DSP fallback for starpower reverb if BASS ChannelSetFX doesn't work (disables)
@@ -2108,7 +2108,7 @@ public class MusicPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("DisableReverbDspFallback exception: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("DisableReverbDspFallback exception: " + ex.Message);
         }
         stemReverbDspFallbackByHandle[handleToAffect] = false;
     }

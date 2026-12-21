@@ -98,8 +98,6 @@ public class UIUpdater : MonoBehaviour
 
         if (toggle)
         {
-            combolimit = 8;
-            savedCombo = savedCombo * 2;
             highway.TrySetSpriteColor(0, 1, 1);
             sFX.PlayClip("Woosh");
             //sFX.PlayClip("FeverCheer1");
@@ -107,7 +105,6 @@ public class UIUpdater : MonoBehaviour
         }
         else
         {
-            combolimit = 4;
             highway.TrySetSpriteColor(1, 1, 1);
             sFX.PlayClip("Star_Release");
             musicPlayer.ToggleStemReverb(part, false);
@@ -166,7 +163,7 @@ public class UIUpdater : MonoBehaviour
         }
         else if (type == UpdateType.Visuals)
         {
-            comboText.text = savedCombo.ToString() + "x";
+            comboText.text = (inStar ? savedCombo * 2 : savedCombo).ToString() + "x";
             comboDotsText.text = new string('.', comboDotsCount);
 
             if (savedCombo == 2)
@@ -278,20 +275,6 @@ public class UIUpdater : MonoBehaviour
         songInfoPanel.transform.Find("ArtistText - UI").GetComponent<TMPro.TMP_Text>().color.b,
         Mathf.Clamp01(amount));
     }
-    public void UpdateBPM(double bpm)
-    {
-        currentBPMText.text = "BPM: " + bpm.ToString("F1");
-    }
-    public void UpdateCurrentTick(float tick)
-    {
-        currentTickText.text = $"Tick: {tick}"; // Append the current tick to the BPM text
-    }
-    public async Task UpdateCurrentEvent(string value)
-    {
-        currentEventText.text = $"GlobalEvent: {value}";
-        //Debug.Log("Current MIDI text event: " + value);
-        await Task.Yield();
-    }
 
     public IEnumerator SongInfoAnim(float duration = 6f)
     {
@@ -316,42 +299,12 @@ public class UIUpdater : MonoBehaviour
     }
 
     // Update is called once per frame
-    async void Update()
+    void Update()
     {
-        if (noteSpawner == null)
+        UpdateCombo(UpdateType.Visuals);
+        if (inStar)
         {
-            noteSpawner = GameObject.FindAnyObjectByType<NoteSpawner>();
-            if (noteSpawner == null)
-            {
-                
-            }
-        }
-        else
-        {
-            SongFolderLoader songFolderLoader = FindAnyObjectByType<SongFolderLoader>();
-            //UpdateLoadingPhrase(songFolderLoader.loadingPhrase);
-            UpdateCurrentTick(noteSpawner.currentTick);
-            tempo = SyncInfoToTempo(noteSpawner.FindSyncForTick(noteSpawner.currentTick));
-            UpdateBPM(tempo);
-            await UpdateCurrentEvent(noteSpawner.GetEventInfoStringOnTick(noteSpawner.currentTick));
-            UpdateCombo(UpdateType.Visuals);
-            if (inStar)
-            {
-                UpdateStarMeter(-Time.deltaTime * 5f);
-                //savedcombo = savedcombo * 2;
-            }
-        }
-    }
-
-    public float SyncInfoToTempo(NoteSpawner.SyncInfo syncInfo)
-    {
-        if (syncInfo != null)
-        {
-            return syncInfo.bpm;
-        }
-        else
-        {
-            return 0f;
+            UpdateStarMeter(-Time.deltaTime * 5f);
         }
     }
 }

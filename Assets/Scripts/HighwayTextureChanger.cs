@@ -38,7 +38,7 @@ public class HighwayTextureChanger : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("[HighwayTextureChanger.TrySetSpriteColor] Failed to set sprite(s) color: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("[HighwayTextureChanger.TrySetSpriteColor] Failed to set sprite(s) color: " + ex.Message);
         }
     }
 

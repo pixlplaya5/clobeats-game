@@ -17,7 +17,7 @@ public class SFXPlayer : MonoBehaviour
             audioSource = GetComponent<AudioSource>();
             if (audioSource == null)
             {
-                Debug.LogError("AudioSource not found on this GameObject or assigned in Inspector.");
+                if (GameManager.Instance.enableLogging) Debug.LogError("AudioSource not found on this GameObject or assigned in Inspector.");
                 enabled = false; // Disable script if no AudioSource
                 return;
             }
@@ -30,11 +30,11 @@ public class SFXPlayer : MonoBehaviour
         {
             audioSource.clip = null;
             audioSource.PlayOneShot(clip, volume);
-            Debug.Log("[SFXPlayer] Played audio clip \"" + clipName + "\" at volume scale " + volume);
+            if (GameManager.Instance.enableLogging) Debug.Log("[SFXPlayer] Played audio clip \"" + clipName + "\" at volume scale " + volume);
         }
         else
         {
-            Debug.LogError("[SFXPlayer] Audio clip \"" + clipName + "\" is not loaded.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("[SFXPlayer] Audio clip \"" + clipName + "\" is not loaded.");
         }
     }
 
@@ -51,7 +51,7 @@ public class SFXPlayer : MonoBehaviour
         }
         else
         {
-            Debug.LogError("[SFXPlayer] Audio clip \"" + clipName + "\" is not loaded.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("[SFXPlayer] Audio clip \"" + clipName + "\" is not loaded.");
         }
     }
 
@@ -64,7 +64,7 @@ public class SFXPlayer : MonoBehaviour
         }
         else
         {
-            Debug.LogError("[SFXPlayer] Audio clip '" + clipName + "' does not exist in resources.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("[SFXPlayer] Audio clip '" + clipName + "' does not exist in resources.");
         }
     }
     public void LoadActualClip(AudioClip clip1)
@@ -75,7 +75,7 @@ public class SFXPlayer : MonoBehaviour
         }
         else
         {
-            Debug.LogError("[SFXPlayer] Audio clip '" + clip1.name + "' does not exist.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("[SFXPlayer] Audio clip '" + clip1.name + "' does not exist.");
         }
     }
 

@@ -54,7 +54,7 @@ public class MMDCam : MonoBehaviour
 
     public void SetEffect(string effKey)
     {
-        Debug.Log($"[MMDCam.SetEffect({effKey})] This feature is not implemented yet.");
+        if (GameManager.Instance.enableLogging) Debug.Log($"[MMDCam.SetEffect({effKey})] This feature is not implemented yet.");
     }
 
     // these are required if we're using singleton references

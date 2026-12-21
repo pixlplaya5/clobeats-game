@@ -29,7 +29,7 @@ public class ButtonHandler : MonoBehaviour
     }
     async Task OnButtonClick()
     {
-        Debug.Log("Button clicked: " + myButton.name);
+        if (GameManager.Instance.enableLogging) Debug.Log("Button clicked: " + myButton.name);
         if (myButton.name == "LoadGameplaySceneButton")
         {
             TMPro.TMP_InputField inputField = FindAnyObjectByType<TMPro.TMP_InputField>();
@@ -225,13 +225,13 @@ public class ButtonHandler : MonoBehaviour
             {
                 TMPro.TMP_InputField sfpField = GameObject.Find("SongFolderPathField").GetComponent<TMPro.TMP_InputField>();
                 sfpField.text = folderBrowserDialog.SelectedPath;
-                Debug.Log("Folder selected: '" + folderBrowserDialog.SelectedPath + "'");
+                if (GameManager.Instance.enableLogging) Debug.Log("Folder selected: '" + folderBrowserDialog.SelectedPath + "'");
             }
             #else
                 SimpleFileBrowser.FileBrowser.ShowLoadDialog( ( paths ) => { TMPro.TMP_InputField sfpField = GameObject.Find("SongFolderPathField").GetComponent<TMPro.TMP_InputField>();
                 sfpField.text = paths[0];
-                Debug.Log("Folder selected: '" + paths[0] + "'"); },
-								   () => { Debug.Log( "Canceled" ); },
+                if (GameManager.Instance.enableLogging) Debug.Log("Folder selected: '" + paths[0] + "'"); },
+								   () => { if (GameManager.Instance.enableLogging) Debug.Log( "Canceled" ); },
 								   SimpleFileBrowser.FileBrowser.PickMode.Folders, false, null, null, "Select Folder", "Select" );
 
             #endif

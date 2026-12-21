@@ -88,7 +88,7 @@ public class StarMeter : MonoBehaviour
         else if (value == 50 && !UIUpdater.Instance.inStar)
         {
             // alert star power ready
-            Debug.Log("[StarMeter] Star Power is ready to deploy.");
+            if (GameManager.Instance.enableLogging) Debug.Log("[StarMeter] Star Power is ready to deploy.");
         }
     }
 }

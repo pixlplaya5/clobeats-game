@@ -42,7 +42,7 @@ public class LoadingManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("No previous scene recorded!");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("No previous scene recorded!");
         }
     }
 
@@ -125,7 +125,7 @@ public class LoadingManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("Loading Text reference is missing! (Progress: " + (progress * 100).ToString("F0") + "%)");
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning("Loading Text reference is missing! (Progress: " + (progress * 100).ToString("F0") + "%)");
                 }
 
                 // If scene is almost loaded, allow activation (or wait for user input)

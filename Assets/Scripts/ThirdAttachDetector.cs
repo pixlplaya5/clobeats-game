@@ -35,16 +35,16 @@ public class ThirdAttachDetector : MonoBehaviour
             bool result = SetWindowDisplayAffinity(hwnd, WDA_MONITOR);
             if (!result)
             {
-                Debug.LogError("Failed to set window display affinity.");
+                if (GameManager.Instance.enableLogging) Debug.LogError("Failed to set window display affinity.");
             }
             else
             {
-                Debug.Log("Window display affinity set successfully.");
+                if (GameManager.Instance.enableLogging) Debug.Log("Window display affinity set successfully.");
             }
         }
         else
         {
-            Debug.LogError("Failed to get active window handle.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("Failed to get active window handle.");
         }
     }
 

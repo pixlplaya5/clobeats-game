@@ -41,14 +41,14 @@ public class SongFolderLoader : MonoBehaviour
     {
         if (string.IsNullOrEmpty(path) || !Directory.Exists(path))
         {
-            Debug.LogError("Invalid song folder path: " + path);
+            if (GameManager.Instance.enableLogging) Debug.LogError("Invalid song folder path: " + path);
             return;
         }
         else
         {
             try
             {
-                Debug.Log("Loading song folder: " + path);
+                if (GameManager.Instance.enableLogging) Debug.Log("Loading song folder: " + path);
                 songFolderFiles = await Task.Run(() => Directory.GetFiles(path));
                 //SongLoader songLoader = FindFirstObjectByType<SongLoader>();
 
@@ -111,8 +111,8 @@ public class SongFolderLoader : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Error loading song folder: " + ex.Message);
-                Debug.LogError(ex.StackTrace);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Error loading song folder: " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError(ex.StackTrace);
             }
         }
     }
@@ -121,12 +121,12 @@ public class SongFolderLoader : MonoBehaviour
     {
         try
         {
-            Debug.Log("Download started: " + url);
+            if (GameManager.Instance.enableLogging) Debug.Log("Download started: " + url);
             await DownloadFileAsync(url, outputFolder);
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[SongFolderLoader.DownloadFolder] Download failed: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[SongFolderLoader.DownloadFolder] Download failed: " + ex.Message);
         }
     }
     // Reuse HttpClient instance to prevent socket exhaustion
@@ -203,7 +203,7 @@ public class SongFolderLoader : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Invalid hex color format. Color: " + hex);
+            if (GameManager.Instance.enableLogging) Debug.LogError("Invalid hex color format. Color: " + hex);
         }
         songAccentColor = new UnityEngine.Color(r, g, b);
         parser.Close();

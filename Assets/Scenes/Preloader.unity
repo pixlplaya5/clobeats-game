@@ -2886,6 +2886,7 @@ MonoBehaviour:
   autoSave: 1
   isFullscreen: 0
   inFreestyle: 0
+  enableLogging: 0
   serverIPAddr: pixlplaya5.xyz
   cachedEntries: []
   ddst: 

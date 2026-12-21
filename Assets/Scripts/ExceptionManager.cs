@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Windows.Forms;
 using UnityEngine;
 
 public class ExceptionManager : MonoBehaviour
@@ -10,13 +11,13 @@ public class ExceptionManager : MonoBehaviour
     public TMPro.TMP_InputField debugLogField;
     void Awake()
     {
-        Application.logMessageReceived += HandleLog;
+        UnityEngine.Application.logMessageReceived += HandleLog;
         DontDestroyOnLoad(gameObject); // Optional: if you want it persistent
     }
 
     void OnDisable()
     {
-        Application.logMessageReceived -= HandleLog;
+        UnityEngine.Application.logMessageReceived -= HandleLog;
     }
 
     void HandleLog(string logString, string stackTrace, LogType type)
@@ -36,10 +37,12 @@ public class ExceptionManager : MonoBehaviour
         if (type == LogType.Exception)
         {
             // This block will be executed whenever an unhandled exception occurs
-            Debug.LogError($"Caught unhandled exception: {logString}\nStackTrace: {stackTrace}");
-            GameManager.Instance.ForceExitGame();
-            SafeMessageBox.Show($"Caught unhandled exception: {logString}", "Error", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
-
+            if (GameManager.Instance.enableLogging) Debug.LogError($"Caught unhandled exception: {logString}\nStackTrace: {stackTrace}");
+            DialogResult dialog = SafeMessageBox.Show($"Caught unhandled exception: {logString}\r\nDo you want to terminate the application? Unsaved data will be lost.", "Error", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+            if (dialog == DialogResult.Yes)
+            {
+                GameManager.Instance.ForceExitGame();
+            }
             // Add your custom logic here:
             // - Log to a file or remote service
             // - Display a user-facing error message

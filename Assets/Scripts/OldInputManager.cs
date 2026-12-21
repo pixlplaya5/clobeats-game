@@ -98,17 +98,17 @@ public class OldInputManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("No MIDI input devices are available.");
+                if (GameManager.Instance.enableLogging) Debug.Log("No MIDI input devices are available.");
                 return;
             }
 
             midiInputDevice.EventReceived += OnMidiEventReceived;
             midiInputDevice.StartEventsListening();
-            Debug.Log("Listening for MIDI input from " + midiInputDevice.Name + ".");
+            if (GameManager.Instance.enableLogging) Debug.Log("Listening for MIDI input from " + midiInputDevice.Name + ".");
         }
         catch (Exception exception)
         {
-            Debug.LogError("Unable to start MIDI input" +
+            if (GameManager.Instance.enableLogging) Debug.LogError("Unable to start MIDI input" +
                 (string.IsNullOrWhiteSpace(midiInputDeviceName) ? "." : " from '" + midiInputDeviceName + "'.") +
                 " " + exception.Message);
             if (midiInputDevice != null)
@@ -172,7 +172,7 @@ public class OldInputManager : MonoBehaviour
         }
         catch (Exception exception)
         {
-            Debug.LogWarning("Unable to stop MIDI input cleanly: " + exception.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Unable to stop MIDI input cleanly: " + exception.Message);
         }
         finally
         {
@@ -188,7 +188,7 @@ public class OldInputManager : MonoBehaviour
         float axisValue = Mathf.Abs(player.GetAxis(actionName));
         if (axisValue <= Mathf.Epsilon) return 127;
         int finalValue = Mathf.Clamp(Mathf.RoundToInt(axisValue * 127f), 1, 127);
-        Debug.Log(actionName + " " + finalValue);
+        if (GameManager.Instance.enableLogging) Debug.Log(actionName + " " + finalValue);
         return finalValue;
     }
 
@@ -314,7 +314,7 @@ public class OldInputManager : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {
-                Debug.Log("ESC pressed");
+                if (GameManager.Instance.enableLogging) Debug.Log("ESC pressed");
                 var states = new List<GameManager.GameStates>{GameManager.GameStates.None};
                 StartCoroutine(MusicPlayer.Instance.EndSong(states));
                 SceneManager.UnloadSceneAsync("Gameplay");

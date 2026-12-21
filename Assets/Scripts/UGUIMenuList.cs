@@ -102,7 +102,7 @@ public class UGUIMenuList : MonoBehaviour
 
         if (GameManager.Instance == null)
         {
-            Debug.LogWarning("Cannot build song list because GameManager was not found.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Cannot build song list because GameManager was not found.");
             return;
         }
 
@@ -112,7 +112,7 @@ public class UGUIMenuList : MonoBehaviour
             {
                 if (version != rebuildVersion)
                 {
-                    Debug.LogWarning("Rebuild version is invalid.");
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning("Rebuild version is invalid.");
                     return;
                 }
 
@@ -128,7 +128,7 @@ public class UGUIMenuList : MonoBehaviour
                 {
                     if (version != rebuildVersion)
                     {
-                        Debug.LogWarning("Rebuild version is invalid.");
+                        if (GameManager.Instance.enableLogging) Debug.LogWarning("Rebuild version is invalid.");
                         return;
                     }
 
@@ -310,19 +310,19 @@ public class UGUIMenuList : MonoBehaviour
     {
         if (entry == null || string.IsNullOrEmpty(entry.songPath))
         {
-            Debug.LogWarning("Song entry is null or path is missing.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Song entry is null or path is missing.");
             return;
         }
 
         if (!await HasPlayableAudioAsync(entry.songPath, searchPlayable))
         {
-            Debug.LogWarning("Song entry " + searchPlayable + " audio is missing.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Song entry " + searchPlayable + " audio is missing.");
             return;
         }
 
         if (listItemPrefab == null || contentContainer == null)
         {
-            Debug.LogWarning("Song list is missing a list item prefab or content container.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Song list is missing a list item prefab or content container.");
             return;
         }
 
@@ -381,7 +381,7 @@ public class UGUIMenuList : MonoBehaviour
             songPath = entry.songPath,
             songID = entry.cachedSongID
         };
-        Debug.Log("Added entry: " + entry.songTitle);
+        if (GameManager.Instance.enableLogging) Debug.Log("Added entry: " + entry.songTitle);
         await Task.Yield();
     }
 
@@ -389,7 +389,7 @@ public class UGUIMenuList : MonoBehaviour
     {
         if (listItemPrefab == null || contentContainer == null)
         {
-            Debug.LogWarning("Song list is missing a list item prefab or content container.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Song list is missing a list item prefab or content container.");
             return;
         }
 
@@ -448,7 +448,7 @@ public class UGUIMenuList : MonoBehaviour
         //    songPath = entry.downloadUrl,
         //    songID = Mathf.Abs(entry.id.GetHashCode())
         //};
-        Debug.Log("Added online entry: " + entry.id);
+        if (GameManager.Instance.enableLogging) Debug.Log("Added online entry: " + entry.id);
         await Task.Yield();
     }
 
@@ -527,7 +527,7 @@ public class UGUIMenuList : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("Fallback to placeholder album because: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("Fallback to placeholder album because: " + ex.Message);
             return fallback;
         }
     }
@@ -544,7 +544,7 @@ public class UGUIMenuList : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("Skipping song folder because it could not be scanned: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("Skipping song folder because it could not be scanned: " + ex.Message);
             return false;
         }
     }

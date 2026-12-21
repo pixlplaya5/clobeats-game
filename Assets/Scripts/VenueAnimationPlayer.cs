@@ -380,7 +380,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("[VenueAnimationPlayer.TryToggleCamera] Failed to toggle venue camera: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("[VenueAnimationPlayer.TryToggleCamera] Failed to toggle venue camera: " + ex.Message);
         }
         
     }
@@ -396,7 +396,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("[VenueAnimationPlayer.TryToggleHighwayCam] Failed to toggle highway camera: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("[VenueAnimationPlayer.TryToggleHighwayCam] Failed to toggle highway camera: " + ex.Message);
         }
     }
     public void TryCueCamAnim(GameObject camera, AnimationClip clip)
@@ -425,7 +425,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("[VenueAnimationPlayer.TryCueCamAnim] Failed to cue camera animation: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("[VenueAnimationPlayer.TryCueCamAnim] Failed to cue camera animation: " + ex.Message);
         }
     }
     public void TryCueCamAnimCont(string cue)
@@ -441,7 +441,7 @@ public class VenueAnimationPlayer : MonoBehaviour
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogWarning("[VenueAnimationPlayer.TryCueCamAnimCont(\"" + cue + "\")] Unable to play state: " + ex.Message);
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning("[VenueAnimationPlayer.TryCueCamAnimCont(\"" + cue + "\")] Unable to play state: " + ex.Message);
                 }
             }
         }
@@ -472,7 +472,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[VenueAnimationPlayer.TrySpawnNewCamera] Failed to spawn camera: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[VenueAnimationPlayer.TrySpawnNewCamera] Failed to spawn camera: " + ex.Message);
             return null;
         }
     }
@@ -498,7 +498,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[VenueAnimationPlayer.TryDeleteSpawnedCamera] Failed to delete spawned camera: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[VenueAnimationPlayer.TryDeleteSpawnedCamera] Failed to delete spawned camera: " + ex.Message);
         }
     }
 
@@ -568,7 +568,7 @@ public class VenueAnimationPlayer : MonoBehaviour
     {
         if (!File.Exists(path))
         {
-            Debug.LogError("VenueAnimationPlayer: script file not found: " + path);
+            if (GameManager.Instance.enableLogging) Debug.LogError("VenueAnimationPlayer: script file not found: " + path);
             return;
         }
         string json = File.ReadAllText(path);
@@ -581,12 +581,12 @@ public class VenueAnimationPlayer : MonoBehaviour
                 scriptEvents = bundle.scriptEvents != null ? bundle.scriptEvents.ToList() : new List<ScriptEvent>();
                 // reset executed flags
                 foreach (var ev in scriptEvents) ev.executed = false;
-                Debug.Log("VenueAnimationPlayer: loaded " + scripts.Count + " scripts and " + scriptEvents.Count + " events from " + path);
+                if (GameManager.Instance.enableLogging) Debug.Log("VenueAnimationPlayer: loaded " + scripts.Count + " scripts and " + scriptEvents.Count + " events from " + path);
             }
         }
         catch (System.Exception ex)
         {
-            Debug.LogError("VenueAnimationPlayer: Failed to parse scripts file: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogError("VenueAnimationPlayer: Failed to parse scripts file: " + ex.Message);
         }
     }
 
@@ -768,7 +768,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         {
             // allow calling a single function name directly
             if (fnRegistry.TryGetValue(ev.scriptName, out var fn)) fn(ev.args != null ? ev.args.ToList() : new List<string>());
-            else Debug.LogWarning("Script or function not found: " + ev.scriptName);
+            else {if (GameManager.Instance.enableLogging) Debug.LogWarning("Script or function not found: " + ev.scriptName);}
         }
     }
     void ExecuteScriptByString(string ev)
@@ -826,12 +826,12 @@ public class VenueAnimationPlayer : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("Script or function not found: " + funcName);
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("Script or function not found: " + funcName);
             }
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[VenueAnimationPlayer.ExecuteScriptByString] An error occured when parsing script string: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[VenueAnimationPlayer.ExecuteScriptByString] An error occured when parsing script string: " + ex.Message);
         }
     }
     void CueAnimEvent(NoteSpawner.GlobalEventInfo ev)
@@ -854,7 +854,7 @@ public class VenueAnimationPlayer : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("Animation not found (tick " + ev.spawnTime + ", " + ev.spawnTimeMs + " ms): " + regex.Match(ev.value).Value);
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning("Animation not found (tick " + ev.spawnTime + ", " + ev.spawnTimeMs + " ms): " + regex.Match(ev.value).Value);
                 }
             }
         }
@@ -875,7 +875,7 @@ public class VenueAnimationPlayer : MonoBehaviour
             fn(args != null ? args.ToList() : new List<string>());
             return;
         }
-        Debug.LogWarning("ExecuteScriptNow: script or function not found: " + scriptName);
+        if (GameManager.Instance.enableLogging) Debug.LogWarning("ExecuteScriptNow: script or function not found: " + scriptName);
     }
 
     void ExecuteScriptBody(string bodyTemplate, string[] invocationArgs)
@@ -901,7 +901,7 @@ public class VenueAnimationPlayer : MonoBehaviour
             string argText = s.Substring(p + 1, end - (p + 1));
             var argList = ParseArgs(argText);
             if (fnRegistry.TryGetValue(fname, out var fn)) fn(argList);
-            else Debug.LogWarning("Script function not found: " + fname);
+            else {if (GameManager.Instance.enableLogging) Debug.LogWarning("Script function not found: " + fname);}
         }
     }
 

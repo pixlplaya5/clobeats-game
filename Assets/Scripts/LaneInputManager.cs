@@ -279,11 +279,11 @@ public class LaneInputManager : MonoBehaviour
         {
             if (Mathf.Abs(noteTimes[i] - noteTimes[0]) <= hitWindowSeconds)
             {
-                Debug.Log(Mathf.Abs(noteTimes[i] - noteTimes[0]) + " is less than or equal to " + hitWindowSeconds);
+                if (GameManager.Instance.enableLogging) Debug.Log(Mathf.Abs(noteTimes[i] - noteTimes[0]) + " is less than or equal to " + hitWindowSeconds);
                 return true;
             }
         }
-        Debug.Log("not a chord");
+        if (GameManager.Instance.enableLogging) Debug.Log("not a chord");
         return false;
     }
 
@@ -460,7 +460,7 @@ public class LaneInputManager : MonoBehaviour
             float autoHitWindowSeconds = Mathf.Min(0, hitWindowSeconds);
             if (Mathf.Abs(secondsUntil) <= hitWindowSeconds && !autoHit)
             {
-                Debug.Log("PlayerHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + hitWindowSeconds + ")");
+                if (GameManager.Instance.enableLogging) Debug.Log("PlayerHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + hitWindowSeconds + ")");
                 GameObject syncro = Instantiate(synchroVisual);
                 syncro.transform.position = new Vector3(laneIndex - 2, 0, 0);
                 SyncIndObject syncInd = syncro.GetComponent<SyncIndObject>();
@@ -546,7 +546,7 @@ public class LaneInputManager : MonoBehaviour
             }
             else if (secondsUntil <= autoHitWindowSeconds && autoHit)
             {
-                Debug.Log("AutoHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + autoHitWindowSeconds + ")");
+                if (GameManager.Instance.enableLogging) Debug.Log("AutoHit lane " + laneIndex + " note with " + secondsUntil + " seconds until strike line. (threshold: " + autoHitWindowSeconds + ")");
                 GameObject syncro = Instantiate(synchroVisual);
                 syncro.transform.position = new Vector3(laneIndex - 2, 0, 0);
                 SyncIndObject syncInd = syncro.GetComponent<SyncIndObject>();

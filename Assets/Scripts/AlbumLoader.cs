@@ -33,13 +33,13 @@ public class AlbumLoader : MonoBehaviour
             // Load the image data into the texture. Returns true if successful
             if (!ImageConversion.LoadImage(tex, fileData))
             {
-                Debug.LogError("Failed to decode image from path: " + filePath);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Failed to decode image from path: " + filePath);
                 return null;
             }
         }
         else
         {
-            Debug.LogError("File not found at path: " + filePath);
+            if (GameManager.Instance.enableLogging) Debug.LogError("File not found at path: " + filePath);
         }
         return tex;
     }
@@ -59,7 +59,7 @@ public class AlbumLoader : MonoBehaviour
         }
         else
         {
-            Debug.LogError("File not found at path: " + filePath);
+            if (GameManager.Instance.enableLogging) Debug.LogError("File not found at path: " + filePath);
         }
         return null;
     }

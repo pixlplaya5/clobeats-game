@@ -20,7 +20,7 @@ public class SignInSubmission : MonoBehaviour
                 error => { 
                     MenuManager.Instance.ShowMenu("main");
                     StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout($"An error occoured with sign in. Please check Player.log.", 5f));
-                    Debug.LogError(error);
+                    if (GameManager.Instance.enableLogging) Debug.LogError(error);
                 }));
     }
 }

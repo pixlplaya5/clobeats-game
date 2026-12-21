@@ -55,11 +55,11 @@ public class TMPInstanceMaker : MonoBehaviour
         
             textObjects.Add(textObject);
             canvases.Add(canvasObject);
-            Debug.Log("[TMPInstanceMaker.CreateTextObject] TMP Text created with text \"" + text + "\"");
+            if (GameManager.Instance.enableLogging) Debug.Log("[TMPInstanceMaker.CreateTextObject] TMP Text created with text \"" + text + "\"");
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[TMPInstanceMaker.CreateTextObject] Exception occoured while creating text object: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[TMPInstanceMaker.CreateTextObject] Exception occoured while creating text object: " + ex.Message);
         }
     }
 
@@ -94,7 +94,7 @@ public class TMPInstanceMaker : MonoBehaviour
         }
         catch 
         {
-            Debug.LogWarning("[TMPInstanceMaker.DeleteTextObject] Unable to destroy all text objects.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("[TMPInstanceMaker.DeleteTextObject] Unable to destroy all text objects.");
         }
     }
 }

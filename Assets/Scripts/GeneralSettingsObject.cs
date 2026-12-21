@@ -73,7 +73,7 @@ public class GeneralSettingsObject : MonoBehaviour
 
         saveSettingsButton.onClick.AddListener(() =>
         {
-            Debug.Log("Saving general settings...");
+            if (GameManager.Instance.enableLogging) Debug.Log("Saving general settings...");
             //PlayerPrefs.SetString("SongsFolderPath", songsFolderPathInputField.text);
             PlayerPrefs.SetString("SelectedDifficulty", songDifficultyString);
             //PlayerPrefs.SetString("Username", usernameInputField.text);
@@ -104,7 +104,7 @@ public class GeneralSettingsObject : MonoBehaviour
     public void MainVolumeControl(float vol)
     {
 
-        Debug.Log ( "vol is: " + vol );
+        if (GameManager.Instance.enableLogging) Debug.Log ( "vol is: " + vol );
     }
 
 
@@ -118,7 +118,7 @@ public class GeneralSettingsObject : MonoBehaviour
                 var response = await client.GetStringAsync(addr);
                 if (response != null)
                 {
-                    Debug.Log("Recieved string: " + response);
+                    if (GameManager.Instance.enableLogging) Debug.Log("Recieved string: " + response);
                     MenuManager menuManager = FindAnyObjectByType<MenuManager>();
                     //await menuManager.ConnectionSuccessful();
                 }
@@ -126,7 +126,7 @@ public class GeneralSettingsObject : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Server error occoured: " + ex.Message);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Server error occoured: " + ex.Message);
             }
         }
     }

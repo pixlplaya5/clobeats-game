@@ -15,7 +15,7 @@ public class DebugSender : MonoBehaviour
     {
         if (await TryConnect() == false)
         {
-            UnityEngine.Debug.LogError("Debug console failed connection. Restart the game.");
+            if (GameManager.Instance.enableLogging) UnityEngine.Debug.LogError("Debug console failed connection. Restart the game.");
         }
     }
 

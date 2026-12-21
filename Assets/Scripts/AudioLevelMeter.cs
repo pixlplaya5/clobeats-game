@@ -53,7 +53,7 @@ public class AudioLevelMeter : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogError("Failed to get audio level: " + ex);
+            if (GameManager.Instance.enableLogging) Debug.LogError("Failed to get audio level: " + ex);
         }
         
     }

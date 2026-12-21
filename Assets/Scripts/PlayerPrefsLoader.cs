@@ -117,20 +117,20 @@ public class PlayerPrefsLoader : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning("No sound effects found in current pack.");
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning("No sound effects found in current pack.");
                     NotificationHandler.Instance?.ShowDefaultNotifWithTimeout($"[SFXPlayer.LoadAllSFX] No sound effects found in {GameManager.Instance.sfxPackName}.", 5f);
                     return false;
                 }
             }
             else
             {
-                Debug.LogWarning("All sound effects are already loaded.");
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("All sound effects are already loaded.");
                 return false;
             }
         }
         else
         {
-            Debug.LogError("SFXPlayer instance is null.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("SFXPlayer instance is null.");
             NotificationHandler.Instance?.ShowDefaultNotifWithTimeout($"[SFXPlayer.LoadAllSFX] SFXPlayer instance is null.", 5f);
             return false;
         }
@@ -154,7 +154,7 @@ public class PlayerPrefsLoader : MonoBehaviour
 
     public async Task<bool> LoadWholeGame(bool loadMainMenu = true)
     {
-        Debug.Log("Loading game...");
+        if (GameManager.Instance.enableLogging) Debug.Log("Loading game...");
         if (await LoadPart1())
         {
             GameManager.Instance.initialized = true;
@@ -179,7 +179,7 @@ public class PlayerPrefsLoader : MonoBehaviour
             }
             else
             {
-                Debug.LogError("LoadingManager not found in scene!");
+                if (GameManager.Instance.enableLogging) Debug.LogError("LoadingManager not found in scene!");
                 return false;
             }
         }
@@ -195,7 +195,7 @@ public class PlayerPrefsLoader : MonoBehaviour
         {
             try
             {
-                Debug.Log("Loading custom songs");
+                if (GameManager.Instance.enableLogging) Debug.Log("Loading custom songs");
                 string documentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
                 string songFoldersPath = documentsPath + Path.DirectorySeparatorChar + "CloBeats" + Path.DirectorySeparatorChar + "songs" + Path.DirectorySeparatorChar + "local";
                 if (!Directory.Exists(songFoldersPath))
@@ -260,7 +260,7 @@ public class PlayerPrefsLoader : MonoBehaviour
                     int previewStartTime = songEntry != null ? songEntry.songPreviewStartTime : 0;
                     string persistentPreviewPath = GetPersistentPreviewPath(dir, cache);
                     StartCoroutine(CachePreviewAudio(dir, previewPath, hash, previewStartTime, persistentPreviewPath));
-                    Debug.Log($"Cached {ind} song dir \"" + dir + "\" with absolute hash code " + hash);
+                    if (GameManager.Instance.enableLogging) Debug.Log($"Cached {ind} song dir \"" + dir + "\" with absolute hash code " + hash);
                     ind++;
                     await Task.Yield();
                 }
@@ -273,7 +273,7 @@ public class PlayerPrefsLoader : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Song listing failed: " + ex);
+                if (GameManager.Instance.enableLogging) Debug.LogError("Song listing failed: " + ex);
                 return false;
             }
         }
@@ -308,7 +308,7 @@ public class PlayerPrefsLoader : MonoBehaviour
             if (cache == null || cache.version != CustomSongCacheVersion
                 || cache.folderPaths == null || cache.entries == null || cache.previewFiles == null)
             {
-                Debug.LogWarning("Custom song cache is invalid; rebuilding it.");
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("Custom song cache is invalid; rebuilding it.");
                 return null;
             }
 
@@ -333,16 +333,16 @@ public class PlayerPrefsLoader : MonoBehaviour
                 && previewFilesMatch;
             if (!foldersMatch)
             {
-                Debug.Log("Custom song folders changed; rebuilding the cache.");
+                if (GameManager.Instance.enableLogging) Debug.Log("Custom song folders changed; rebuilding the cache.");
                 return null;
             }
 
-            Debug.Log("Loaded custom song metadata cache.");
+            if (GameManager.Instance.enableLogging) Debug.Log("Loaded custom song metadata cache.");
             return cache;
         }
         catch (Exception ex)
         {
-            Debug.LogWarning($"Could not read custom song cache; rebuilding it: {ex.Message}");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning($"Could not read custom song cache; rebuilding it: {ex.Message}");
             return null;
         }
     }
@@ -354,11 +354,11 @@ public class PlayerPrefsLoader : MonoBehaviour
             cache.version = CustomSongCacheVersion;
             cache.entries = GameManager.Instance.cachedEntries.ToList();
             File.WriteAllText(activeCustomSongCachePath, JsonUtility.ToJson(cache, true));
-            Debug.Log($"Saved custom song cache with {cache.entries.Count} entries and {cache.previewFiles.Count} persistent previews.");
+            if (GameManager.Instance.enableLogging) Debug.Log($"Saved custom song cache with {cache.entries.Count} entries and {cache.previewFiles.Count} persistent previews.");
         }
         catch (Exception ex)
         {
-            Debug.LogWarning($"Could not save custom song cache: {ex.Message}");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning($"Could not save custom song cache: {ex.Message}");
         }
     }
 
@@ -396,7 +396,7 @@ public class PlayerPrefsLoader : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"Ignoring invalid cached preview path for '{songPath}': {ex.Message}");
+                if (GameManager.Instance.enableLogging) Debug.LogWarning($"Ignoring invalid cached preview path for '{songPath}': {ex.Message}");
             }
         }
 
@@ -413,14 +413,14 @@ public class PlayerPrefsLoader : MonoBehaviour
 
         if (loadTask.IsFaulted)
         {
-            Debug.LogError($"Failed to load preview audio for '{songPath}': {loadTask.Exception}");
+            if (GameManager.Instance.enableLogging) Debug.LogError($"Failed to load preview audio for '{songPath}': {loadTask.Exception}");
             yield break;
         }
 
         PreviewAudioResult result = loadTask.Result;
         if (result == null || result.clip == null)
         {
-            Debug.LogWarning($"No preview audio or supported stems found for '{songPath}'.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning($"No preview audio or supported stems found for '{songPath}'.");
             yield break;
         }
 
@@ -462,7 +462,7 @@ public class PlayerPrefsLoader : MonoBehaviour
     {
         if (MusicPlayer.Instance == null)
         {
-            Debug.LogError("Cannot load preview audio because MusicPlayer was not found.");
+            if (GameManager.Instance.enableLogging) Debug.LogError("Cannot load preview audio because MusicPlayer was not found.");
             return null;
         }
 
@@ -514,7 +514,7 @@ public class PlayerPrefsLoader : MonoBehaviour
             {
                 if (stemClip.frequency <= 0 || stemClip.channels <= 0)
                 {
-                    Debug.LogWarning($"Skipping stem with invalid audio format: '{stemPath}'.");
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning($"Skipping stem with invalid audio format: '{stemPath}'.");
                     continue;
                 }
 
@@ -527,7 +527,7 @@ public class PlayerPrefsLoader : MonoBehaviour
                 float[] sourceSamples = new float[stemClip.samples * stemClip.channels];
                 if (!stemClip.GetData(sourceSamples, 0))
                 {
-                    Debug.LogWarning($"Could not read stem audio data from '{stemPath}'.");
+                    if (GameManager.Instance.enableLogging) Debug.LogWarning($"Could not read stem audio data from '{stemPath}'.");
                     continue;
                 }
 
@@ -607,7 +607,7 @@ public class PlayerPrefsLoader : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogWarning($"Could not persist generated preview for '{songPath}': {ex.Message}");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning($"Could not persist generated preview for '{songPath}': {ex.Message}");
             return new PreviewAudioResult { clip = mixedPreview };
         }
     }
@@ -680,7 +680,7 @@ public class PlayerPrefsLoader : MonoBehaviour
 
     public void LoadPart2()
     {
-        Debug.Log("Warming shaders");
+        if (GameManager.Instance.enableLogging) Debug.Log("Warming shaders");
         Shader.WarmupAllShaders();
     }
 }

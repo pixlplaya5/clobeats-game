@@ -143,7 +143,7 @@ public class SaveData : MonoBehaviour
     void Update()
     {
         if (teirRef) teirRef.text = currentTeir;
-        if (accuracyRef) accuracyRef.text = currentAccuracy.ToString();
+        if (accuracyRef) accuracyRef.text = currentAccuracy.ToString() + "%";
         if (songNameRef) songNameRef.text = currentSongName;
         if (scoreRef) scoreRef.text = "Score: " + currentScore;
         if (perfectsRef) perfectsRef.text = "Perfects: " + currentPerfHits;

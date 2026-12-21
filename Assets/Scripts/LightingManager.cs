@@ -43,14 +43,14 @@ public class LightingManager : MonoBehaviour
         int thisCueId = ++activeCueId;
         if (string.IsNullOrWhiteSpace(cueName))
         {
-            Debug.LogWarning("LightingManager: Cannot play an unnamed lighting cue.");
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("LightingManager: Cannot play an unnamed lighting cue.");
             yield break;
         }
 
         LightingCue cueToPlay = lightingCues.Find(c => c != null && c.cueName == cueName);
         if (cueToPlay == null)
         {
-            Debug.LogWarning("LightingManager: Lighting cue not found: " + cueName);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("LightingManager: Lighting cue not found: " + cueName);
             yield break;
         }
 
@@ -343,13 +343,13 @@ public class LightingManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("LightingManager: Invalid stage light ID: " + lightID);
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("LightingManager: Invalid stage light ID: " + lightID);
             }
 
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("LightingManager: Exception Occoured: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("LightingManager: Exception Occoured: " + ex.Message);
         }
     }
     public void StageLightPointAtGameObject(int lightID, GameObject go, float intensity, Color color)
@@ -376,13 +376,13 @@ public class LightingManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("LightingManager: Invalid stage light ID: " + lightID);
+                if (GameManager.Instance.enableLogging) Debug.LogWarning("LightingManager: Invalid stage light ID: " + lightID);
             }
 
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("LightingManager: Exception Occoured: " + ex.Message);
+            if (GameManager.Instance.enableLogging) Debug.LogWarning("LightingManager: Exception Occoured: " + ex.Message);
         }
     }
 }
