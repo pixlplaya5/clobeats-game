@@ -356,7 +356,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         if (mainCamera == null) return;
         if (chromaticAberration == null)
         {
-            PostProcessVolume volume = mainCamera.GetComponent<PostProcessVolume>();
+            PostProcessVolume volume = mainCamera.GetComponentInChildren<PostProcessVolume>();
             if (volume == null || volume.profile == null || !volume.profile.TryGetSettings(out chromaticAberration))
             {
                 return;
@@ -727,11 +727,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         {
             MMDCam.Instance.SetEffect(args[0]);
         };
-        fnRegistry["PVCamChromAbr"] = (args) =>
-        {
-            bool tgle = bool.Parse(args[0]);
-            chrabrToggle = tgle;
-        };
+        
         fnRegistry["PVHaptic"] = (args) =>
         {
             bool tgle = bool.Parse(args[0]);
@@ -741,9 +737,25 @@ public class VenueAnimationPlayer : MonoBehaviour
         {
             PulseHapticOnce();
         };
-        fnRegistry["PVChrAbrHit"] = (args) =>
+        fnRegistry["PVHapticForce"] = (args) =>
+        {
+            float l = ParseF(args, 0);
+            float r = ParseF(args, 1);
+            float dur = ParseF(args, 2);
+            SendHaptic(l, r, dur);
+        };
+        fnRegistry["PVCamChrAbr"] = (args) =>
+        {
+            bool tgle = bool.Parse(args[0]);
+            chrabrToggle = tgle;
+        };
+        fnRegistry["PVCamChrAbrHit"] = (args) =>
         {
             PulseChromaticAberrationOnce();
+        };
+        fnRegistry["PVCamChrAbrForce"] = (args) =>
+        {
+            SetChromaticAberration(ParseF(args, 0), true);
         };
         fnRegistry["ForceExit"] = (args) =>
         {
