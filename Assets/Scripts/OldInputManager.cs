@@ -370,12 +370,12 @@ public class OldInputManager : MonoBehaviour
                 }
                 else
                 {
-                    await InputNote(0, GetControllerPressure("Green", player.GetButtonDown("Green")), player.GetButtonDown("Green"));
-                    await InputNote(1, GetControllerPressure("Red", player.GetButtonDown("Red")), player.GetButtonDown("Red"));
-                    await InputNote(2, GetControllerPressure("Yellow", player.GetButtonDown("Yellow")), player.GetButtonDown("Yellow"));
-                    await InputNote(3, GetControllerPressure("Blue", player.GetButtonDown("Blue")), player.GetButtonDown("Blue"));
-                    await InputNote(4, GetControllerPressure("Orange", player.GetButtonDown("Orange")), player.GetButtonDown("Orange"));
-                    await InputNote(7, GetControllerPressure("Kick", player.GetButtonDown("Kick")), player.GetButtonDown("Kick"));
+                    await InputNote(0, 127, player.GetButtonDown("Green"));
+                    await InputNote(1, 127, player.GetButtonDown("Red"));
+                    await InputNote(2, 127, player.GetButtonDown("Yellow"));
+                    await InputNote(3, 127, player.GetButtonDown("Blue"));
+                    await InputNote(4, 127, player.GetButtonDown("Orange"));
+                    await InputNote(7, 127, player.GetButtonDown("Kick"));
 
                     if (player.GetButtonUp("Start")) PauseGame();
                     if (player.GetButtonUp("Select")) ReleaseSP();

@@ -713,6 +713,28 @@ public class VenueAnimationPlayer : MonoBehaviour
             float x = ParseF(args, 0), y = ParseF(args, 1), z = ParseF(args, 2);
             MMDCam.Instance.SetRotation(new Vector3(x, y, z));
         };
+        fnRegistry["PVCamPlayBuiltinAnim"] = (args) =>
+        {
+            MMDCam.Instance.PlayAnimBuiltin(args[0]);
+        };
+        fnRegistry["HighwayCamPosition"] = (args) =>
+        {
+            float x = ParseF(args, 0), y = ParseF(args, 1), z = ParseF(args, 2);
+            highwayCamera.transform.position = new Vector3(x, y, z);
+        };
+        fnRegistry["HighwayCamRotation"] = (args) =>
+        {
+            float x = ParseF(args, 0), y = ParseF(args, 1), z = ParseF(args, 2);
+            highwayCamera.transform.rotation = Quaternion.Euler(new Vector3(x, y, z));
+        };
+        fnRegistry["HighwayCamPlayBuiltinAnim"] = (args) =>
+        {
+            Animator anim = highwayCamera.GetComponent<Animator>();
+            if (anim)
+            {
+                anim.Play(args[0]);
+            }
+        };
         fnRegistry["PVCamDistance"] = (args) =>
         {
             float z = ParseF(args, 0);
@@ -727,7 +749,6 @@ public class VenueAnimationPlayer : MonoBehaviour
         {
             MMDCam.Instance.SetEffect(args[0]);
         };
-        
         fnRegistry["PVHaptic"] = (args) =>
         {
             bool tgle = bool.Parse(args[0]);

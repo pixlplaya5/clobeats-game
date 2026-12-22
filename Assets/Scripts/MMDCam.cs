@@ -57,6 +57,15 @@ public class MMDCam : MonoBehaviour
         if (GameManager.Instance.enableLogging) Debug.Log($"[MMDCam.SetEffect({effKey})] This feature is not implemented yet.");
     }
 
+    public void PlayAnimBuiltin(string anim)
+    {
+        Animator targAnim = GetComponent<Animator>();
+        if (targAnim)
+        {
+            targAnim.Play(anim);
+        }
+    }
+
     // these are required if we're using singleton references
     public Vector3 GetPosition()
     {
