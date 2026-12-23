@@ -155,38 +155,34 @@ public class PlayerPrefsLoader : MonoBehaviour
     public async Task<bool> LoadWholeGame(bool loadMainMenu = true)
     {
         if (GameManager.Instance.enableLogging) Debug.Log("Loading game...");
-        if (await LoadPart1())
+        LoadPart2(); // loads shaders (must be done first)
+        if (await LoadPart1()) // loads local songs
         {
             GameManager.Instance.initialized = true;
-        } // loads local songs
-        LoadPart2(); // loads shaders
+        } 
+        
         if (indefiniteLoadingScreen != null)
         {
             indefiniteLoadingScreen.SetActive(false);
         }
         if (loadMainMenu)
         {
-            LoadingManager loader = FindFirstObjectByType<LoadingManager>();
-            if (loader != null)
-            {
-                MenuManager manager = FindAnyObjectByType<MenuManager>();
-                manager.ShowMenu("null");
-                loader.LoadScene("HS_Screen", LoadSceneMode.Additive);
-                await Task.Delay(6000);
-                SceneManager.UnloadSceneAsync("HS_Screen");
-                manager.ShowMenu("start");
-                return true;
-            }
-            else
-            {
-                if (GameManager.Instance.enableLogging) Debug.LogError("LoadingManager not found in scene!");
-                return false;
-            }
+            StartCoroutine(LoadSplashScreen());
+            return true;
         }
         else
         {
             return true;
         }
+    }
+
+    IEnumerator LoadSplashScreen()
+    {
+        MenuManager.Instance.ShowMenu("null");
+        SceneManager.LoadScene("HS_Screen", LoadSceneMode.Additive);
+        yield return new WaitForSeconds(6);
+        SceneManager.UnloadSceneAsync("HS_Screen");
+        MenuManager.Instance.ShowMenu("start");
     }
 
     public async Task<bool> LoadPart1()

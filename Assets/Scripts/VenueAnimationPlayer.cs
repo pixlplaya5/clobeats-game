@@ -399,6 +399,24 @@ public class VenueAnimationPlayer : MonoBehaviour
             if (GameManager.Instance.enableLogging) Debug.LogError("[VenueAnimationPlayer.TryToggleHighwayCam] Failed to toggle highway camera: " + ex.Message);
         }
     }
+    public void TryPlayAnimHighwayCam(string anim)
+    {
+        try
+        {
+            if (highwayCamera)
+            {
+                Animator animate = highwayCamera.GetComponent<Animator>();
+                if (animate)
+                {
+                    animate.SetTrigger(anim);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            if (GameManager.Instance.enableLogging) Debug.LogError("[VenueAnimationPlayer.TryPlayAnimHighwayCam] Failed to play highway camera animation: " + ex.Message);
+        }
+    }
     public void TryCueCamAnim(GameObject camera, AnimationClip clip)
     {
         try
@@ -729,11 +747,7 @@ public class VenueAnimationPlayer : MonoBehaviour
         };
         fnRegistry["HighwayCamPlayBuiltinAnim"] = (args) =>
         {
-            Animator anim = highwayCamera.GetComponent<Animator>();
-            if (anim)
-            {
-                anim.Play(args[0]);
-            }
+            TryPlayAnimHighwayCam(args[0]);
         };
         fnRegistry["PVCamDistance"] = (args) =>
         {

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class SyncIndObject : MonoBehaviour
 {
@@ -19,9 +20,9 @@ public class SyncIndObject : MonoBehaviour
     void Update()
     {
         plainRef.text = plainText;
-        msRef.text = msText + " ms";
+        msRef.text = Math.Round(msText, MidpointRounding.AwayFromZero).ToString() + " ms";
 
-        plainRef.color = new Color(textColor.r, textColor.g, textColor.b, textColor.a - GameManager.Instance.GetNoteSpeed() * Time.deltaTime);
-        msRef.color = new Color(textColor.r, textColor.g, textColor.b, textColor.a - GameManager.Instance.GetNoteSpeed() * Time.deltaTime);
+        plainRef.color = new Color(textColor.r, textColor.g, textColor.b, textColor.a - 30 * Time.deltaTime);
+        msRef.color = new Color(textColor.r, textColor.g, textColor.b, textColor.a - 30 * Time.deltaTime);
     }
 }

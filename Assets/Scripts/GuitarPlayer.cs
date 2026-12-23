@@ -5,6 +5,18 @@ public class GuitarPlayer : MonoBehaviour
 {
     public void NoteHit(int laneIndex, int midiVelocity)
     {
+        if (laneIndex == 5)
+        {
+            VenueAnimationPlayer.Instance.TryPlayAnimHighwayCam("OpenKick");
+        }
+        else if (laneIndex == 6)
+        {
+            VenueAnimationPlayer.Instance.TryPlayAnimHighwayCam("OpenKick");
+        }
+        else if (laneIndex == 7)
+        {
+            VenueAnimationPlayer.Instance.TryPlayAnimHighwayCam("OpenKick");
+        }
         if (!GameManager.Instance.inFreestyle) return;
         SFXPlayer player = FindAnyObjectByType<SFXPlayer>();
         if (player != null)

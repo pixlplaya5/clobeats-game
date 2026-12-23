@@ -165,7 +165,11 @@ public class UIUpdater : MonoBehaviour
         {
             comboText.text = (inStar ? savedCombo * 2 : savedCombo).ToString() + "x";
             comboDotsText.text = new string('.', comboDotsCount);
-
+            if (inStar)
+            {
+                comboText.color = Color.cyan;
+                comboDotsText.color = Color.cyan;
+            }
             if (savedCombo == 2)
             {
                 comboText.color = new Color(1f, 0.5f, 0f);
@@ -183,17 +187,8 @@ public class UIUpdater : MonoBehaviour
             }
             else
             {
-                if (inStar)
-                {
-                    comboText.color = Color.cyan;
-                    comboDotsText.color = Color.cyan;
-                }
-                else
-                {
                     comboText.color = Color.white;
                     comboDotsText.color = Color.white;
-                }
-            
             }
         }
         
@@ -250,6 +245,7 @@ public class UIUpdater : MonoBehaviour
             comboDotsCount = 0;
             comboText.text = savedCombo.ToString() + "x";
             notesHitText.text = savedNotesHit.ToString();
+            VenueAnimationPlayer.Instance.TryPlayAnimHighwayCam("ComboLost");
         }
     }
     public void DecreaseRockMeter()
