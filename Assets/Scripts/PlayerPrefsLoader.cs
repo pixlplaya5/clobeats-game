@@ -179,6 +179,7 @@ public class PlayerPrefsLoader : MonoBehaviour
     IEnumerator LoadSplashScreen()
     {
         MenuManager.Instance.ShowMenu("null");
+        GameManager.Instance.ToggleVenue(true);
         SceneManager.LoadScene("HS_Screen", LoadSceneMode.Additive);
         yield return new WaitForSeconds(6);
         SceneManager.UnloadSceneAsync("HS_Screen");

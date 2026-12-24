@@ -55,7 +55,9 @@ public class MenuManager : MonoBehaviour
         NotImplemented,
         IncrementAudioOffset,
         LaunchCalibration,
-        LaunchFreestyleDrums
+        LaunchFreestyleDrums,
+        MMDFreeCam,
+        LoadModelFromPath
     }
 
     [Serializable]
@@ -281,6 +283,7 @@ public class MenuManager : MonoBehaviour
     public void Exit()
     {
         SFXPlayer.Instance.PlayClip("exit");
+        MMDCam.Instance.freeFly = false;
         if (IsMenuOpen(QuickPlayMenuId))
         {
             StopPreviewAudio();
@@ -305,11 +308,14 @@ public class MenuManager : MonoBehaviour
         }
         else if (IsMenuOpen("null"))
         {
-            if (SceneManager.GetSceneByName("Gameplay").isLoaded) // if null menu was loaded and in gameplay
+            if (SceneManager.GetSceneByName("Gameplay").isLoaded && GameManager.Instance.inSong) // if null menu was loaded and in gameplay
             {
                 return;
             }
-            //ShowMenu(MainMenuId);
+            else
+            {
+                ShowMenu(MainMenuId);
+            }
         }
         else if (IsMenuOpen(currentMenuId))
         {
@@ -532,6 +538,22 @@ public class MenuManager : MonoBehaviour
                 case MenuAction.LaunchFreestyleDrums:
                     StartCoroutine(GameManager.Instance.PlayDrumsFreestyle());
                     break;
+                case MenuAction.MMDFreeCam:
+                    ShowMenu("null");
+                    MMDCam.Instance.freeFly = true;
+                    break;
+                case MenuAction.LoadModelFromPath:
+                    MouseInputCheck mouseInputCheck2 = FindAnyObjectByType<MouseInputCheck>();
+                    mouseInputCheck2.allowMouseInput = true;
+                    SimpleFileBrowser.FileBrowser.ShowLoadDialog( (paths) => {
+                    MouseInputCheck mic = FindAnyObjectByType<MouseInputCheck>();
+                    mic.allowMouseInput = false;
+                    VenueAnimationPlayer.Instance.LoadModelFile(paths[0], new Vector3(0, 0, 0), new Vector3(0, 0, 0));
+                    if (GameManager.Instance.enableLogging) Debug.Log("File selected: '" + paths[0] + "'"); },
+			        	() => { if (GameManager.Instance.enableLogging) Debug.Log( "Canceled" ); MouseInputCheck mic = FindAnyObjectByType<MouseInputCheck>();
+                    mic.allowMouseInput = false; },
+			        	SimpleFileBrowser.FileBrowser.PickMode.Files, false, null, null, "Select Model File (*.vrm | *.glb | *.gltf | *.fbx)", "Select" );
+                    break;
             }
         }
         catch (Exception ex)
@@ -576,7 +598,7 @@ public class MenuManager : MonoBehaviour
         if (menuCameraGO)
         {
             Camera menuCamera = menuCameraGO.GetComponent<Camera>();
-            menuCamera.enabled = targetScreen.enableBG;
+            menuCamera.backgroundColor = new Color(menuCamera.backgroundColor.r, menuCamera.backgroundColor.g, menuCamera.backgroundColor.b, targetScreen.enableBG ? 1 : 0);
         }
 
         if (selectFirstControlOnOpen && EventSystem.current != null)

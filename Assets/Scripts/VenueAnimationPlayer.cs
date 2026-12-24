@@ -8,6 +8,9 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System;
 using UnityEngine.Rendering.PostProcessing;
+#if UNITY_EDITOR || UNITY_STANDALONE
+using Autodesk.Fbx;
+#endif
 
 public class VenueAnimationPlayer : MonoBehaviour
 {
@@ -212,7 +215,6 @@ public class VenueAnimationPlayer : MonoBehaviour
 
     [System.Serializable]
     public class ScriptBundle { public ScriptDef[] scripts; public ScriptEvent[] scriptEvents; }
-
 
     void Start()
     {
@@ -608,9 +610,251 @@ public class VenueAnimationPlayer : MonoBehaviour
         }
     }
 
-    public void LoadPVFile(string path)
+    public void LoadModelFile(string path, Vector3 rootPosition, Vector3 rotationEuler)
     {
-        
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            Debug.LogError("VenueAnimationPlayer: model path is empty.");
+            return;
+        }
+
+        switch (Path.GetExtension(path).ToLowerInvariant())
+        {
+            case ".gltf":
+            case ".glb":
+                LoadGLTFFile(path, rootPosition, rotationEuler);
+                break;
+            case ".vrm":
+                LoadVRMFile(path, rootPosition, rotationEuler);
+                break;
+            case ".fbx":
+                LoadFBXFile(path, rootPosition, rotationEuler);
+                break;
+            default:
+                Debug.LogError("VenueAnimationPlayer: unsupported model format: " + path);
+                break;
+        }
+    }
+
+    public async void LoadGLTFFile(string path, Vector3 rootPosition, Vector3 rotationEuler)
+    {
+        try
+        {
+            if (!TryResolveModelPath(path, out string fullPath, ".gltf", ".glb")) return;
+
+            GameObject model = await VenueRuntimeModelLoader.LoadGLTFAsync(fullPath);
+            if (model == null)
+            {
+                throw new InvalidOperationException("The glTF importer returned no model.");
+            }
+
+            model.name = Path.GetFileNameWithoutExtension(fullPath);
+            model.transform.SetPositionAndRotation(rootPosition, Quaternion.Euler(rotationEuler));
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("VenueAnimationPlayer: failed to load glTF file '" + path + "': " + ex);
+        }
+    }
+
+    public async void LoadVRMFile(string path, Vector3 rootPosition, Vector3 rotationEuler)
+    {
+        try
+        {
+            if (!TryResolveModelPath(path, out string fullPath, ".vrm")) return;
+
+            GameObject model = await VenueRuntimeModelLoader.LoadVRMAsync(fullPath);
+            if (model == null)
+            {
+                throw new InvalidOperationException("The VRM importer returned no model.");
+            }
+
+            model.name = Path.GetFileNameWithoutExtension(fullPath);
+            model.transform.SetPositionAndRotation(rootPosition, Quaternion.Euler(rotationEuler));
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("VenueAnimationPlayer: failed to load VRM file '" + path + "': " + ex);
+        }
+    }
+
+    public void LoadFBXFile(string path, Vector3 rootPosition, Vector3 rotationEuler)
+    {
+        try
+        {
+            if (!TryResolveModelPath(path, out string fullPath, ".fbx")) return;
+#if UNITY_EDITOR || UNITY_STANDALONE
+            LoadFbxScene(fullPath, rootPosition, rotationEuler);
+#else
+            Debug.LogError("VenueAnimationPlayer: runtime FBX loading is only supported on desktop platforms.");
+#endif
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("VenueAnimationPlayer: failed to load FBX file '" + path + "': " + ex);
+        }
+    }
+
+    static bool TryResolveModelPath(string path, out string fullPath, params string[] extensions)
+    {
+        fullPath = string.Empty;
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            Debug.LogError("VenueAnimationPlayer: model path is empty.");
+            return false;
+        }
+
+        fullPath = Path.GetFullPath(path);
+        if (!File.Exists(fullPath))
+        {
+            Debug.LogError("VenueAnimationPlayer: model file not found: " + fullPath);
+            return false;
+        }
+
+        string extension = Path.GetExtension(fullPath);
+        if (!extensions.Any(allowedExtension =>
+            string.Equals(allowedExtension, extension, StringComparison.OrdinalIgnoreCase)))
+        {
+            Debug.LogError("VenueAnimationPlayer: unsupported model format: " + fullPath);
+            return false;
+        }
+
+        return true;
+    }
+
+#if UNITY_EDITOR || UNITY_STANDALONE
+    static void LoadFbxScene(string path, Vector3 rootPosition, Vector3 rotationEuler)
+    {
+        using (FbxManager manager = FbxManager.Create())
+        {
+            if (manager == null)
+            {
+                throw new InvalidOperationException("The FBX SDK could not be initialized.");
+            }
+
+            manager.SetIOSettings(FbxIOSettings.Create(manager, Globals.IOSROOT));
+            using (FbxImporter importer = FbxImporter.Create(manager, "Runtime FBX Importer"))
+            {
+                if (!importer.Initialize(path))
+                {
+                    throw new InvalidDataException("FBX import initialization failed: " + importer.GetStatus().GetErrorString());
+                }
+
+                using (FbxScene scene = FbxScene.Create(manager, "Runtime FBX Scene"))
+                {
+                    if (!importer.Import(scene))
+                    {
+                        throw new InvalidDataException("FBX scene import failed: " + importer.GetStatus().GetErrorString());
+                    }
+
+                    using (FbxAxisSystem unityAxis = FbxAxisSystem.DirectX)
+                    using (FbxSystemUnit unityUnit = FbxSystemUnit.m)
+                    {
+                        unityAxis.ConvertScene(scene);
+                        unityUnit.ConvertScene(scene);
+                    }
+
+                    GameObject root = new GameObject(Path.GetFileNameWithoutExtension(path));
+                    root.transform.SetPositionAndRotation(rootPosition, Quaternion.Euler(rotationEuler));
+                    try
+                    {
+                        FbxNode sourceRoot = scene.GetRootNode();
+                        for (int i = 0; i < sourceRoot.GetChildCount(); i++)
+                        {
+                            CreateFbxNode(sourceRoot.GetChild(i), root.transform);
+                        }
+                    }
+                    catch
+                    {
+                        Destroy(root);
+                        throw;
+                    }
+                }
+            }
+        }
+    }
+
+    static GameObject CreateFbxNode(FbxNode source, Transform parent)
+    {
+        GameObject node = new GameObject(string.IsNullOrEmpty(source.GetName()) ? "FBX Node" : source.GetName());
+        node.transform.SetParent(parent, false);
+        using (FbxAMatrix localTransform = source.EvaluateLocalTransform())
+        {
+            FbxVector4 position = localTransform.GetT();
+            FbxVector4 rotation = localTransform.GetR();
+            FbxVector4 scale = localTransform.GetS();
+            node.transform.localPosition = new Vector3((float)position.X, (float)position.Y, (float)position.Z);
+            node.transform.localRotation = Quaternion.Euler((float)rotation.X, (float)rotation.Y, (float)rotation.Z);
+            node.transform.localScale = new Vector3((float)scale.X, (float)scale.Y, (float)scale.Z);
+        }
+
+        FbxMesh sourceMesh = source.GetMesh();
+        if (sourceMesh != null)
+        {
+            AddFbxMesh(node, sourceMesh);
+        }
+
+        for (int i = 0; i < source.GetChildCount(); i++)
+        {
+            CreateFbxNode(source.GetChild(i), node.transform);
+        }
+
+        return node;
+    }
+
+    static void AddFbxMesh(GameObject node, FbxMesh source)
+    {
+        int controlPointCount = source.GetControlPointsCount();
+        if (controlPointCount == 0) return;
+
+        List<Vector3> vertices = new List<Vector3>(controlPointCount);
+        for (int i = 0; i < controlPointCount; i++)
+        {
+            FbxVector4 point = source.GetControlPointAt(i);
+            vertices.Add(new Vector3((float)point.X, (float)point.Y, (float)point.Z));
+        }
+
+        List<int> triangles = new List<int>();
+        for (int polygon = 0; polygon < source.GetPolygonCount(); polygon++)
+        {
+            int polygonSize = source.GetPolygonSize(polygon);
+            if (polygonSize < 3) continue;
+
+            int first = source.GetPolygonVertex(polygon, 0);
+            for (int corner = 1; corner < polygonSize - 1; corner++)
+            {
+                triangles.Add(first);
+                triangles.Add(source.GetPolygonVertex(polygon, corner));
+                triangles.Add(source.GetPolygonVertex(polygon, corner + 1));
+            }
+        }
+
+        if (triangles.Count == 0) return;
+
+        Mesh mesh = new Mesh { name = node.name + " Mesh" };
+        if (vertices.Count > 65535)
+        {
+            mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+        }
+        mesh.SetVertices(vertices);
+        mesh.SetTriangles(triangles, 0);
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        node.AddComponent<MeshFilter>().sharedMesh = mesh;
+        node.AddComponent<MeshRenderer>();
+    }
+#endif
+
+    public void LoadMesh(string name, Vector3[] vertices, int[] triangles, Vector3 position, Vector3 rotationEuler)
+    {
+        Mesh mesh = new Mesh();
+        mesh.vertices = vertices;
+        mesh.triangles = triangles;
+        GameObject obj = new GameObject(name + "_Mesh");
+        obj.transform.position = new Vector3(position.x, position.y, position.z);
+        obj.transform.rotation = Quaternion.Euler(rotationEuler);
+        obj.AddComponent<MeshFilter>().mesh = mesh;
+        obj.AddComponent<MeshRenderer>();
     }
 
     

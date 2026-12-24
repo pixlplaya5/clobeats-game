@@ -300,7 +300,7 @@ public class GameManager : MonoBehaviour
             {
                 SceneManager.LoadScene("v_PJCBPV", LoadSceneMode.Additive);
                 venueLoaded = true;
-                StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("PV Venue loaded.", 5f));
+                //StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("PV Venue loaded.", 5f));
             }
             else
             {
@@ -313,7 +313,7 @@ public class GameManager : MonoBehaviour
             {
                 SceneManager.UnloadSceneAsync("v_PJCBPV");
                 venueLoaded = false;
-                StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("PV Venue unloaded.", 5f));
+                //StartCoroutine(NotificationHandler.Instance.ShowNotifImmediatelyWithTimeout("PV Venue unloaded.", 5f));
             }
             else
             {
@@ -914,7 +914,7 @@ public class GameManager : MonoBehaviour
 
         try
         {
-            var vAnimEvents = GetVenueTextEventsFromTrackByName(midi, "VENUE", scale);
+            var vAnimEvents = GetVenueTextEventsFromTrackByName(midi, "SCRIPT", scale);
             foreach (var vae in vAnimEvents) info.venueAnimCueEvents.Add(vae);
         }
         catch (Exception ex)

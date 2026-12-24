@@ -16,6 +16,12 @@ public class MMDCam : MonoBehaviour
     public float fpsLimit = 60f;
     float elapsedTimeForFps = 0f;
 
+    public bool freeFly = false;
+    public float speed = 50f;
+    public float lookSensitivity = 2f;
+    public float damping = 5f;
+    Vector3 velocity;
+
     void Start()
     {
         Instance = this;
@@ -24,6 +30,7 @@ public class MMDCam : MonoBehaviour
 
     void Update()
     {
+        // Framerate limiter
         targetCamera.transform.position = new Vector3(
         targetCamera.transform.position.x,
         targetCamera.transform.position.y,
@@ -49,6 +56,27 @@ public class MMDCam : MonoBehaviour
         else
         {
             cam.enabled = true;
+        }
+
+        // Free-fly mode
+        if (freeFly)
+        {
+            // Mouse look
+            float mx = Input.GetAxis("mouse_axis_0") * lookSensitivity;
+            float my = -Input.GetAxis("mouse_axis_1") * lookSensitivity;
+            transform.Rotate(0, mx, 0);
+            transform.Rotate(my, 0, 0);
+
+            // Movement
+            Vector3 input = new Vector3(
+                Input.GetAxis("Debug Horizontal"),
+                Input.GetKey(KeyCode.Space) ? 1 : Input.GetKey(KeyCode.LeftControl) ? -1 : 0,
+                Input.GetAxis("Debug Vertical")
+            );
+            if (Input.GetKey(KeyCode.LeftShift)) input *= 4f;
+            velocity += transform.TransformVector(input.normalized) * speed * Time.deltaTime;
+            velocity = Vector3.Lerp(velocity, Vector3.zero, damping * Time.deltaTime);
+            transform.position += velocity * Time.deltaTime;
         }
     }
 

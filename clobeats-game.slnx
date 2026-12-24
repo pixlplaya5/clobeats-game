@@ -1,6 +1,7 @@
 ﻿<Solution>
   <Project Path="UniGLTF.csproj" />
   <Project Path="VRM.Tests.csproj" />
+  <Project Path="VenueRuntimeModelLoading.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="UniGLTF.Editor.csproj" />
   <Project Path="VRM.csproj" />
@@ -20,4 +21,15 @@
   <Project Path="MToon.Editor.csproj" />
   <Project Path="UniHumanoid.Editor.csproj" />
   <Project Path="UniHumanoid.Editor.Tests.csproj" />
+  <Project Path="UniGLTF.Player.csproj" />
+  <Project Path="VenueRuntimeModelLoading.Player.csproj" />
+  <Project Path="Assembly-CSharp.Player.csproj" />
+  <Project Path="VRM.Player.csproj" />
+  <Project Path="SpringBoneJobs.Player.csproj" />
+  <Project Path="Tayx.Graphy.Player.csproj" />
+  <Project Path="SimpleFileBrowser.Runtime.Player.csproj" />
+  <Project Path="UniHumanoid.Player.csproj" />
+  <Project Path="UniGLTF.Utils.Player.csproj" />
+  <Project Path="UniGLTF.UniUnlit.Player.csproj" />
+  <Project Path="MToon.Player.csproj" />
 </Solution>
