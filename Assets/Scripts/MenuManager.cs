@@ -599,6 +599,7 @@ public class MenuManager : MonoBehaviour
         {
             Camera menuCamera = menuCameraGO.GetComponent<Camera>();
             menuCamera.backgroundColor = new Color(menuCamera.backgroundColor.r, menuCamera.backgroundColor.g, menuCamera.backgroundColor.b, targetScreen.enableBG ? 1 : 0);
+            menuCamera.clearFlags = targetScreen.enableBG ? CameraClearFlags.SolidColor : CameraClearFlags.Depth;
         }
 
         if (selectFirstControlOnOpen && EventSystem.current != null)

@@ -922,10 +922,10 @@ public class MusicPlayer : MonoBehaviour
             }
             catch { }
         }
-        if (videoPlayer != null && !videoPlayer.isPlaying && videoPlayer.isPrepared && currentTime > previousTime && !isPaused && GameManager.Instance.inSong)
+        if (videoPlayer != null && !videoPlayer.isPlaying && videoPlayer.isPrepared && currentTimeDSP > previousTime && !isPaused && GameManager.Instance.inSong)
         {
-            if (GameManager.Instance.enableLogging) Debug.Log("Syncing video to audio at time: " + currentTime);
-            videoPlayer.time = currentTime;
+            if (GameManager.Instance.enableLogging) Debug.Log("Syncing video to audio at time: " + currentTimeDSP);
+            videoPlayer.time = currentTimeDSP;
             videoPlayer.Play();
         }
         else if (videoPlayer != null && videoPlayer.isPrepared && !videoPlayer.isPlaying && videoPlayer.time == videoPlayer.length)

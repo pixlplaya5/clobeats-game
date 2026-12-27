@@ -94,7 +94,7 @@ public class SongFolderLoader : MonoBehaviour
 
                 var videoMatch = songFolderFiles
                     .Select(f => new { path = f, name = Path.GetFileNameWithoutExtension(f).ToLowerInvariant(), ext = Path.GetExtension(f).TrimStart('.').ToLowerInvariant() })
-                    .FirstOrDefault(x => x.name == "video" && supportedVideos.Contains(x.ext));
+                    .FirstOrDefault(x => supportedVideos.Contains(x.ext));
                 
                 if (videoMatch != null)
                 {

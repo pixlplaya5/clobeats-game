@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Main camera used for MMD motion.
+/// Main camera used for MMD-style motion.
 /// gameObject position/rotation is used as usual, adds distance parameter as camera zoom
 /// </summary>
 public class MMDCam : MonoBehaviour
@@ -30,7 +30,6 @@ public class MMDCam : MonoBehaviour
 
     void Update()
     {
-        // Framerate limiter
         targetCamera.transform.position = new Vector3(
         targetCamera.transform.position.x,
         targetCamera.transform.position.y,
@@ -39,6 +38,7 @@ public class MMDCam : MonoBehaviour
         cam.backgroundColor =
         new Color(backColor.r, backColor.g, backColor.b);
 
+        // Framerate limiter
         if (fpsLimit > 0)
         {
             cam.enabled = false;

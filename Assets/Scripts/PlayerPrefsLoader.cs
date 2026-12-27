@@ -184,6 +184,7 @@ public class PlayerPrefsLoader : MonoBehaviour
         yield return new WaitForSeconds(6);
         SceneManager.UnloadSceneAsync("HS_Screen");
         MenuManager.Instance.ShowMenu("start");
+        yield return null;
     }
 
     public async Task<bool> LoadPart1()
