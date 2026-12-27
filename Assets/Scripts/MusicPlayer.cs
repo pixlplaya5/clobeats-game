@@ -910,31 +910,35 @@ public class MusicPlayer : MonoBehaviour
             }
         }
         videoPlayer = FindFirstObjectByType<VideoPlayer>();
-        // Start video playback exactly when the DSP start time is reached
-        if (videoPlayer != null && !videoPlayer.isPlaying && dspSongStart > 0.0 && AudioSettings.dspTime >= dspSongStart && !isPaused)
+    }
+
+    public void PlayVideo(double time)
+    {
+        if (videoPlayer != null)
         {
-            try
-            {
-                // align video to audio elapsed
-                double elapsed = GetClampedElapsedTimeDsp();
-                videoPlayer.time = elapsed;
-                videoPlayer.Play();
-            }
-            catch { }
-        }
-        if (videoPlayer != null && !videoPlayer.isPlaying && videoPlayer.isPrepared && currentTimeDSP > previousTime && !isPaused && GameManager.Instance.inSong)
-        {
-            if (GameManager.Instance.enableLogging) Debug.Log("Syncing video to audio at time: " + currentTimeDSP);
-            videoPlayer.time = currentTimeDSP;
+            videoPlayer.time = time;
             videoPlayer.Play();
         }
-        else if (videoPlayer != null && videoPlayer.isPrepared && !videoPlayer.isPlaying && videoPlayer.time == videoPlayer.length)
+    }
+
+    public void PauseVideo(double time)
+    {
+        if (videoPlayer != null)
         {
-            videoPlayer.Stop();
-            videoPlayer.url = string.Empty;
-            videoPlayer.enabled = false;
+            videoPlayer.time = time;
+            videoPlayer.Pause();
         }
     }
+
+    public void StopVideo()
+    {
+        if (videoPlayer != null)
+        {
+            videoPlayer.time = 0;
+            videoPlayer.Stop();
+        }
+    }
+
     // Unloads song resources and plays "You Rock" animation if player successfully cleared the song
     public IEnumerator EndSong(List<GameManager.GameStates> states)
     {
@@ -1573,6 +1577,7 @@ public class MusicPlayer : MonoBehaviour
     {
         bool wasPaused = isPaused;
         double resumeSeconds = isPaused ? Math.Max(0.0, pausedElapsedDsp) : -1.0;
+        PlayVideo(resumeSeconds);
         if (audioSubsystemType == AudioSubsystemType.Unity)
         {
             PlayUnityStemSource(unitySongSource, resumeSeconds);
@@ -1621,6 +1626,7 @@ public class MusicPlayer : MonoBehaviour
     {
         pausedElapsedDsp = GetElapsedTimeDsp();
         isPaused = true;
+        PauseVideo(pausedElapsedDsp);
         if (audioSubsystemType == AudioSubsystemType.Unity && unitySongSource != null)
         {
             previousTime = unitySongSource.time;
@@ -1666,6 +1672,7 @@ public class MusicPlayer : MonoBehaviour
 
     public void StopAllStems(bool freeStems = true)
     {
+        StopVideo();
         foreach (var pair in new List<KeyValuePair<string, AudioStem>>(stemChannels))
         {
             if (!IsLoadedStem(pair.Value)) continue;
