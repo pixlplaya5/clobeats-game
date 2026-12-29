@@ -1005,7 +1005,9 @@ public class VenueAnimationPlayer : MonoBehaviour
         };
         fnRegistry["PVCamEffect"] = (args) =>
         {
-            MMDCam.Instance.SetEffect(args[0]);
+            bool enabled = bool.Parse(args[1]);
+            float intensity = ParseF(args, 2);
+            MMDCam.Instance.SetEffect(args[0], enabled, intensity);
         };
         fnRegistry["PVHaptic"] = (args) =>
         {

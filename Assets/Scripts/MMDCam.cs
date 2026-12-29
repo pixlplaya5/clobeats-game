@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Main camera used for MMD-style motion.
@@ -10,6 +11,7 @@ public class MMDCam : MonoBehaviour
 {
     public static MMDCam Instance;
     public GameObject targetCamera;
+    [SerializeField] Volume effectsVolume;
     Camera cam;
     public float distance = 0f; // z distance (zoom)
     public Color backColor = Color.white;
@@ -80,9 +82,40 @@ public class MMDCam : MonoBehaviour
         }
     }
 
-    public void SetEffect(string effKey)
+    public void SetEffect(string effKey, bool enabled, float strength)
     {
-        if (GameManager.Instance.enableLogging) Debug.Log($"[MMDCam.SetEffect({effKey})] This feature is not implemented yet.");
+        if (!string.Equals(effKey, "static", System.StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(effKey, "tvstatic", System.StringComparison.OrdinalIgnoreCase))
+        {
+            Debug.LogWarning($"[MMDCam.SetEffect] Unsupported effect '{effKey}'. Supported effect: static.");
+            return;
+        }
+
+        if (effectsVolume == null && targetCamera != null)
+        {
+            effectsVolume = targetCamera.GetComponent<Volume>();
+            if (effectsVolume == null)
+            {
+                effectsVolume = targetCamera.GetComponentInChildren<Volume>();
+            }
+        }
+
+        if (effectsVolume == null)
+        {
+            Debug.LogError("[MMDCam.SetEffect] Assign a URP Volume to the camera's Effects Volume field.");
+            return;
+        }
+
+        VolumeProfile profile = effectsVolume.profile;
+        if (!profile.TryGet(out TVStaticVolume staticEffect))
+        {
+            staticEffect = profile.Add<TVStaticVolume>(true);
+        }
+
+        staticEffect.intensity.overrideState = enabled;
+        staticEffect.intensity.value = strength;
+        staticEffect.scanlineStrength.overrideState = enabled;
+        staticEffect.scanlineStrength.value = strength;
     }
 
     public void PlayAnimBuiltin(string anim)
@@ -94,7 +127,7 @@ public class MMDCam : MonoBehaviour
         }
     }
 
-    // these are required if we're using singleton references
+    // these are for convenience if we're using singleton references
     public Vector3 GetPosition()
     {
         return transform.position;
