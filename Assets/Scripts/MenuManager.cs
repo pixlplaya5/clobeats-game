@@ -57,7 +57,8 @@ public class MenuManager : MonoBehaviour
         LaunchCalibration,
         LaunchFreestyleDrums,
         MMDFreeCam,
-        LoadModelFromPath
+        LoadModelFromPath,
+        LoadScene
     }
 
     [Serializable]
@@ -553,6 +554,9 @@ public class MenuManager : MonoBehaviour
 			        	() => { if (GameManager.Instance.enableLogging) Debug.Log( "Canceled" ); MouseInputCheck mic = FindAnyObjectByType<MouseInputCheck>();
                     mic.allowMouseInput = false; },
 			        	SimpleFileBrowser.FileBrowser.PickMode.Files, false, null, null, "Select Model File (*.vrm | *.glb | *.gltf | *.fbx)", "Select" );
+                    break;
+                case MenuAction.LoadScene:
+                    SceneManager.LoadScene(actionArgs[0], LoadSceneMode.Additive);
                     break;
             }
         }

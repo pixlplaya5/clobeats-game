@@ -345,6 +345,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MMDCam
       objectReference: {fileID: 0}
+    - target: {fileID: 8059242470308808176, guid: 304b6e009af3afa48bf5d0c4eb2081b0, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 3063
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 6953336650209319241, guid: 304b6e009af3afa48bf5d0c4eb2081b0, type: 3}

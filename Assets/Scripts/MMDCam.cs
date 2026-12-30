@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Main camera used for MMD-style motion.
@@ -84,13 +85,6 @@ public class MMDCam : MonoBehaviour
 
     public void SetEffect(string effKey, bool enabled, float strength)
     {
-        if (!string.Equals(effKey, "static", System.StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(effKey, "tvstatic", System.StringComparison.OrdinalIgnoreCase))
-        {
-            Debug.LogWarning($"[MMDCam.SetEffect] Unsupported effect '{effKey}'. Supported effect: static.");
-            return;
-        }
-
         if (effectsVolume == null && targetCamera != null)
         {
             effectsVolume = targetCamera.GetComponent<Volume>();
@@ -107,15 +101,45 @@ public class MMDCam : MonoBehaviour
         }
 
         VolumeProfile profile = effectsVolume.profile;
-        if (!profile.TryGet(out TVStaticVolume staticEffect))
+        if (effKey == "static" || effKey == "tvstatic")
         {
-            staticEffect = profile.Add<TVStaticVolume>(true);
-        }
+            if (!profile.TryGet(out TVStaticVolume staticEffect))
+            {
+                staticEffect = profile.Add<TVStaticVolume>(true);
+            }
 
-        staticEffect.intensity.overrideState = enabled;
-        staticEffect.intensity.value = strength;
-        staticEffect.scanlineStrength.overrideState = enabled;
-        staticEffect.scanlineStrength.value = strength;
+            staticEffect.intensity.overrideState = enabled;
+            staticEffect.intensity.value = strength;
+            staticEffect.scanlineStrength.overrideState = enabled;
+            staticEffect.scanlineStrength.value = strength;
+        }
+        else if (effKey == "bloom")
+        {
+            if (!profile.TryGet(out Bloom bloom))
+            {
+                bloom = profile.Add<Bloom>(true);
+            }
+            bloom.intensity.overrideState = enabled;
+            bloom.intensity.value = strength;
+
+            fpsLimit = enabled ? Mathf.RoundToInt(60f - (45f * strength)) : 0;
+        }
+        else if (effKey == "dof")
+        {
+            if (!profile.TryGet(out DepthOfField dof))
+            {
+                dof = profile.Add<DepthOfField>(true);
+            }
+            dof.mode.overrideState = enabled;
+            dof.mode.value = DepthOfFieldMode.Bokeh;
+            dof.focusDistance.overrideState = enabled;
+            dof.focusDistance.value = strength;
+        }
+        else
+        {
+            Debug.LogWarning($"[MMDCam.SetEffect] Unsupported effect '{effKey}'.");
+            return;
+        }
     }
 
     public void PlayAnimBuiltin(string anim)
