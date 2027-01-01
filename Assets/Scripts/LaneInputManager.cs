@@ -296,22 +296,15 @@ public class LaneInputManager : MonoBehaviour
             List<int> anyLanes = new List<int>(8);
             foreach (int lane in anyLanes)
             {
-                if (TryHitLane(lane, 127, gameStates, NoteVisualChanger.NoteType.Any))
-                {
-                
-                }
-                else
-                {
-                    OnOverstrum();
-                }
+                TryHitLane(lane, 96, gameStates, NoteVisualChanger.NoteType.Any);
             }
         }
         else
         {
             if (heldLanes.Count == 0)
             {
-                if (TryHitLane(7, 127, gameStates, NoteVisualChanger.NoteType.Any) ||
-                TryHitLane(8, 127, gameStates, NoteVisualChanger.NoteType.Any))
+                if (TryHitLane(7, 96, gameStates, NoteVisualChanger.NoteType.Any) ||
+                TryHitLane(8, 96, gameStates, NoteVisualChanger.NoteType.Any))
                 {
                     
                 }
@@ -323,7 +316,7 @@ public class LaneInputManager : MonoBehaviour
 
             if (heldLanes.Contains(8))
             {
-                if (TryHitLane(8, 127, gameStates, NoteVisualChanger.NoteType.Any))
+                if (TryHitLane(8, 96, gameStates, NoteVisualChanger.NoteType.Any))
                 {
                     
                 }
@@ -332,44 +325,12 @@ public class LaneInputManager : MonoBehaviour
                     OnOverstrum();
                 }
             }
-
-            var lanes = new List<int>(heldLanes);
-            if (!IsChordAtCurrentTick())
+  
+            for (int lane = 8; lane >= 0; lane--)
             {
-                int highestLane = -1;
-                foreach (var lane in lanes)
+                if (heldLanes.Contains(lane))
                 {
-                    if (highestLane < lane)
-                    {
-                        highestLane = lane;
-                    }
-                }
-
-                if (highestLane < 0) return;
-                
-                if (TryHitLane(highestLane, 127, gameStates, NoteVisualChanger.NoteType.Forced))
-                {
-                    
-                }
-                else
-                {
-                    OnOverstrum();
-                }
-                
-            }
-            else
-            {
-                
-                foreach (int lane in heldLanes)
-                {
-                    if (TryHitLane(lane, 127, gameStates, NoteVisualChanger.NoteType.Forced))
-                    {
-                        
-                    }
-                    else
-                    {
-                        OnOverstrum();
-                    }
+                    TryHitLane(lane, 96, gameStates, NoteVisualChanger.NoteType.Forced);
                 }
             }
         }

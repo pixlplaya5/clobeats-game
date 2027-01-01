@@ -294,6 +294,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 703934973176330542, guid: 304b6e009af3afa48bf5d0c4eb2081b0, type: 3}
+      propertyPath: m_CameraType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 703934973176330542, guid: 304b6e009af3afa48bf5d0c4eb2081b0, type: 3}
       propertyPath: m_VolumeFrameworkUpdateModeOption
       value: 2
       objectReference: {fileID: 0}
